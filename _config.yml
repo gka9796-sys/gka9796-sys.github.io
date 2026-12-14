@@ -1,0 +1,11 @@
+title: 함종식의 AI 창업 성장기
+description: 설계·견적·영업 현장 경험에서 IT 창업까지, AI와 함께 만드는 새로운 도전
+lang: ko
+url: https://gka9796-sys.github.io
+theme: minima
+permalink: /posts/:year-:month-:day-:title/
+header_pages:
+  - portfolio.md
+  - categories.md
+  - about.md
+show_excerpts: true
