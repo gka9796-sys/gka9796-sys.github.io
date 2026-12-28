@@ -226,7 +226,6 @@
   var sheetCut = false;
   var deleteArmed = false;
   var resetArmed = false;
-  var resetTimer = null;
   var toastTimer = null;
 
   function curCfg() { return CONFIG[state.lang]; }
@@ -824,6 +823,10 @@
   });
   els.sheetDelete.addEventListener('click', tryDelete);
 
+  function clearFormErr() { if (els.formErr.textContent) els.formErr.textContent = ''; }
+  els.fName.addEventListener('input', clearFormErr);
+  els.fAmount.addEventListener('input', clearFormErr);
+
   els.fAmount.addEventListener('input', function () {
     var cur = curCfg().currency;
     var v = els.fAmount.value;
@@ -847,6 +850,8 @@
     if (lang !== 'en' && lang !== 'ko') return;
     if (lang === state.lang) return;
     disarmReset();
+    clearTimeout(toastTimer);
+    els.toast.classList.remove('show');
     state.lang = lang;
     writeStore(STORE_PREFIX + 'lang', lang);
     state.filter = 'all';
@@ -868,15 +873,12 @@
     resetArmed = false;
     els.resetBtn.classList.remove('armed');
     els.resetBtn.textContent = T().reset;
-    clearTimeout(resetTimer);
   }
   els.resetBtn.addEventListener('click', function () {
     if (!resetArmed) {
       resetArmed = true;
       els.resetBtn.classList.add('armed');
       els.resetBtn.textContent = T().resetArmed;
-      clearTimeout(resetTimer);
-      resetTimer = setTimeout(disarmReset, 3000);
       haptic('select');
       return;
     }
