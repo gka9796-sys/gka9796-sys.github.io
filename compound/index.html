@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" data-app="compound-stack">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F3F5F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101418" media="(prefers-color-scheme: dark)">
+<title>Compound Stack — Savings Calculator</title>
+<meta name="description" content="Free monthly savings &amp; compound growth calculator. See principal, investment gains, and when you reach your goal. Works inside Telegram as a Mini App. No sign-up, no tracking.">
+<meta property="og:title" content="Compound Stack — Savings Calculator">
+<meta property="og:description" content="See how regular savings grow. Principal, gains, inflation-adjusted value and your goal date — all on one screen.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>if (!window.Telegram) { document.write('<script src="vendor/telegram-web-app.js"><\/script>'); }</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <div class="top-inner">
+      <div class="top-titles">
+        <p class="hello" id="hello" hidden></p>
+        <h1 id="appTitle">Compound Stack</h1>
+      </div>
+      <button type="button" class="lang-btn" id="langBtn" aria-label="Switch to Korean">한국어</button>
+    </div>
+    <p class="sub" id="appSub">How much will regular savings grow? Move the sliders to see your principal, your gains, and when you reach your goal.</p>
+  </header>
+
+  <section class="card hero" aria-live="polite">
+    <p class="kicker" id="heroKicker">20-year projection</p>
+    <p class="amount" id="finalAmount">Calculating…</p>
+    <p class="subline" id="realLine"></p>
+    <div class="chips">
+      <div><span id="chipPrincipalLabel">Total principal</span><b id="totalPrincipal">-</b></div>
+      <div><span id="chipGainLabel">Gains</span><b id="totalGain">-</b></div>
+      <div class="wide"><span id="chipRoiLabel">Return (gains ÷ principal)</span><b id="totalRoi">-</b></div>
+    </div>
+  </section>
+
+  <section class="card goal">
+    <div class="goal-head">
+      <h2 id="goalTitle">Goal amount</h2>
+      <div class="goal-chips" id="goalChips" role="group" aria-label="Choose a goal amount"></div>
+    </div>
+    <div class="bar" aria-hidden="true"><span id="goalFill"></span></div>
+    <p class="goal-text" id="goalText">Working out your goal…</p>
+  </section>
+
+  <section class="card chart-card">
+    <div class="chart-head">
+      <h2 id="chartTitle">Growth year by year</h2>
+      <div class="legend">
+        <span><i class="p"></i><span id="legendPrincipal">Principal</span></span>
+        <span><i class="g"></i><span id="legendGain">Gains</span></span>
+        <span id="legendReal"><i class="r"></i><span id="legendRealText">In today's money</span></span>
+      </div>
+    </div>
+    <div class="chart-wrap" id="chart"></div>
+    <p class="chart-note" id="chartNote">Each bar is principal (bottom) and gains (top) at the end of that year. The vertical axis is shortened to K / M.</p>
+  </section>
+
+  <section class="card controls" id="controls" aria-label="Assumptions">
+    <div class="ctrl">
+      <div class="ctrl-head"><label for="initial" id="labelInitial">Starting amount</label><output id="initialOut" for="initial">$5,000</output></div>
+      <input id="initial" type="range" min="0" max="100000" step="500" value="5000">
+      <div class="ticks"><span id="tickInitialMin">$0</span><span id="tickInitialMax">$100K</span></div>
+    </div>
+    <div class="ctrl">
+      <div class="ctrl-head"><label for="monthly" id="labelMonthly">Monthly contribution</label><output id="monthlyOut" for="monthly">$500</output></div>
+      <input id="monthly" type="range" min="0" max="2000" step="50" value="500">
+      <div class="ticks"><span id="tickMonthlyMin">$0</span><span id="tickMonthlyMax">$2K</span></div>
+    </div>
+    <div class="ctrl">
+      <div class="ctrl-head"><label for="years" id="labelYears">Time horizon</label><output id="yearsOut" for="years">20 years</output></div>
+      <input id="years" type="range" min="1" max="40" step="1" value="20">
+      <div class="ticks"><span id="tickYearsMin">1 yr</span><span id="tickYearsMax">40 yrs</span></div>
+    </div>
+    <div class="ctrl">
+      <div class="ctrl-head"><label for="rate" id="labelRate">Annual return</label><output id="rateOut" for="rate">7.0% / yr</output></div>
+      <input id="rate" type="range" min="0" max="15" step="0.5" value="7">
+      <div class="ticks"><span id="tickRateMin">0%</span><span id="tickRateMax">15%</span></div>
+    </div>
+    <div class="ctrl" id="inflCtrl">
+      <div class="ctrl-head">
+        <label for="inflation" id="labelInflation">Inflation adjustment</label>
+        <button type="button" class="switch" id="inflToggle" role="switch" aria-checked="true"><span class="knob" aria-hidden="true"></span><span id="inflState">On</span></button>
+      </div>
+      <input id="inflation" type="range" min="0" max="5" step="0.5" value="2.5" aria-label="Annual inflation rate">
+      <div class="ticks"><span id="tickInflMin">0%</span><span id="tickInflMax">5%</span></div>
+    </div>
+  </section>
+
+  <section class="card presets">
+    <h2 id="presetTitle">Start with a quick example</h2>
+    <div class="preset-row">
+      <button type="button" class="preset" id="presetStarter" data-preset="starter"><span id="presetStarterName">First paycheck</span><small id="presetStarterSub">$300/mo · 10 yrs</small></button>
+      <button type="button" class="preset" id="presetSteady" data-preset="steady"><span id="presetSteadyName">Steady saver</span><small id="presetSteadySub">$500/mo · 20 yrs</small></button>
+      <button type="button" class="preset" id="presetRetire" data-preset="retire"><span id="presetRetireName">Retirement prep</span><small id="presetRetireSub">$1,000/mo · 30 yrs</small></button>
+    </div>
+  </section>
+
+  <footer class="foot-wrap">
+    <p class="foot" id="disclaimer"><b>For illustration only.</b> Assumes contributions at month end and a constant annual return. Taxes and fees are not included; the inflation switch only shows today's-money equivalent. Not investment advice — actual returns will vary.</p>
+    <nav class="foot-links" aria-label="App links">
+      <a href="privacy.html" id="privacyLink" rel="noopener">Privacy Policy</a>
+      <button type="button" id="resetBtn">Reset saved inputs</button>
+      <button type="button" id="shareBtn">Share</button>
+    </nav>
+  </footer>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F3F5F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101418" media="(prefers-color-scheme: dark)">
+<title>Privacy Policy — Compound Stack</title>
+<meta name="description" content="Privacy Policy for Compound Stack (Telegram Mini App). No account, no tracking, no ads — everything is calculated on your device.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    color-scheme: light dark;
+    --ground: #F3F5F7; --card: #FFFFFF; --fill: #EDF0F3; --text: #14181D; --quiet: #56606C;
+    --faint: #858F9B; --line: #DFE4EA; --accent: #1F5FBF; --on-accent: #FFFFFF;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --ground: #101418; --card: #1A2027; --fill: #252D36; --text: #F1F4F7; --quiet: #AEB8C4;
+      --faint: #7E8996; --line: #2E3742; --accent: #74ACF2; --on-accent: #0D1725;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--ground); color: var(--text); font-family: Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, Pretendard, system-ui, -apple-system, sans-serif; line-height: 1.65; -webkit-text-size-adjust: 100%; word-break: keep-all; overflow-wrap: break-word; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 22px 18px calc(48px + env(safe-area-inset-bottom)); }
+  .bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .back { color: var(--accent); text-decoration: none; font-weight: 800; font-size: 14px; }
+  .langs { display: flex; gap: 6px; }
+  .langs button { min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--fill); color: var(--quiet); font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; }
+  .langs button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 18px 22px; }
+  h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 4px; line-height: 1.25; }
+  .eff { font-size: 13px; color: var(--quiet); margin: 0 0 14px; }
+  h2 { font-size: 15.5px; font-weight: 800; margin: 22px 0 6px; }
+  p, li { font-size: 14px; }
+  p { margin: 6px 0; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin: 4px 0; }
+  a { color: var(--accent); }
+  .tldr { background: var(--fill); border-radius: 12px; padding: 12px 14px; margin: 12px 0 4px; }
+  .tldr p { margin: 0; font-size: 13.5px; }
+  .contact { font-weight: 800; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <a class="back" href="./" id="backLink">← Compound Stack</a>
+    <div class="langs" role="group" aria-label="Language / 언어">
+      <button type="button" id="btnEn" aria-pressed="true">English</button>
+      <button type="button" id="btnKo" aria-pressed="false">한국어</button>
+    </div>
+  </div>
+
+  <article class="card" id="secEn">
+    <h1>Privacy Policy — Compound Stack</h1>
+    <p class="eff">Effective date: December 28, 2026 · Applies to the “Compound Stack” Telegram Mini App and its web version.</p>
+
+    <div class="tldr">
+      <p><strong>In short:</strong> No account, no sign-up, no ads, no tracking. Every calculation runs on your device, and your inputs never leave it.</p>
+    </div>
+
+    <h2>1. Who we are</h2>
+    <p>Compound Stack (the “Mini App”) is a free savings and compound-growth calculator provided by an independent developer, Jongsik Ham (함종식), as a personal project. For any privacy question, contact <span class="contact">gka9796@gmail.com</span>.</p>
+
+    <h2>2. Information the app processes</h2>
+    <ul>
+      <li><strong>Calculator inputs</strong> — starting amount, monthly contribution, time horizon, annual return, inflation rate, goal amount and language choice. These are calculated entirely in your device’s browser and saved only in your device’s local storage (the Telegram WebView’s localStorage), so your settings are still there the next time you open the app.</li>
+      <li><strong>Telegram Mini App profile data</strong> — when you open the app inside Telegram, Telegram shares basic profile details (such as your first name and language code) with the Mini App. The app uses only your first name to show a greeting. This stays on your device and is not sent to us or anyone else.</li>
+      <li><strong>No server, no collection</strong> — we do not operate a server or database for this app. The app does not collect, store, sell or share personal information, and it uses no analytics, advertising identifiers, tracking cookies or third-party trackers.</li>
+    </ul>
+
+    <h2>3. Third-party services</h2>
+    <ul>
+      <li><strong>Telegram</strong> — the app is delivered through Telegram and loads Telegram’s official <code>telegram-web-app.js</code> script from telegram.org. Telegram processes your use of Telegram under its own <a href="https://telegram.org/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</li>
+      <li><strong>GitHub Pages</strong> — the app is hosted as static files on GitHub Pages. GitHub may process standard technical data (such as IP address, browser type and time of request) to deliver the page, under the <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub Privacy Statement</a>.</li>
+      <li>No other third party receives data from this app.</li>
+    </ul>
+
+    <h2>4. Retention and deleting your data</h2>
+    <p>Saved inputs stay in your device’s local storage until you remove them. You can erase them at any time with the <strong>“Reset saved inputs”</strong> button at the bottom of the app, or by clearing Telegram’s Mini App / web data (or your browser’s site data) on your device. Because we hold no copy, there is nothing for us to delete on our side.</p>
+
+    <h2>5. Children’s privacy</h2>
+    <p>The app is not directed to children, and we do not knowingly collect information from anyone.</p>
+
+    <h2>6. Financial disclaimer</h2>
+    <p>The calculator produces hypothetical projections for illustration only. It is not financial, tax or investment advice, and actual returns will vary.</p>
+
+    <h2>7. Changes to this policy</h2>
+    <p>If this policy changes, the revised version will be posted on this page with an updated effective date.</p>
+
+    <h2>8. Contact</h2>
+    <p>Questions about this policy: <span class="contact">gka9796@gmail.com</span></p>
+  </article>
+
+  <article class="card" id="secKo" hidden>
+    <h1>개인정보 처리방침 — 복리 쌓기</h1>
+    <p class="eff">시행일: 2026년 12월 28일 · 텔레그램 미니앱 “Compound Stack(복리 쌓기)” 및 웹 버전에 적용됩니다.</p>
+
+    <div class="tldr">
+      <p><strong>요약:</strong> 회원가입도, 광고도, 추적도 없습니다. 모든 계산은 사용자의 기기 안에서만 이루어지고, 입력한 값은 기기 밖으로 나가지 않습니다.</p>
+    </div>
+
+    <h2>1. 제공자</h2>
+    <p>복리 쌓기(이하 “미니앱”)는 개인 개발자 함종식이 개인 프로젝트로 무료 제공하는 적립식 복리 모의계산기입니다. 개인정보 관련 문의: <span class="contact">gka9796@gmail.com</span></p>
+
+    <h2>2. 처리하는 정보</h2>
+    <ul>
+      <li><strong>계산 입력값</strong> — 초기 투자금, 매달 적립금, 투자 기간, 연 수익률, 물가상승률, 목표 금액, 언어 설정. 모두 사용자의 기기 브라우저 안에서만 계산되며, 다음에 열었을 때 설정이 남아 있도록 기기의 로컬 저장소(텔레그램 웹뷰의 localStorage)에만 저장됩니다.</li>
+      <li><strong>텔레그램 미니앱 프로필 정보</strong> — 텔레그램 안에서 앱을 열면 텔레그램이 이름(이름의 첫 부분)과 언어 코드 같은 기본 프로필 정보를 미니앱에 전달합니다. 앱은 이름을 인사말에 표시하는 데에만 사용하며, 이 값은 기기 안에만 머물고 저희나 제3자에게 전송되지 않습니다.</li>
+      <li><strong>서버·수집 없음</strong> — 이 앱을 위한 서버나 데이터베이스를 운영하지 않습니다. 개인정보를 수집·저장·판매·공유하지 않으며, 분석 도구, 광고 식별자, 추적 쿠키, 제3자 추적기를 사용하지 않습니다.</li>
+    </ul>
+
+    <h2>3. 제3자 서비스</h2>
+    <ul>
+      <li><strong>텔레그램</strong> — 앱은 텔레그램을 통해 제공되며 telegram.org의 공식 <code>telegram-web-app.js</code> 스크립트를 불러옵니다. 텔레그램 이용 자체에는 텔레그램의 <a href="https://telegram.org/privacy" target="_blank" rel="noopener">개인정보 처리방침</a>이 적용됩니다.</li>
+      <li><strong>GitHub Pages</strong> — 앱은 GitHub Pages에 정적 파일로 호스팅됩니다. GitHub는 페이지를 전달하기 위해 IP 주소, 브라우저 종류, 요청 시각 같은 표준 기술 정보를 처리할 수 있으며 <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub 개인정보 보호 성명</a>이 적용됩니다.</li>
+      <li>그 밖의 제3자는 이 앱으로부터 어떤 데이터도 받지 않습니다.</li>
+    </ul>
+
+    <h2>4. 보관과 삭제</h2>
+    <p>저장된 입력값은 사용자가 지우기 전까지 기기의 로컬 저장소에 남습니다. 앱 아래쪽의 <strong>“저장된 값 초기화”</strong> 버튼을 누르거나, 기기에서 텔레그램 미니앱/웹 데이터(또는 브라우저의 사이트 데이터)를 지우면 언제든 삭제됩니다. 저희 쪽에 사본이 없으므로 저희가 삭제할 데이터도 없습니다.</p>
+
+    <h2>5. 아동의 개인정보</h2>
+    <p>이 앱은 아동을 대상으로 하지 않으며, 누구에게서도 개인정보를 알면서 수집하지 않습니다.</p>
+
+    <h2>6. 투자 관련 고지</h2>
+    <p>계산 결과는 참고용 가상 수치이며, 금융·세무·투자 조언이 아닙니다. 실제 수익률은 달라질 수 있습니다.</p>
+
+    <h2>7. 방침 변경</h2>
+    <p>이 방침이 바뀌면 변경된 내용을 이 페이지에 시행일과 함께 게시합니다.</p>
+
+    <h2>8. 문의</h2>
+    <p>이 방침에 대한 문의: <span class="contact">gka9796@gmail.com</span></p>
+  </article>
+</div>
+
+<script>
+(function () {
+  var en = document.getElementById('secEn'), ko = document.getElementById('secKo');
+  var bEn = document.getElementById('btnEn'), bKo = document.getElementById('btnKo');
+  function show(lang) {
+    en.hidden = lang !== 'en'; ko.hidden = lang !== 'ko';
+    bEn.setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
+    bKo.setAttribute('aria-pressed', lang === 'ko' ? 'true' : 'false');
+    document.documentElement.lang = lang;
+  }
+  bEn.addEventListener('click', function () { show('en'); });
+  bKo.addEventListener('click', function () { show('ko'); });
+  var q = (location.search || '') + (location.hash || '');
+  if (q.indexOf('lang=ko') >= 0) show('ko');
+})();
+</script>
+</body>
+</html>
