@@ -55,6 +55,7 @@
       chips: { principal: 'Total principal', gain: 'Gains', roi: 'Return (gains ÷ principal)' },
       goalTitle: 'Goal amount',
       goalAria: 'Choose a goal amount',
+      goalLabels: null,
       goalHit0: 'Your starting amount alone already beats your {goal} goal.',
       goalNever: 'Even after 40 years you would not reach {goal}. Try raising your monthly contribution or return.',
       goalWithin: 'On track — you will pass your {goal} goal in <b>{months}</b>.',
@@ -102,6 +103,7 @@
       chips: { principal: '총 원금', gain: '수익', roi: '수익률 (수익 ÷ 원금)' },
       goalTitle: '목표 금액',
       goalAria: '목표 금액 선택',
+      goalLabels: ['1천만', '5천만', '1억', '3억', '5억'],
       goalHit0: '지금 초기 투자금만으로도 목표 {goal}을 이미 넘어요.',
       goalNever: '40년을 넣어도 목표 {goal}에는 닿지 않아요. 적립금이나 수익률을 올려 보세요.',
       goalWithin: '기간 안에 목표 {goal} 달성 — <b>{months}</b>에 넘어요.',
@@ -483,12 +485,13 @@
 
   function buildGoalChips() {
     var goals = curCfg().goals;
+    var labels = T().goalLabels;
     els.goalChips.innerHTML = '';
     goalChipEls = [];
-    goals.forEach(function (g) {
+    goals.forEach(function (g, i) {
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'goal-chip'; b.setAttribute('data-goal', String(g));
-      b.textContent = fmtShort(g);
+      b.textContent = (labels && labels[i]) ? labels[i] : fmtShort(g);
       b.addEventListener('click', function () {
         state.goal = g; save('goal', g); render(false); haptic('select');
       });
