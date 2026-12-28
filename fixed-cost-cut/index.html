@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-app="fixed-cost-cut">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F2F6F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1411" media="(prefers-color-scheme: dark)">
+<title>Fixed Cost Cut — Subscription Savings Calculator</title>
+<meta name="description" content="Free subscription savings tracker. Tick the subscriptions you cancel and see what you save each month and year — and what it could grow to over 10 years. Works inside Telegram as a Mini App. No sign-up, no ads, no tracking.">
+<meta property="og:title" content="Fixed Cost Cut — Subscription Savings Calculator">
+<meta property="og:description" content="Cancel subscriptions and watch the savings pile up — monthly, yearly, and what they could grow to if invested.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>if (!window.Telegram) { document.write('<script src="vendor/telegram-web-app.js"><\/script>'); }</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <div class="top-inner">
+      <div class="top-titles">
+        <p class="hello" id="hello" hidden></p>
+        <h1 id="appTitle">Fixed Cost Cut</h1>
+      </div>
+      <button type="button" class="lang-btn" id="langBtn" aria-label="Switch to Korean">한국어</button>
+    </div>
+    <p class="sub" id="appSub">Add the subscriptions you pay for, tick the ones you could live without, and see what you save — every month, every year, and over 10 years if invested.</p>
+  </header>
+
+  <section class="card hero" aria-live="polite">
+    <p class="kicker" id="heroKicker">Cancelled so far · per year</p>
+    <p class="amount" id="savedYear">$0</p>
+    <p class="subline" id="savedMonth">Monthly $0 · 0 cancelled</p>
+    <div class="tiles hero-tiles">
+      <div class="tile"><span id="chipActiveMonthLabel">Still paying / month</span><b id="activeMonth">$0</b></div>
+      <div class="tile"><span id="chipActiveYearLabel">Still paying / year</span><b id="activeYear">$0</b></div>
+    </div>
+  </section>
+
+  <section class="card grow" aria-labelledby="growTitle">
+    <h2 id="growTitle">Put the savings to work</h2>
+    <p class="grow-label" id="growFigureLabel">After 10 years at 6.0%</p>
+    <p class="grow-figure" id="growFv">$0</p>
+    <p class="grow-sub" id="growSub">Tick Cut on a subscription to see what the savings could grow to.</p>
+    <div class="tiles grow-tiles">
+      <div class="tile"><span id="chipContribLabel">Your savings</span><b id="growContrib">$0</b></div>
+      <div class="tile"><span id="chipGrowthLabel">Growth</span><b id="growGain">$0</b></div>
+    </div>
+    <div class="ctrl">
+      <div class="ctrl-head"><label for="rate" id="labelRate">Annual return</label><output id="rateOut" for="rate">6.0% / yr</output></div>
+      <input id="rate" type="range" min="0" max="15" step="0.5" value="6">
+      <div class="ticks"><span id="tickRateMin">0%</span><span id="tickRateMax">15%</span></div>
+    </div>
+    <div class="ctrl">
+      <div class="ctrl-head"><label for="years" id="labelYears">Time invested</label><output id="yearsOut" for="years">10 years</output></div>
+      <input id="years" type="range" min="1" max="40" step="1" value="10">
+      <div class="ticks"><span id="tickYearsMin">1 yr</span><span id="tickYearsMax">40 yrs</span></div>
+    </div>
+    <p class="grow-note" id="growNote"><b>For illustration only.</b> Assumes the monthly saving is invested at the end of each month at a constant annual return, before taxes and fees. Not investment advice.</p>
+  </section>
+
+  <div class="section-head">
+    <h2 id="listTitle">Your subscriptions</h2>
+  </div>
+  <div class="filters" id="filters" role="group" aria-label="Filter subscriptions">
+    <button type="button" class="chip" id="fAll" aria-pressed="true">All <span class="cnt" id="cntAll">0</span></button>
+    <button type="button" class="chip" id="fPay" aria-pressed="false">Paying <span class="cnt" id="cntPay">0</span></button>
+    <button type="button" class="chip" id="fCut" aria-pressed="false">Cut <span class="cnt" id="cntCut">0</span></button>
+  </div>
+
+  <ul class="list" id="list" aria-label="Subscriptions"></ul>
+  <p class="empty" id="empty" hidden></p>
+
+  <button type="button" class="btn key add" id="addBtn">＋ Add a subscription</button>
+
+  <section class="card presets">
+    <h2 id="presetTitle">Quick add</h2>
+    <p class="preset-sub" id="presetSub">Example monthly prices — tap to add, then edit to match your bill.</p>
+    <div class="preset-grid" id="presetGrid" role="group" aria-label="Quick add examples"></div>
+  </section>
+
+  <footer class="foot-wrap">
+    <p class="foot" id="disclaimer"><b>Saved only in this browser on your device.</b> Example prices are not billing quotes — check the real amount with your card issuer or the app. For illustration only, not financial advice.</p>
+    <nav class="foot-links" aria-label="App links">
+      <a href="privacy.html" id="privacyLink" rel="noopener">Privacy Policy</a>
+      <button type="button" id="resetBtn">Reset saved data</button>
+      <button type="button" id="shareBtn">Share</button>
+    </nav>
+  </footer>
+</main>
+
+<!-- Add / edit sheet -->
+<div class="backdrop" id="backdrop" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <h2 id="sheetTitle">Add a subscription</h2>
+    <form class="form" id="itemForm" novalidate>
+      <div class="field">
+        <label for="fName" id="labelName">Name</label>
+        <input id="fName" name="name" type="text" maxlength="30" autocomplete="off" placeholder="e.g. Video streaming">
+      </div>
+      <div class="field">
+        <label for="fAmount" id="labelAmount">Monthly cost (USD)</label>
+        <input id="fAmount" name="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="17.99">
+      </div>
+      <div class="field">
+        <span class="mini-label" id="catLabel">Category</span>
+        <div class="cats" id="cats" role="group" aria-labelledby="catLabel"></div>
+      </div>
+      <div class="cut-row" id="cutRow" hidden>
+        <span class="mini-label" id="cutLabel">Assume cancelled</span>
+        <button type="button" class="switch" id="cutToggle" role="switch" aria-checked="false"><span class="knob" aria-hidden="true"></span><span id="cutState">Paying</span></button>
+      </div>
+      <p class="form-err" id="formErr" role="alert"></p>
+      <div class="sheet-actions">
+        <button type="button" class="btn secondary" id="sheetCancel">Cancel</button>
+        <button type="submit" class="btn key" id="sheetSave">Add</button>
+      </div>
+      <button type="button" class="btn danger sheet-delete" id="sheetDelete" hidden>Delete this subscription</button>
+    </form>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
