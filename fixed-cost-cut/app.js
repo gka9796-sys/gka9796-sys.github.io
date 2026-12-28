@@ -376,7 +376,7 @@
     els.growFv.textContent = fmtWhole(s.fv);
     els.growSub.textContent = s.cutMonthly > 0 ? fill(t.growSubOn, { monthly: fmtAmount(s.cutMonthly) }) : t.growSubOff;
     els.growContrib.textContent = fmtWhole(s.contrib);
-    els.growGain.textContent = (s.growth >= 0 ? '+' : '') + fmtWhole(s.growth);
+    els.growGain.textContent = (s.growth >= 0.005 ? '+' : '') + fmtWhole(s.growth);
 
     els.rateOut.textContent = fmtRate(state.rate);
     els.yearsOut.textContent = fmtYears(state.years);
@@ -897,6 +897,12 @@
     toast(T().toastReset);
     haptic('impact');
   });
+  document.addEventListener('click', function (e) {
+    if (!resetArmed) return;
+    var tgt = e.target;
+    if (tgt === els.resetBtn || (els.resetBtn.contains && els.resetBtn.contains(tgt))) return;
+    disarmReset();
+  }, true);
 
   els.shareBtn.addEventListener('click', function () {
     var t = T();
