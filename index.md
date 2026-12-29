@@ -8,4 +8,5 @@ layout: home
 - **[대표 포트폴리오 보기]({{ '/portfolio.html' | relative_url }})**
 - [카테고리별로 읽기]({{ '/categories.html' | relative_url }})
 - 지금 만드는 서비스: [롤퀘스트](https://rollquest-mission-board.workspace-893387.chatgpt.site/) (라이엇과 무관한 비공식 교육 프로젝트)
+- 만든 무료 미니앱: [한 턴 왕국 — 미니 영지 SLG](/one-turn-kingdom/) · [이어봄 — 웹툰·웹소설 감상 관리](/ieobom/)
 - 게임 미션·패스 정보 블로그: [생활발견집(네이버)](https://blog.naver.com/gka9796)
