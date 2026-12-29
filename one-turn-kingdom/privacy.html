@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c1322">
+<title>한 턴 왕국 — 개인정보 처리방침</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%2317243f%27/%3E%3Cpath d=%27M12 44 L10 22 L22 32 L32 16 L42 32 L54 22 L52 44 Z%27 fill=%27%23f6c453%27/%3E%3Crect x=%2712%27 y=%2744%27 width=%2740%27 height=%277%27 rx=%273%27 fill=%27%23e9a92f%27/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark; --bg:#0c1322; --panel:#17243f; --line:#32497c; --ink:#f5eeda; --muted:#aab8d6; --gold:#f6c453; --link:#8fc6ff;}
+@media (prefers-color-scheme: light){:root{--bg:#eef1f6; --panel:#ffffff; --line:#c3cfe2; --ink:#141c2e; --muted:#465670; --gold:#8a5600; --link:#1a5fa8;}}
+*{box-sizing:border-box}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif; line-height:1.65; -webkit-text-size-adjust:100%;}
+main{max-width:680px; margin:0 auto; padding:20px 16px calc(28px + env(safe-area-inset-bottom));}
+h1{font-size:24px; margin:8px 0 2px; letter-spacing:.3px}
+.sub{color:var(--muted); font-size:13px; margin:0 0 18px}
+section{background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:14px 16px; margin:0 0 10px}
+h2{font-size:16px; margin:0 0 6px; color:var(--gold)}
+p,li{font-size:14.5px; margin:0 0 6px}
+ul{margin:0; padding-left:18px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace; font-size:13px; background:rgba(127,150,200,.18); padding:1px 5px; border-radius:5px}
+a{color:var(--link)}
+.top{display:flex; align-items:center; gap:10px; margin:0 0 4px}
+.badge{width:40px; height:40px; border-radius:12px; background:linear-gradient(180deg,#ffd86b,#e9a92f); display:grid; place-items:center; font-size:22px; color:#241603; flex:none}
+.en{font-size:13px; color:var(--muted)}
+footer{margin-top:14px; font-size:12.5px; color:var(--muted); text-align:center}
+a.home{display:inline-block; margin-top:10px; font-size:13.5px}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><div class="badge" aria-hidden="true">♛</div><div><h1>한 턴 왕국 — 개인정보 처리방침</h1><p class="sub" style="margin:0">최종 수정: 2026년 12월 29일</p></div></div>
+
+  <section>
+    <h2>한 줄 요약</h2>
+    <p>「한 턴 왕국」(이하 "이 게임")은 <b>회원가입·로그인·광고·결제가 없고, 어떤 개인정보도 수집하거나 외부로 전송하지 않습니다.</b></p>
+  </section>
+
+  <section>
+    <h2>1. 기기에만 저장되는 것</h2>
+    <p>게임을 이어서 즐기기 위해 아래 값만 이용자의 브라우저 <code>localStorage</code>에 저장합니다. 모두 이용자 기기 안에만 있고 서버로 보내지 않습니다.</p>
+    <ul>
+      <li><code>otk.save</code> — 진행 중인 판의 상태(타일, 자원, 유닛 위치, 턴 수 등)</li>
+      <li><code>otk.best.free</code> · <code>otk.best.daily</code> — 자유 모드·오늘의 도전 최고 기록(점수·등급·턴)</li>
+      <li><code>otk.muted</code> — 소리 켜기/끄기 설정</li>
+    </ul>
+    <p>텔레그램 앱이나 브라우저에서 이 미니앱의 데이터를 지우면 함께 삭제됩니다.</p>
+  </section>
+
+  <section>
+    <h2>2. 텔레그램 미니앱 SDK</h2>
+    <p>텔레그램 안에서 열 때 화면 테마(밝게/어둡게)와 진동 같은 동작을 맞추기 위해 텔레그램이 제공하는 공식 스크립트 <code>telegram.org/js/telegram-web-app.js</code>를 불러옵니다. 이 스크립트에서 받는 값은 <b>테마 색상과 색상 모드</b>뿐이며, 이름·전화번호·프로필 사진·대화 내용 등은 읽지 않고 저장하지도 않습니다.</p>
+  </section>
+
+  <section>
+    <h2>3. 제3자 서비스</h2>
+    <ul>
+      <li>광고, 분석(애널리틱스), 추적 도구를 <b>사용하지 않습니다</b>.</li>
+      <li>결제·인앱 구매 기능이 없습니다.</li>
+      <li>호스팅은 GitHub Pages의 정적 파일로 제공됩니다. GitHub가 접속 기록(IP 주소 등)을 자체 정책에 따라 처리할 수 있습니다.</li>
+      <li>외부로 나가는 요청은 텔레그램 SDK 스크립트 1건뿐이며, 게임 중 다른 서버와 통신하지 않습니다.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>4. 아동의 개인정보</h2>
+    <p>이 게임은 모든 연령이 이용할 수 있으며, 아동을 포함해 누구의 개인정보도 수집하지 않습니다.</p>
+  </section>
+
+  <section>
+    <h2>5. 문의</h2>
+    <p>이 방침에 대한 문의는 <a href="mailto:gka9796@gmail.com">gka9796@gmail.com</a>으로 보내 주세요.</p>
+    <p>방침이 바뀌면 이 페이지에 변경 내용과 날짜를 게시합니다.</p>
+  </section>
+
+  <section>
+    <h2>English summary</h2>
+    <p class="en">"One Turn Kingdom" is a single-file, offline mini game. It has no accounts, ads, purchases or analytics. Game progress, best scores and the sound setting are stored only in your device's <code>localStorage</code> and are never uploaded. Inside Telegram, the official Telegram WebApp script is loaded only to match your theme and provide haptic feedback; no profile data is read. Contact: gka9796@gmail.com.</p>
+  </section>
+
+  <a class="home" href="./">← 한 턴 왕국으로 돌아가기</a>
+  <footer>© 2026 한 턴 왕국</footer>
+</main>
+</body>
+</html>

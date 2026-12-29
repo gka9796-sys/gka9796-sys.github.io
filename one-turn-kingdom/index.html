@@ -1,0 +1,2062 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c1322">
+<meta name="description" content="한 턴 왕국 — 5×5 작은 영지에서 짓고, 모집하고, 10턴의 침공을 막는 미니 영지 SLG.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%2317243f%27/%3E%3Cpath d=%27M12 44 L10 22 L22 32 L32 16 L42 32 L54 22 L52 44 Z%27 fill=%27%23f6c453%27/%3E%3Crect x=%2712%27 y=%2744%27 width=%2740%27 height=%277%27 rx=%273%27 fill=%27%23e9a92f%27/%3E%3Ccircle cx=%2732%27 cy=%2727%27 r=%273%27 fill=%27%23241603%27/%3E%3C/svg%3E">
+<title>한 턴 왕국 — 미니 영지 SLG</title>
+<style>
+:root{
+  --bg:#0c1322; --bgGlow:#243a6b;
+  --panel:#17243f; --panel2:#213257; --btn1:#2b3d66; --btn2:#223156;
+  --line:#32497c; --line2:#4865a8;
+  --ink:#f5eeda; --muted:#aab8d6;
+  --gold:#f6c453; --goldInk:#241803;
+  --ok:#7ee08f; --bad:#ff8484; --info:#7fc6ff;
+  --title:#fff3cf; --card1:#273a63; --card2:#1c2b4c; --soft:rgba(255,255,255,.05);
+  --pipOff:#243458; --pipBorder:#3f5688;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  min-height:100dvh; background:var(--bg); color:var(--ink);
+  font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none;
+  overflow-x:hidden; line-height:1.35;
+}
+body::before{content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(900px 460px at 50% -6%, var(--bgGlow) 0%, rgba(12,19,34,0) 70%),
+    radial-gradient(560px 300px at 104% 106%, #1b2a4d 0%, rgba(12,19,34,0) 70%);
+  opacity:.85;
+}
+button{font:inherit; color:inherit}
+#app{position:relative; z-index:1; max-width:1060px; margin:0 auto; min-height:100dvh;
+  padding: calc(env(safe-area-inset-top) + 6px) 10px calc(10px + env(safe-area-inset-bottom));
+  display:flex; flex-direction:column; gap:6px;}
+
+/* ---------- top bar ---------- */
+#topbar{display:flex; align-items:center; gap:5px; height:42px; flex:none;}
+.brand{display:flex; align-items:center; gap:5px; margin-right:auto; min-width:0;}
+.brand .crown{font-size:20px; color:var(--gold); line-height:1; text-shadow:0 0 10px rgba(246,196,83,.55);}
+.brand h1{font-family:"Jua","Pretendard",sans-serif; font-weight:400; font-size:19px; margin:0; letter-spacing:.3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+#turnPill{flex:none; height:30px; display:flex; align-items:center; padding:0 10px; border-radius:999px;
+  background:var(--panel); border:1px solid var(--line2); font-size:12.5px; font-weight:800; color:var(--gold); white-space:nowrap; font-variant-numeric:tabular-nums;}
+#turnPill.boss{border-color:#ff7b7b; color:#ffb3b3; background:#3a1622; animation:pulseB 1.1s infinite}
+@keyframes pulseB{50%{box-shadow:0 0 0 4px rgba(255,110,110,.22)}}
+.iconbtn{flex:none; width:36px; height:36px; border-radius:11px; border:1px solid var(--line); background:var(--panel);
+  font-size:16px; line-height:1; display:grid; place-items:center; cursor:pointer; padding:0;}
+.iconbtn:active{transform:scale(.94)}
+.iconbtn.on{border-color:var(--line2)}
+
+#wide{display:flex; flex-direction:column; gap:6px; flex:1; min-height:0;}
+#leftCol{display:flex; flex-direction:column; gap:6px; min-width:0;}
+#rightCol{display:flex; flex-direction:column; gap:6px; min-width:0;}
+
+/* ---------- resource chips ---------- */
+#resBar{display:grid; grid-template-columns:1fr 1fr 1fr 1.35fr; gap:5px;}
+.chip{position:relative; display:flex; align-items:center; gap:4px; height:34px; padding:0 7px; min-width:0;
+  background:var(--panel); border:1px solid var(--line); border-radius:11px; font-size:13.5px; font-variant-numeric:tabular-nums; overflow:hidden;}
+.chip .ci{font-size:15px; line-height:1; flex:none}
+.chip b{font-size:15px; font-weight:800; line-height:1}
+.chip i{font-style:normal; font-size:11px; color:var(--ok); margin-left:auto; font-weight:700; white-space:nowrap}
+.chip.hp b{color:var(--ink)}
+.chip.hp .max{font-size:11px; color:var(--muted); margin-left:-2px}
+.chip.hp .hbar{position:absolute; left:0; right:0; bottom:0; height:3px; background:rgba(255,255,255,.08)}
+.chip.hp .hbar span{display:block; height:100%; background:#ff7b7b; width:var(--p,100%); transition:width .3s}
+.chip.hp.low{border-color:#ff7b7b}
+.chip.bump b{animation:bump .28s}
+@keyframes bump{40%{transform:scale(1.28); color:var(--gold)}}
+
+/* ---------- AP bar ---------- */
+#apBar{display:flex; align-items:center; gap:6px; height:40px;}
+.apLabel{font-size:12px; color:var(--muted); white-space:nowrap}
+.pips{display:flex; gap:4px}
+.pip{width:13px; height:13px; border-radius:50%; background:var(--pipOff); border:1.5px solid var(--pipBorder); transition:background .2s, box-shadow .2s}
+.pip.on{background:var(--gold); border-color:#ffe7a6; box-shadow:0 0 8px rgba(246,196,83,.65)}
+#btnEndTurn{margin-left:auto; height:38px; padding:0 14px; border-radius:12px; border:none; cursor:pointer; white-space:nowrap;
+  background:linear-gradient(180deg,#ffd86b,#e9a92f); color:#241603; font-weight:900; font-size:15px; letter-spacing:.3px;
+  font-family:"Jua","Pretendard",sans-serif; box-shadow:0 3px 0 #96690e;}
+#btnEndTurn:active{transform:translateY(2px); box-shadow:0 1px 0 #96690e}
+#btnEndTurn:disabled{opacity:.45}
+
+/* ---------- board ---------- */
+#boardWrap{position:relative; width:100%; max-width:520px; margin:0 auto; aspect-ratio:1/1; flex:none;}
+#boardWrap.shake{animation:shake .3s}
+#boardWrap.shakeBig{animation:shake .45s; }
+@keyframes shake{0%,100%{transform:translate(0,0)}20%{transform:translate(-4px,2px)}40%{transform:translate(4px,-2px)}60%{transform:translate(-3px,-1px)}80%{transform:translate(2px,1px)}}
+#board{position:absolute; inset:0; display:grid; grid-template-columns:repeat(5,1fr); grid-template-rows:repeat(5,1fr); gap:4px;}
+.tile{position:relative; border:none; padding:0; margin:0; border-radius:12px; overflow:hidden; cursor:pointer;
+  background:#2a3a5a; color:#fff; transition:transform .07s; touch-action:manipulation; min-width:0; min-height:0; isolation:isolate;}
+.tile:active{transform:scale(.955)}
+.tile.blank{background:linear-gradient(160deg,#1c2a49,#152038); cursor:default; box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.t-plain{background:linear-gradient(160deg,#4c7f55 0%,#33603f 100%)}
+.t-forest{background:linear-gradient(160deg,#215441 0%,#153b2c 100%)}
+.t-mine{background:linear-gradient(160deg,#4d5672 0%,#323a54 100%)}
+.t-ruin{background:linear-gradient(160deg,#5b4c7b 0%,#3a2f55 100%)}
+.t-castle{background:linear-gradient(160deg,#a97a2c 0%,#6a4813 100%)}
+.t-gate{background:linear-gradient(160deg,#4b1a28 0%,#2a0c16 100%)}
+.t-bossgate{background:linear-gradient(160deg,#3e1642 0%,#210b25 100%)}
+.tile .art{position:absolute; inset:0; display:block; pointer-events:none}
+.tile .art svg{width:100%; height:100%; display:block}
+.tile.neutral{filter:saturate(.42) brightness(.74)}
+.tile.neutral .art{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.16); border-radius:12px}
+.tile.owned{box-shadow:inset 0 0 0 2px rgba(246,196,83,.78)}
+.tile.owned .art{box-shadow:inset 0 0 0 1px rgba(0,0,0,.18); border-radius:12px}
+.tile.gate,.tile.bossgate{filter:none}
+.tile.sel{outline:3px solid #ffffff; outline-offset:-2px; z-index:4}
+.tile.canMove{outline:3px solid #7fd3ff; outline-offset:-2px; animation:pulse .9s infinite; z-index:3}
+.tile.canTarget{outline:3px solid #ff6b6b; outline-offset:-2px; animation:pulse .7s infinite; z-index:3}
+@keyframes pulse{50%{filter:brightness(1.25)}}
+.tile.threat::before{content:""; position:absolute; inset:0; z-index:2; pointer-events:none; border-radius:12px;
+  background:repeating-linear-gradient(135deg, rgba(255,74,74,.42) 0 6px, rgba(255,74,74,.05) 6px 12px);}
+.tile.threatMove::after{content:""; position:absolute; inset:3px; z-index:2; pointer-events:none; border-radius:9px;
+  border:2px dashed rgba(255,196,90,.85);}
+.tile.boom{animation:boom .35s}
+@keyframes boom{30%{filter:brightness(2) saturate(1.5)}}
+.tile.popin .tok{animation:popin .28s}
+@keyframes popin{0%{transform:translate(-50%,-52%) scale(.4); opacity:0}70%{transform:translate(-50%,-52%) scale(1.16)}100%{transform:translate(-50%,-52%) scale(1)}}
+
+.bmini{position:absolute; left:4%; top:4%; z-index:5; font-size:12px; line-height:1; background:rgba(10,16,30,.72); border-radius:6px; padding:1px 3px;}
+.glabel{position:absolute; left:0; right:0; bottom:3px; z-index:4; text-align:center; font-size:9px; font-weight:800; color:rgba(255,255,255,.78); letter-spacing:.2px; text-shadow:0 1px 2px #000; pointer-events:none}
+
+.tok{position:absolute; left:50%; top:50%; width:74%; height:74%; transform:translate(-50%,-52%); z-index:3;
+  border-radius:15px; display:grid; place-items:center; pointer-events:none;}
+.tok svg{width:80%; height:80%; display:block}
+.tok.p{background:linear-gradient(180deg,#2f62d0,#1f47b0); box-shadow:0 2px 0 #142a6b, inset 0 0 0 2px rgba(214,229,255,.85);}
+.tok.e{background:linear-gradient(180deg,#b83f4f,#8c2436); box-shadow:0 2px 0 #4a0d18, inset 0 0 0 2px rgba(255,190,198,.8);}
+.tok.boss{background:linear-gradient(180deg,#7d3bb0,#3f1a6b); box-shadow:0 2px 0 #1f0b38, inset 0 0 0 2px rgba(255,214,120,.95); width:82%; height:82%;}
+.tok.boss svg{width:86%; height:86%}
+
+.hpbar{position:absolute; left:9%; right:9%; bottom:4%; height:5px; z-index:4; border-radius:3px; background:rgba(0,0,0,.6); overflow:hidden; pointer-events:none}
+.hpbar>i{display:block; height:100%; border-radius:3px; background:#59e08a; transition:width .25s}
+.hpbar.e>i{background:#ff5f6d}
+.hpbar.b>i{background:#ffd166}
+.hpn{position:absolute; right:5%; top:4%; z-index:5; font-size:11px; font-weight:900; line-height:1; color:#fff; text-shadow:0 1px 2px #000, 0 0 5px #000; pointer-events:none; font-variant-numeric:tabular-nums}
+.hpn.castle{top:auto; bottom:11%; left:0; right:0; text-align:center; font-size:12px}
+.estack{position:absolute; right:4%; bottom:10%; z-index:6; font-size:11px; font-weight:900; line-height:1.15; padding:1px 5px; border-radius:7px; background:rgba(16,8,12,.86); color:#ffd2d2; pointer-events:none; border:1px solid rgba(255,120,120,.5)}
+.intent{position:absolute; left:4%; top:4%; z-index:5; font-size:11px; font-weight:900; line-height:1.15; padding:1px 4px; border-radius:6px; background:#a01f30; color:#fff; pointer-events:none; box-shadow:0 1px 0 #570b16}
+.intent.mv{background:#6a5312; color:#ffe9a8; box-shadow:0 1px 0 #3f3006}
+.tbadge{position:absolute; right:4%; bottom:12%; z-index:6; font-size:12px; font-weight:900; line-height:1.15; padding:1px 5px; border-radius:7px; background:#c0202f; color:#fff; pointer-events:none; box-shadow:0 1px 0 #5c0a13}
+.tbadge.safe{background:#1e6b3a; box-shadow:0 1px 0 #0c3a1e}
+
+/* ---------- fx layer ---------- */
+#fx{position:absolute; inset:0; z-index:20; pointer-events:none; overflow:visible}
+.pop{position:absolute; transform:translate(-50%,-50%); white-space:nowrap; font-weight:900; font-size:17px; line-height:1;
+  color:#fff; text-shadow:0 2px 0 rgba(0,0,0,.75), 0 0 8px rgba(0,0,0,.55); animation:popup .95s cubic-bezier(.2,.9,.3,1) forwards;}
+.pop.dmg{color:#ffd2d2; font-size:20px}
+.pop.kill{color:#ffe27a; font-size:15px}
+.pop.gain{color:#b9ffc6; font-size:14px}
+.pop.gain.sm{font-size:12.5px}
+.pop.mv{color:#cfe9ff; font-size:12px}
+.pop.heal{color:#9dffc2; font-size:14px}
+@keyframes popup{0%{opacity:0; transform:translate(-50%,-30%) scale(.6)}18%{opacity:1; transform:translate(-50%,-70%) scale(1.18)}100%{opacity:0; transform:translate(-50%,-190%) scale(1)}}
+.slash{position:absolute; width:58%; height:6px; border-radius:4px; background:linear-gradient(90deg,rgba(255,255,255,0),#fff,rgba(255,255,255,0));
+  transform:translate(-50%,-50%) rotate(-35deg); animation:slash .28s ease-out forwards; mix-blend-mode:screen;}
+@keyframes slash{0%{opacity:0; width:10%}40%{opacity:1; width:72%}100%{opacity:0; width:80%}}
+#banner{position:absolute; left:50%; top:8px; transform:translateX(-50%); z-index:30; pointer-events:none; max-width:94%;
+  padding:5px 12px; border-radius:999px; background:rgba(9,14,28,.9); border:1px solid var(--line2); color:#f6f2e6;
+  font-size:12.5px; font-weight:800; white-space:nowrap; opacity:0; transition:opacity .2s; text-align:center; overflow:hidden; text-overflow:ellipsis;}
+#banner.on{opacity:1}
+#banner.boss{border-color:#ff7b7b; color:#ffc4c4; background:rgba(46,10,18,.92)}
+#banner.toast{border-color:#4e6aa8; color:#e8efff; top:auto; bottom:6px}
+
+/* ---------- forecast ---------- */
+#forecast{display:flex; align-items:center; gap:5px; flex-wrap:wrap; min-height:30px; padding:4px 9px;
+  background:var(--panel); border:1px solid var(--line); border-radius:11px; font-size:12.5px; font-variant-numeric:tabular-nums;}
+#forecast .lead{color:var(--muted); font-size:11px; font-weight:700; margin-right:1px}
+#forecast .fg{color:var(--ok); font-weight:800}
+#forecast .fb{color:var(--bad); font-weight:900}
+#forecast .fsafe{color:var(--info); font-weight:700}
+#forecast .fsep{color:var(--line2)}
+
+/* ---------- right column (panel) ---------- */
+#rightCol{margin-top:2px}
+#actionPanel{background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:10px; display:flex; flex-direction:column; gap:7px; min-height:126px;}
+#panelHead{display:flex; align-items:center; gap:6px; min-width:0}
+#panelIcon{font-size:18px; line-height:1; flex:none}
+#panelTitle{font-size:14.5px; font-weight:800; line-height:1.25; min-width:0}
+#panelTitle .sub{font-weight:600; color:var(--muted); font-size:12px; margin-left:4px}
+#panelMeta{font-size:12.5px; color:var(--muted); line-height:1.45}
+#panelMeta b{color:var(--ink)}
+#panelMeta .g{color:var(--ok)}
+#panelMeta .r{color:var(--bad)}
+#actions{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px}
+#actions:empty{display:none}
+.abtn{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; min-height:52px; padding:5px 3px;
+  border-radius:12px; border:1px solid var(--line2); background:linear-gradient(180deg,var(--btn1),var(--btn2)); color:var(--ink);
+  cursor:pointer; line-height:1.15; min-width:0; transition:transform .06s;}
+.abtn .at{font-size:13px; font-weight:800; display:flex; align-items:center; gap:3px; white-space:nowrap}
+.abtn .ac{font-size:11px; color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums}
+.abtn:active{transform:translateY(1px)}
+.abtn:disabled{opacity:.42; cursor:default}
+.abtn.primary{background:linear-gradient(180deg,#2a62d6,#1f4cb0); border-color:#8ab6ff; color:#f7f2e4}
+.abtn.primary .ac{color:#dfe9ff}
+.abtn.warn .ac{color:#ffe3e3}
+.abtn.good .ac{color:#e2f8ea}
+.abtn.warn{background:linear-gradient(180deg,#c9485a,#9c2c3e); border-color:#ff9aa8; color:#fff6f2}
+.abtn.good{background:linear-gradient(180deg,#2f7d4f,#1f5e3a); border-color:#7fe0a5; color:#f4fff6}
+.abtn.wide{grid-column:span 2}
+.abtn.full{grid-column:1 / -1}
+#logLine{font-size:11.5px; color:var(--muted); min-height:16px; padding:0 4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+#logList{display:none; flex-direction:column; gap:3px; font-size:12px; color:var(--muted); padding:0 2px; max-height:200px; overflow:auto}
+#logList div{padding:3px 0; border-bottom:1px dashed rgba(255,255,255,.07)}
+#logList b{color:var(--gold); font-weight:700; margin-right:5px}
+
+/* ---------- modals ---------- */
+.modal{position:fixed; inset:0; z-index:60; display:none; align-items:center; justify-content:center; padding:14px;
+  background:rgba(4,8,18,.74); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);}
+.modal.open{display:flex}
+.sheet{width:100%; max-width:430px; max-height:calc(100dvh - 28px); overflow:auto; -webkit-overflow-scrolling:touch;
+  background:var(--panel); border:1px solid var(--line2); border-radius:22px; padding:18px 16px calc(16px + env(safe-area-inset-bottom));
+  box-shadow:0 18px 50px rgba(0,0,0,.6); animation:sheetin .22s ease-out;}
+@keyframes sheetin{from{transform:translateY(14px) scale(.97); opacity:0}}
+.emblem{width:64px; height:64px; margin:2px auto 4px; border-radius:20px; display:grid; place-items:center; font-size:36px; color:#2a1a02;
+  background:radial-gradient(circle at 35% 25%, #ffe79a, #e9a92f 65%, #b57c14); box-shadow:0 6px 0 #7a5308, 0 0 30px rgba(246,196,83,.35);}
+.game-title{font-family:"Jua","Pretendard",sans-serif; font-weight:400; font-size:32px; text-align:center; margin:8px 0 2px; letter-spacing:1px; color:var(--title);}
+.tagline{text-align:center; color:var(--gold); font-size:13px; font-weight:800; margin:0 0 10px}
+.oneguide{text-align:center; font-size:13.5px; color:var(--ink); background:var(--soft); border:1px solid var(--line); border-radius:12px; padding:9px 10px; margin:0 0 12px; line-height:1.5}
+.oneguide b{color:var(--gold)}
+.bigbtn{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; width:100%; min-height:56px; border-radius:15px; padding:8px 10px; cursor:pointer;
+  border:1px solid var(--line2); background:linear-gradient(180deg,var(--btn1),var(--btn2)); color:var(--ink); margin:0 0 8px;}
+.bigbtn .bt{font-size:16px; font-weight:900}
+.bigbtn .bs{font-size:11.5px; color:var(--muted)}
+.bigbtn.primary{background:linear-gradient(180deg,#ffd86b,#e9a92f); color:#241603; border-color:#fff0bd; box-shadow:0 4px 0 #96690e;}
+.bigbtn.primary .bs{color:#4a3407}
+.bigbtn:active{transform:translateY(2px)}
+.bigbtn.good{background:linear-gradient(180deg,#2a62d6,#1f4cb0); border-color:#8ab6ff; color:#f7f2e4}
+.bigbtn.good .bs{color:#dfe9ff}
+.startFoot{display:flex; gap:8px; margin-top:2px}
+.startFoot button{flex:1; min-height:42px; border-radius:12px; border:1px solid var(--line); background:transparent; color:var(--muted); cursor:pointer; font-size:13px; font-weight:700}
+.bestline{text-align:center; color:var(--muted); font-size:11.5px; margin-top:10px; line-height:1.5}
+.confirmBox{background:rgba(255,110,110,.12); border:1px solid #a5424f; border-radius:12px; padding:10px; font-size:12.5px; margin:0 0 8px; line-height:1.5}
+.enLine{text-align:center; color:var(--muted); font-size:11px; margin-top:8px}
+
+.modalhead{display:flex; align-items:center; gap:8px; margin-bottom:10px}
+.modalhead h2{font-family:"Jua","Pretendard",sans-serif; font-weight:400; font-size:22px; margin:0; color:var(--title); letter-spacing:.5px}
+.modalhead .x{margin-left:auto; width:34px; height:34px; border-radius:10px; border:1px solid var(--line); background:transparent; color:var(--muted); font-size:16px; cursor:pointer}
+.modalsub{color:var(--muted); font-size:12.5px; margin:-6px 0 10px}
+
+/* decree cards */
+.dcards{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.dcard{display:flex; flex-direction:column; align-items:center; text-align:center; gap:5px; padding:12px 7px; border-radius:16px; cursor:pointer;
+  border:1.5px solid var(--line2); background:linear-gradient(180deg,var(--card1),var(--card2)); color:var(--ink); min-height:168px; transition:transform .08s;}
+.dcard:active{transform:scale(.97)}
+.dcard .di{font-size:30px; line-height:1}
+.dcard .dn{font-size:15px; font-weight:900; color:var(--title)}
+.dcard .dg{font-size:12px; color:var(--ok); font-weight:800; line-height:1.35}
+.dcard .db{font-size:12px; color:var(--bad); font-weight:800; line-height:1.35; margin-top:auto}
+.dcard .pick{margin-top:4px; font-size:11px; color:var(--muted)}
+
+/* result */
+.grade{width:92px; height:92px; margin:4px auto 6px; border-radius:26px; display:grid; place-items:center; font-family:"Jua","Pretendard",sans-serif; font-size:56px; line-height:1; color:#241603;}
+.grade.S{background:radial-gradient(circle at 35% 25%, #fff2b0, #f6c453 55%, #c98f1c); box-shadow:0 6px 0 #8a5f0c, 0 0 34px rgba(246,196,83,.55)}
+.grade.A{background:radial-gradient(circle at 35% 25%, #d6e8ff, #7fb5ff 55%, #3e79d6); box-shadow:0 6px 0 #28518f; color:#0d1f42}
+.grade.B{background:radial-gradient(circle at 35% 25%, #c9f5d4, #6fd08d 55%, #2f8a50); box-shadow:0 6px 0 #1f5d36; color:#0c2a17}
+.grade.C{background:radial-gradient(circle at 35% 25%, #e2e6f0, #a7b0c4 55%, #6a7389); box-shadow:0 6px 0 #444b5e; color:#1a1f2c}
+.rtitle{text-align:center; font-family:"Jua","Pretendard",sans-serif; font-size:26px; margin:2px 0 2px; color:var(--title)}
+.rsub{text-align:center; color:var(--muted); font-size:12.5px; margin:0 0 10px}
+.rscore{text-align:center; font-size:34px; font-weight:900; color:var(--gold); line-height:1.1; font-variant-numeric:tabular-nums}
+.rscore small{font-size:13px; color:var(--muted); font-weight:700; margin-left:3px}
+.rnew{display:inline-block; margin:4px auto 0; font-size:11.5px; font-weight:900; color:var(--goldInk); background:var(--gold); border-radius:999px; padding:2px 10px}
+.rstats{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:12px 0 12px}
+.rstat{background:var(--soft); border:1px solid var(--line); border-radius:12px; padding:7px 2px; text-align:center}
+.rstat .rl{font-size:10.5px; color:var(--muted); display:block}
+.rstat .rv{font-size:16px; font-weight:900; font-variant-numeric:tabular-nums}
+
+/* codex / help */
+.cdxsec{font-size:12px; font-weight:900; color:var(--gold); margin:12px 0 5px; letter-spacing:.4px}
+.cdxgrid{display:grid; grid-template-columns:1fr 1fr; gap:6px}
+.cdx{display:flex; align-items:center; gap:7px; background:var(--soft); border:1px solid var(--line); border-radius:12px; padding:7px 8px; min-width:0}
+.cdx .ce{font-size:20px; flex:none; line-height:1; width:24px; text-align:center}
+.cdx .cn{font-size:12.5px; font-weight:800; line-height:1.2}
+.cdx .cd{font-size:11px; color:var(--muted); line-height:1.3}
+.helplist{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:7px}
+.helplist li{font-size:13px; line-height:1.5; background:var(--soft); border:1px solid var(--line); border-radius:12px; padding:8px 10px}
+.helplist li b{color:var(--gold)}
+.helplist li .k{display:inline-block; min-width:18px; font-weight:900; color:var(--gold)}
+
+/* ---------- desktop layout ---------- */
+@media (min-width:900px){
+  #app{padding-top:calc(env(safe-area-inset-top) + 14px); gap:10px}
+  #wide{display:grid; grid-template-columns:minmax(380px,520px) minmax(300px,420px); gap:20px; justify-content:center; align-items:start;}
+  #leftCol{gap:8px}
+  #rightCol{margin-top:0; gap:8px}
+  #actionPanel{min-height:250px; padding:14px}
+  #panelTitle{font-size:16px}
+  #panelMeta{font-size:13px}
+  .abtn{min-height:58px}
+  .abtn .at{font-size:14px}
+  .abtn .ac{font-size:12px}
+  #logLine{display:none}
+  #logList{display:flex}
+  .brand h1{font-size:22px}
+}
+@media (max-width:359px){
+  .brand h1{font-size:16px}
+  .chip{font-size:12px}
+  .abtn .at{font-size:12px}
+  #actions{gap:4px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001s !important; transition-duration:.001s !important}
+}
+</style>
+<style id="tg-theme">
+/* Telegram WebApp 테마 브리지 (JS가 themeParams로 한 번 더 덮어씀) */
+html[data-tg="dark"]{--bg:#17212b;--bgGlow:#2c4a72;--panel:#1f2c3a;--panel2:#27374a;--btn1:#2c3f56;--btn2:#243447;--line:#35485c;--line2:#4a6582;--ink:#f1f5f9;--muted:#a9bccf;--gold:#f6c453;--goldInk:#241803;--ok:#7fe0a0;--bad:#ff8f8f;--info:#8fd0ff;--title:#fff3cf;--card1:#283a5c;--card2:#1c2a44;--soft:rgba(255,255,255,.05);--pipOff:#243458;--pipBorder:#3f5688;}
+html[data-tg="light"]{--bg:#eef1f6;--bgGlow:#c6d6ee;--panel:#ffffff;--panel2:#eef3fa;--btn1:#e8effb;--btn2:#d9e4f6;--line:#c3cfe2;--line2:#8aa2c6;--ink:#141c2e;--muted:#465670;--gold:#8a5600;--goldInk:#fff7e0;--ok:#1b7a43;--bad:#bf2a39;--info:#1a5fa8;--title:#3a2a00;--card1:#f1f5fc;--card2:#e4ecf8;--soft:rgba(20,40,80,.05);--pipOff:#d3dcec;--pipBorder:#a3b4cf;}
+html[data-tg] body::before{opacity:.6}
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand"><span class="crown" aria-hidden="true">♛</span><h1>한 턴 왕국</h1></div>
+    <div id="turnPill" aria-live="polite">턴 1/10</div>
+    <button id="btnCodex" class="iconbtn" aria-label="도감" title="도감">📖</button>
+    <button id="btnSound" class="iconbtn" aria-label="소리 끄기" title="소리">🔊</button>
+    <button id="btnMenu" class="iconbtn" aria-label="메뉴" title="메뉴">☰</button>
+  </header>
+
+  <div id="wide">
+    <section id="leftCol">
+      <div id="resBar">
+        <div class="chip" id="chip-food"><span class="ci" aria-hidden="true">🌾</span><b id="v-food">5</b><i id="i-food">+0</i></div>
+        <div class="chip" id="chip-wood"><span class="ci" aria-hidden="true">🪵</span><b id="v-wood">6</b><i id="i-wood">+0</i></div>
+        <div class="chip" id="chip-gold"><span class="ci" aria-hidden="true">🪙</span><b id="v-gold">6</b><i id="i-gold">+0</i></div>
+        <div class="chip hp" id="chip-hp"><span class="ci" aria-hidden="true">🏰</span><b id="v-hp">20</b><span class="max" id="v-hpmax">/20</span><span class="hbar"><span id="v-hpbar"></span></span></div>
+      </div>
+      <div id="apBar">
+        <span class="apLabel">행동력</span>
+        <div class="pips" id="apPips" aria-hidden="true"></div>
+        <button id="btnEndTurn">턴 종료 ▶</button>
+      </div>
+      <div id="boardWrap">
+        <div id="board"></div>
+        <div id="fx"></div>
+        <div id="banner"></div>
+      </div>
+      <div id="forecast"></div>
+    </section>
+    <section id="rightCol">
+      <div id="actionPanel">
+        <div id="panelHead"><span id="panelIcon" aria-hidden="true">🏰</span><div id="panelTitle"></div></div>
+        <div id="panelMeta"></div>
+        <div id="actions"></div>
+      </div>
+      <div id="logLine"></div>
+      <div id="logList"></div>
+    </section>
+  </div>
+</div>
+
+<div class="modal" id="modal-start" role="dialog" aria-modal="true" aria-label="한 턴 왕국 시작"><div class="sheet" id="startSheet"></div></div>
+<div class="modal" id="modal-decree" role="dialog" aria-modal="true" aria-label="왕의 칙령"><div class="sheet" id="decreeSheet"></div></div>
+<div class="modal" id="modal-result" role="dialog" aria-modal="true" aria-label="결과"><div class="sheet" id="resultSheet"></div></div>
+<div class="modal" id="modal-codex" role="dialog" aria-modal="true" aria-label="왕국 도감"><div class="sheet" id="codexSheet"></div></div>
+<div class="modal" id="modal-help" role="dialog" aria-modal="true" aria-label="도움말"><div class="sheet" id="helpSheet"></div></div>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>if(!(window.Telegram&&window.Telegram.WebApp)){document.write('<script src="vendor/telegram-web-app.js"><\/script>');}</script>
+<script>
+(function(){
+  try{
+    var tg = window.Telegram && window.Telegram.WebApp; if (!tg) return;
+    var root = document.documentElement;
+    var inTg = !!(tg.initData && tg.initData.length) || (tg.platform && tg.platform !== 'unknown');
+    function rgb(h){ h=String(h||'').replace('#',''); if(h.length===3) h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2]; if(h.length!==6) return null; var n=parseInt(h,16); if(isNaN(n)) return null; return [(n>>16)&255,(n>>8)&255,n&255]; }
+    function lum(c){ var a=c.map(function(v){ v/=255; return v<=0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055,2.4); }); return 0.2126*a[0]+0.7152*a[1]+0.0722*a[2]; }
+    function cr(a,b){ var x=lum(a), y=lum(b); var hi=Math.max(x,y), lo=Math.min(x,y); return (hi+0.05)/(lo+0.05); }
+    function hex(c){ return '#'+c.map(function(v){ var s=Math.round(Math.max(0,Math.min(255,v))).toString(16); return s.length<2?'0'+s:s; }).join(''); }
+    function mix(a,b,t){ return [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, a[2]+(b[2]-a[2])*t]; }
+    function adj(fg, bg, min){ var cur=fg.slice(); var to = lum(bg)<0.4 ? [255,255,255] : [0,0,0]; for (var i=0;i<48 && cr(cur,bg)<min;i++) cur = mix(cur,to,0.08); return cur; }
+    function apply(){
+      if (!inTg) return;
+      var p = tg.themeParams || {}; var dark = (tg.colorScheme || 'dark') === 'dark';
+      root.setAttribute('data-tg', dark ? 'dark' : 'light');
+      var cs = getComputedStyle(root);
+      function v(n){ return cs.getPropertyValue(n).trim(); }
+      var bg = rgb(p.secondary_bg_color || p.bg_color), panel = rgb(p.bg_color || p.secondary_bg_color), text = rgb(p.text_color), hint = rgb(p.hint_color);
+      if (bg && panel && text){
+        root.style.setProperty('--bg', hex(bg));
+        root.style.setProperty('--panel', hex(panel));
+        root.style.setProperty('--panel2', hex(mix(panel, text, 0.07)));
+        root.style.setProperty('--btn1', hex(mix(panel, text, 0.10)));
+        root.style.setProperty('--btn2', hex(mix(panel, text, 0.16)));
+        root.style.setProperty('--line', hex(mix(panel, text, 0.20)));
+        root.style.setProperty('--line2', hex(mix(panel, text, 0.32)));
+        root.style.setProperty('--ink', hex(adj(text, panel, 7)));
+        var muted = adj(hint || mix(text, panel, 0.38), panel, 4.6); muted = adj(muted, bg, 4.6);
+        root.style.setProperty('--muted', hex(muted));
+        root.style.setProperty('--soft', dark ? 'rgba(255,255,255,.05)' : 'rgba(20,40,80,.05)');
+        root.style.setProperty('--card1', hex(mix(panel, text, 0.07)));
+        root.style.setProperty('--card2', hex(mix(panel, text, 0.03)));
+        root.style.setProperty('--bgGlow', dark ? hex(mix(bg, [70,120,190], 0.30)) : hex(mix(bg, [120,160,220], 0.35)));
+      }
+      try { tg.setHeaderColor(p.header_bg_color || p.bg_color || (dark ? '#17212b' : '#ffffff')); } catch(e){}
+      try { tg.setBackgroundColor(p.secondary_bg_color || p.bg_color || (dark ? '#17212b' : '#ffffff')); } catch(e){}
+      try { tg.setBottomBarColor && tg.setBottomBarColor(p.secondary_bg_color || p.bg_color || (dark ? '#17212b' : '#ffffff')); } catch(e){}
+    }
+    apply();
+    try { if (inTg) tg.onEvent && tg.onEvent('themeChanged', apply); } catch(e){}
+    try { if (inTg) { tg.ready(); tg.expand(); } } catch(e){}
+    try { if (inTg) tg.enableClosingConfirmation && tg.enableClosingConfirmation(); } catch(e){}
+    try { if (inTg) tg.disableVerticalSwipes && tg.disableVerticalSwipes(); } catch(e){}
+  }catch(e){}
+})();
+</script>
+<script>
+(function(){
+'use strict';
+
+/* =====================================================================
+   0. 상수 · 유틸
+   ===================================================================== */
+const N = 5;
+const CASTLE = {r:4, c:2};
+const GATES = [{r:0, c:0}, {r:0, c:4}];
+const BOSSGATE = {r:0, c:2};
+const DIRS = [[-1,0],[1,0],[0,-1],[0,1]];
+const TOWER_RANGE = 2, TOWER_DMG = 2;
+const DECREE_TURNS = [4, 7, 10];
+const LS = {save:'otk.save', bestFree:'otk.best.free', bestDaily:'otk.best.daily', muted:'otk.muted'};
+const VERSION = '1.0.0';
+
+const $ = (s, el) => (el||document).querySelector(s);
+function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
+function inBounds(r,c){ return r>=0 && r<N && c>=0 && c<N; }
+function idx(r,c){ return r*N + c; }
+function mulberry32(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function hashStr(s){ let h=2166136261>>>0; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } return h>>>0; }
+function todayKST(){ return new Date(Date.now() + 9*3600*1000).toISOString().slice(0,10); }
+function sleep(ms){ return new Promise(res=>setTimeout(res, ms)); }
+function esc(s){ return String(s).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch])); }
+
+const TERRAIN = {
+  plain:   {name:'평지',  desc:'건설에 좋은 땅'},
+  forest:  {name:'숲',    desc:'벌목장 목재 +2 추가 · 이 칸에 선 유닛은 받는 피해 −1'},
+  mine:    {name:'금광',  desc:'금광 금화 +2 추가'},
+  ruin:    {name:'유적',  desc:'발굴하면 금화 +6 · 식량 +5 (1회)'},
+  castle:  {name:'성채',  desc:'성벽이 0이 되면 패배 · 여기서 유닛을 모집'},
+  gate:    {name:'적 성문', desc:'적이 쏟아져 나오는 곳'},
+  bossgate:{name:'보스 성문', desc:'10턴, 오크 대장이 이곳에서 나온다'},
+};
+
+const BUILD = {
+  farm:     {name:'농장',   icon:'🌾', cost:{wood:2},         desc:'매 턴 식량 +2'},
+  lumber:   {name:'벌목장', icon:'🪵', cost:{gold:2},         desc:'매 턴 목재 +1 (숲이면 +3)'},
+  mine:     {name:'금광',   icon:'⛏️', cost:{wood:2},         desc:'매 턴 금화 +1 (금광 타일이면 +3)'},
+  tower:    {name:'방어탑', icon:'🏹', cost:{wood:3, gold:1}, desc:'매 턴 사거리 2의 적 1체에게 피해 2'},
+  barracks: {name:'병영',   icon:'⚔️', cost:{wood:3, gold:2}, desc:'모집 비용 −1🪙 · 유닛 상한 +2'},
+};
+const BUILD_HP = {farm:6, lumber:6, mine:6, tower:10, barracks:12};
+const BUILD_ORDER = ['farm','lumber','mine','tower','barracks'];
+
+const UNITS = {
+  spear:  {name:'창병', icon:'🛡️', cost:3, food:1, hp:6, atk:2, range:1, move:1, melee:true,  desc:'튼튼한 앞줄 · 근접 공격을 1 되받아침'},
+  archer: {name:'궁수', icon:'🏹', cost:4, food:1, hp:4, atk:2, range:2, move:1, melee:false, desc:'사거리 2 · 뒤에서 안전하게 쏨'},
+  knight: {name:'기사', icon:'🐎', cost:6, food:2, hp:9, atk:3, range:1, move:2, melee:true,  desc:'이동 2칸 돌격 · 근접 반격 1'},
+};
+const UNIT_ORDER = ['spear','archer','knight'];
+
+const ENEMIES = {
+  slime:  {name:'슬라임',   hp:3,  atk:1, icon:'🟢'},
+  goblin: {name:'고블린',   hp:5,  atk:2, icon:'👺'},
+  orc:    {name:'오크',     hp:9,  atk:3, icon:'👹'},
+  boss:   {name:'오크 대장', hp:22, atk:5, icon:'👑'},
+};
+
+const WAVES = {
+  1:['slime'],
+  2:['slime','slime'],
+  3:['goblin','slime'],
+  4:['goblin','goblin'],
+  5:['slime','goblin','slime'],
+  6:['goblin','orc','goblin'],
+  7:['goblin','slime','goblin'],
+  8:['orc','goblin'],
+  9:['orc','goblin','slime'],
+  10:['goblin','boss','orc'],
+};
+
+/* =====================================================================
+   1. 상태 생성
+   ===================================================================== */
+function newState(mode, seed, extra){
+  const rng = mulberry32(seed >>> 0);
+  const tiles = [];
+  for (let i=0;i<N*N;i++) tiles.push({terrain:'plain', owner:false, building:null});
+  tiles[idx(0,0)].terrain = 'gate';
+  tiles[idx(0,1)].terrain = 'forest';
+  tiles[idx(0,2)].terrain = 'bossgate';
+  tiles[idx(0,3)].terrain = 'mine';
+  tiles[idx(0,4)].terrain = 'gate';
+  const pool = ['forest','forest','mine','mine','ruin','ruin','plain','plain','plain','plain'];
+  for (let i=pool.length-1;i>0;i--){ const j=Math.floor(rng()*(i+1)); const tmp=pool[i]; pool[i]=pool[j]; pool[j]=tmp; }
+  let k=0;
+  for (let r=1;r<=2;r++) for (let c=0;c<N;c++) tiles[idx(r,c)].terrain = pool[k++];
+  tiles[idx(4,2)].terrain = 'castle';
+  for (let c=0;c<N;c++) tiles[idx(4,c)].owner = true;
+  for (let c=1;c<=3;c++) tiles[idx(3,c)].owner = true;
+
+  const st = {
+    v:1, mode: mode||'free', seed: seed>>>0, rngS: (seed ^ 0x9e3779b9)>>>0,
+    date: (extra && extra.date) || null,
+    turn: 1, phase: 'day',
+    res: {food:5, wood:6, gold:6},
+    castleHp: 20, castleMax: 20,
+    ap: 4, apMax: 4,
+    atkBonus: 0, unitCapBase: 5,
+    tiles, units: [], enemies: [], nextId: 1,
+    kills: 0, built: 0,
+    bossSpawned: false, bossDead: false,
+    usedDecrees: [], decreeChosen: [], decreePair: null, pendingDecree: false,
+    extraNextWave: 0,
+    log: [],
+    startedAt: Date.now(),
+  };
+  spawnWave(st);
+  return st;
+}
+
+function nextRnd(st){ st.rngS = (Math.imul(st.rngS, 1664525) + 1013904223) >>> 0; return st.rngS / 4294967296; }
+
+/* =====================================================================
+   2. 조회 도우미
+   ===================================================================== */
+function tileAt(st,r,c){ return (r>=0 && r<N && c>=0 && c<N) ? st.tiles[idx(r,c)] : null; }
+function unitAt(st,r,c){ for (const u of st.units){ if (u.r===r && u.c===c && u.hp>0) return u; } return null; }
+function enemiesAt(st,r,c){ const out=[]; for (const e of st.enemies){ if (e.r===r && e.c===c && e.hp>0) out.push(e); } return out; }
+function enemyAt(st,r,c){ // 그 칸에서 가장 약한 적(공격 대상)
+  let best=null; for (const e of st.enemies){ if (e.r!==r || e.c!==c || e.hp<=0) continue; if (!best || e.hp<best.hp || (e.hp===best.hp && e.id<best.id)) best=e; } return best; }
+function unitById(st,id){ for (const u of st.units){ if (u.id===id) return u; } return null; }
+function enemyById(st,id){ for (const e of st.enemies){ if (e.id===id) return e; } return null; }
+
+function countBuildings(st, type){ let n=0; for (const t of st.tiles){ if (t.building && t.building.type===type) n++; } return n; }
+function unitCap(st){ return st.unitCapBase + 2*countBuildings(st,'barracks'); }
+function recruitCost(st, type){ const disc = countBuildings(st,'barracks')>0 ? 1 : 0; return Math.max(1, UNITS[type].cost - disc); }
+function incomeOf(st){
+  let food=0, wood=0, gold=1; /* 성채 기본 금화 +1 */
+  for (const t of st.tiles){
+    if (!t.building) continue;
+    if (t.building.type==='farm') food += 2;
+    else if (t.building.type==='lumber') wood += 1 + (t.terrain==='forest' ? 2 : 0);
+    else if (t.building.type==='mine') gold += 1 + (t.terrain==='mine' ? 2 : 0);
+  }
+  return {food, wood, gold};
+}
+function isAdjacentOwned(st,r,c){
+  for (const d of DIRS){ const t = tileAt(st, r+d[0], c+d[1]); if (t && t.owner) return true; }
+  return false;
+}
+function canPay(st, cost){ return (cost.wood||0)<=st.res.wood && (cost.gold||0)<=st.res.gold && (cost.food||0)<=st.res.food; }
+function payCost(st, cost){ st.res.wood -= (cost.wood||0); st.res.gold -= (cost.gold||0); st.res.food -= (cost.food||0); }
+function costText(cost){ const a=[]; if(cost.wood) a.push(cost.wood+'🪵'); if(cost.gold) a.push(cost.gold+'🪙'); if(cost.food) a.push(cost.food+'🌾'); return a.join(' '); }
+function passable(st,r,c){
+  const t = tileAt(st,r,c); if (!t) return false;
+  if (t.terrain==='gate' || t.terrain==='bossgate' || t.terrain==='castle') return false;
+  if (t.building) return false;
+  if (unitAt(st,r,c) || enemyAt(st,r,c)) return false;
+  return true;
+}
+function pushLog(st, text){ st.log.push({t: st.turn, text}); if (st.log.length>40) st.log.shift(); }
+
+/* =====================================================================
+   3. 플레이어 행동
+   ===================================================================== */
+function reachableMoves(st, u){
+  const max = UNITS[u.type].move; const out=[]; const seen = new Set([u.r+','+u.c]);
+  let frontier = [[u.r,u.c,0]];
+  while (frontier.length){
+    const next=[];
+    for (const f of frontier){
+      const r=f[0], c=f[1], d=f[2];
+      if (d>=max) continue;
+      for (const dd of DIRS){
+        const nr=r+dd[0], nc=c+dd[1]; const key=nr+','+nc;
+        if (nr<0||nr>=N||nc<0||nc>=N||seen.has(key)) continue;
+        if (!passable(st,nr,nc)) continue;
+        seen.add(key); out.push({r:nr,c:nc}); next.push([nr,nc,d+1]);
+      }
+    }
+    frontier = next;
+  }
+  return out;
+}
+function attackTargets(st, u){
+  const range = UNITS[u.type].range;
+  return st.enemies.filter(e => e.hp>0 && (Math.abs(e.r-u.r)+Math.abs(e.c-u.c))<=range && !(e.r===u.r&&e.c===u.c));
+}
+function findRecruitSpot(st){
+  const cand=[];
+  for (let r=0;r<N;r++) for (let c=0;c<N;c++){
+    const t = st.tiles[idx(r,c)];
+    if (!t.owner) continue;
+    if (t.terrain==='castle' || t.terrain==='gate' || t.terrain==='bossgate' || t.terrain==='ruin') continue;
+    if (t.building) continue;
+    if (unitAt(st,r,c) || enemyAt(st,r,c)) continue;
+    cand.push({r,c, d: Math.abs(r-CASTLE.r)+Math.abs(c-CASTLE.c) + (r===3?0.2:0)});
+  }
+  cand.sort((a,b)=> a.d-b.d || b.r-a.r || a.c-b.c);
+  return cand.length ? {r:cand[0].r, c:cand[0].c} : null;
+}
+function spawnFreeUnit(st, type){
+  const spots=[];
+  for (let r=0;r<N;r++) for (let c=0;c<N;c++){
+    const t = st.tiles[idx(r,c)];
+    if (!t.owner) continue;
+    if (t.terrain==='castle'||t.terrain==='ruin') continue;
+    if (t.building || unitAt(st,r,c) || enemyAt(st,r,c)) continue;
+    spots.push({r,c,d:Math.abs(r-CASTLE.r)+Math.abs(c-CASTLE.c)});
+  }
+  spots.sort((a,b)=> a.d-b.d || b.r-a.r || a.c-b.c);
+  if (!spots.length) return null;
+  const p = spots[0];
+  const u = {id: st.nextId++, type, r:p.r, c:p.c, hp:UNITS[type].hp, maxHp:UNITS[type].hp, moved:false, attacked:false};
+  st.units.push(u);
+  return u;
+}
+
+function actBuild(st, r, c, type){
+  const t = tileAt(st,r,c); const def = BUILD[type];
+  if (!t || !def) return {ok:false, msg:'그곳엔 지을 수 없어요'};
+  if (st.phase!=='day') return {ok:false, msg:'지금은 적의 차례예요'};
+  if (!t.owner) return {ok:false, msg:'내 영토에만 지을 수 있어요'};
+  if (t.terrain==='castle'||t.terrain==='gate'||t.terrain==='bossgate') return {ok:false, msg:'여기엔 지을 수 없어요'};
+  if (t.terrain==='ruin') return {ok:false, msg:'유적은 먼저 발굴하세요'};
+  if (t.building) return {ok:false, msg:'이미 건물이 있어요'};
+  if (unitAt(st,r,c) || enemyAt(st,r,c)) return {ok:false, msg:'유닛이 있는 칸이에요'};
+  if (st.ap<1) return {ok:false, msg:'행동력이 없어요'};
+  if (!canPay(st, def.cost)) return {ok:false, msg:'자원이 부족해요'};
+  payCost(st, def.cost); st.ap -= 1;
+  t.building = {type, hp: BUILD_HP[type], maxHp: BUILD_HP[type]};
+  st.built += 1;
+  pushLog(st, `${def.name} 건설 (${r+1}행 ${c+1}열)`);
+  return {ok:true, kind:'build', r, c, type};
+}
+function actClaim(st, r, c){
+  const t = tileAt(st,r,c);
+  if (!t) return {ok:false, msg:'없는 땅이에요'};
+  if (st.phase!=='day') return {ok:false, msg:'지금은 적의 차례예요'};
+  if (t.owner) return {ok:false, msg:'이미 내 영토예요'};
+  if (t.terrain==='gate'||t.terrain==='bossgate'||t.terrain==='castle') return {ok:false, msg:'개척할 수 없는 땅이에요'};
+  if (t.terrain==='ruin') return {ok:false, msg:'유적은 발굴로 차지해요'};
+  if (!isAdjacentOwned(st,r,c)) return {ok:false, msg:'내 영토와 맞닿은 땅만 개척할 수 있어요'};
+  if (enemyAt(st,r,c)) return {ok:false, msg:'적이 버티고 있는 땅이에요'};
+  if (st.ap<1) return {ok:false, msg:'행동력이 없어요'};
+  st.ap -= 1; t.owner = true;
+  pushLog(st, `땅 개척 (${r+1}행 ${c+1}열 · ${TERRAIN[t.terrain].name})`);
+  return {ok:true, kind:'claim', r, c};
+}
+function actExcavate(st, r, c){
+  const t = tileAt(st,r,c);
+  if (!t || t.terrain!=='ruin') return {ok:false, msg:'발굴할 유적이 없어요'};
+  if (st.phase!=='day') return {ok:false, msg:'지금은 적의 차례예요'};
+  if (!t.owner && !isAdjacentOwned(st,r,c)) return {ok:false, msg:'내 영토와 맞닿은 유적만 발굴할 수 있어요'};
+  if (enemyAt(st,r,c)) return {ok:false, msg:'적이 버티고 있는 땅이에요'};
+  if (st.ap<1) return {ok:false, msg:'행동력이 없어요'};
+  st.ap -= 1; t.owner = true; t.terrain = 'plain';
+  st.res.gold += 6; st.res.food += 5;
+  pushLog(st, '유적 발굴 — 금화 +6, 식량 +5');
+  return {ok:true, kind:'excavate', r, c};
+}
+function actRecruit(st, type){
+  const def = UNITS[type];
+  if (!def) return {ok:false, msg:'없는 유닛이에요'};
+  if (st.phase!=='day') return {ok:false, msg:'지금은 적의 차례예요'};
+  if (st.ap<1) return {ok:false, msg:'행동력이 없어요'};
+  const cap = unitCap(st);
+  if (st.units.length >= cap) return {ok:false, msg:`유닛이 가득 찼어요 (${st.units.length}/${cap})`};
+  const cost = recruitCost(st, type);
+  const food = def.food || 0;
+  if (st.res.gold < cost) return {ok:false, msg:'금화가 부족해요'};
+  if (st.res.food < food) return {ok:false, msg:'식량이 부족해요'};
+  const spot = findRecruitSpot(st);
+  if (!spot) return {ok:false, msg:'유닛을 배치할 빈 영토 칸이 없어요'};
+  st.res.gold -= cost; st.res.food -= food; st.ap -= 1;
+  const u = {id: st.nextId++, type, r: spot.r, c: spot.c, hp: def.hp, maxHp: def.hp, moved:false, attacked:false};
+  st.units.push(u);
+  pushLog(st, `${def.name} 모집 (금화 -${cost}, 식량 -${food})`);
+  return {ok:true, kind:'recruit', type, r: spot.r, c: spot.c, id: u.id};
+}
+function actMove(st, u, tr, tc){
+  if (st.phase!=='day') return {ok:false, msg:'지금은 적의 차례예요'};
+  if (u.moved) return {ok:false, msg:'이미 이번 턴에 이동했어요'};
+  if (st.ap<1) return {ok:false, msg:'행동력이 없어요'};
+  const ok = reachableMoves(st,u).some(m => m.r===tr && m.c===tc);
+  if (!ok) return {ok:false, msg:'갈 수 없는 칸이에요'};
+  const fr=u.r, fc=u.c; u.r=tr; u.c=tc; u.moved=true; st.ap-=1;
+  return {ok:true, kind:'move', id:u.id, fr, fc, r:tr, c:tc};
+}
+function actAttack(st, u, e){
+  if (st.phase!=='day') return {ok:false, msg:'지금은 적의 차례예요'};
+  if (u.attacked) return {ok:false, msg:'이미 이번 턴에 공격했어요'};
+  if (st.ap<1) return {ok:false, msg:'행동력이 없어요'};
+  if (!attackTargets(st,u).some(t => t.id===e.id)) return {ok:false, msg:'사거리 밖이에요'};
+  const dmg = UNITS[u.type].atk + st.atkBonus;
+  const er=e.r, ec=e.c, etype=e.type;
+  e.hp -= dmg; u.attacked = true; st.ap -= 1;
+  let killed = false;
+  if (e.hp<=0){
+    killed = true; st.kills += 1;
+    st.enemies = st.enemies.filter(x => x.id!==e.id);
+    if (etype==='boss') st.bossDead = true;
+    pushLog(st, `${def_name(e)} 격파!`);
+  }
+  return {ok:true, kind:'attack', uid:u.id, eid:e.id, dmg, killed, er, ec, etype};
+}
+function def_name(e){ return (ENEMIES[e.type]||{}).name || e.type; }
+
+/* =====================================================================
+   4. 적 페이즈 (제너레이터: UI는 한 단계씩 애니메이션, 시뮬은 즉시 소진)
+   ===================================================================== */
+function pickAdjacentTarget(st, e){
+  let bestUnit=null, castle=null, bestB=null;
+  for (const dd of DIRS){
+    const r=e.r+dd[0], c=e.c+dd[1]; const t = tileAt(st,r,c); if (!t) continue;
+    if (t.terrain==='castle'){ castle = {kind:'castle', r, c}; continue; }
+    const u = unitAt(st,r,c);
+    if (u){ if (!bestUnit || u.hp < bestUnit.hp) bestUnit = {kind:'unit', r, c, uid:u.id, hp:u.hp}; continue; }
+    if (t.building){ if (!bestB || t.building.hp < bestB.hp) bestB = {kind:'building', r, c, hp:t.building.hp, btype:t.building.type}; }
+  }
+  return bestUnit || castle || bestB || null;
+}
+function passableEnemy(st,r,c){
+  const t = tileAt(st,r,c); if (!t) return false;
+  if (t.terrain==='gate' || t.terrain==='bossgate' || t.terrain==='castle') return false;
+  if (t.building) return false;
+  if (unitAt(st,r,c)) return false;
+  return true;
+}
+function isGoalTile(st, r, c){
+  // 성채·건물·아군 유닛에 맞닿은 빈 칸 = 적이 향하는 목표 칸
+  for (const dd of DIRS){
+    const nr=r+dd[0], nc=c+dd[1]; const t = tileAt(st,nr,nc); if (!t) continue;
+    if (t.terrain==='castle') return true;
+    if (t.building) return true;
+    if (unitAt(st,nr,nc)) return true;
+  }
+  return false;
+}
+function enemyNextStep(st, e){
+  const startKey = e.r+','+e.c;
+  const q = [[e.r, e.c]];
+  const parent = new Map([[startKey, null]]);
+  let head = 0;
+  while (head < q.length){
+    const r = q[head][0], c = q[head][1]; head++;
+    for (const dd of DIRS){
+      const nr=r+dd[0], nc=c+dd[1];
+      if (nr<0||nr>=N||nc<0||nc>=N) continue;
+      const key = nr+','+nc;
+      if (parent.has(key)) continue;
+      if (!passableEnemy(st,nr,nc)) continue;
+      parent.set(key, r+','+c);
+      if (isGoalTile(st,nr,nc)){
+        let cur = key;
+        let p = parent.get(cur);
+        while (p !== startKey){ cur = p; p = parent.get(cur); }
+        const parts = cur.split(',');
+        return {r:+parts[0], c:+parts[1]};
+      }
+      q.push([nr,nc]);
+    }
+  }
+  return null;
+}
+function addEnemy(st, type, r, c){
+  const def = ENEMIES[type];
+  const e = {id: st.nextId++, type, r, c, hp: def.hp, maxHp: def.hp, atk: def.atk};
+  st.enemies.push(e);
+  return e;
+}
+function spawnable(st, r, c){
+  const t = tileAt(st,r,c); if (!t) return false;
+  if (t.terrain==='gate'||t.terrain==='bossgate'||t.terrain==='castle') return false;
+  if (t.building) return false;
+  if (unitAt(st,r,c) || enemyAt(st,r,c)) return false;
+  return true;
+}
+function freeSpawnFrom(st, gr, gc){
+  // 성문 칸이 비어 있으면 그곳에, 막혀 있으면 BFS(최대 3칸)로 가장 가까운 빈 칸
+  if (!enemyAt(st,gr,gc)) return {r:gr, c:gc};
+  const seen = new Set([gr+','+gc]);
+  let frontier = [[gr,gc,0]];
+  while (frontier.length){
+    const next = [];
+    for (const f of frontier){
+      const r=f[0], c=f[1], d=f[2];
+      if (spawnable(st,r,c)) return {r,c};
+      if (d>=3) continue;
+      for (const dd of DIRS){
+        const nr=r+dd[0], nc=c+dd[1]; const key=nr+','+nc;
+        if (nr<0||nr>=N||nc<0||nc>=N||seen.has(key)) continue;
+        const t = st.tiles[idx(nr,nc)];
+        if (t.terrain==='gate'||t.terrain==='bossgate'||t.terrain==='castle') continue;
+        seen.add(key); next.push([nr,nc,d+1]);
+      }
+    }
+    frontier = next;
+  }
+  return null;
+}
+function spawnWave(st){
+  const list = (WAVES[st.turn] || []).slice();
+  if (st.extraNextWave>0){ for (let i=0;i<st.extraNextWave;i++) list.push('slime'); st.extraNextWave = 0; }
+  const created = []; let gi = st.turn % 2;
+  for (const type of list){
+    const g = type==='boss' ? BOSSGATE : GATES[gi];
+    if (type!=='boss') gi = 1-gi;
+    const e = addEnemy(st, type, g.r, g.c);
+    if (type==='boss') st.bossSpawned = true;
+    created.push({id:e.id, type, r:g.r, c:g.c});
+  }
+  return created;
+}
+
+function* enemyPhaseGen(st){
+  // 1) 수확
+  const inc = incomeOf(st);
+  st.res.food += inc.food; st.res.wood += inc.wood; st.res.gold += inc.gold;
+  yield {kind:'income', inc};
+
+  // 2) 방어탑 사격
+  for (let i=0;i<N*N;i++){
+    const t = st.tiles[i];
+    if (!t.building || t.building.type!=='tower' || t.building.hp<=0) continue;
+    const tr = Math.floor(i/N), tc = i%N;
+    let best=null, bs=Infinity;
+    for (const e of st.enemies){
+      if (e.hp<=0) continue;
+      const d = Math.abs(e.r-tr)+Math.abs(e.c-tc);
+      if (d>TOWER_RANGE) continue;
+      const s = e.hp*100 - e.r;
+      if (s<bs){ bs=s; best=e; }
+    }
+    if (!best) continue;
+    const er=best.r, ec=best.c, eid=best.id, etype=best.type;
+    best.hp -= TOWER_DMG;
+    let killed=false;
+    if (best.hp<=0){
+      killed=true; st.kills += 1;
+      st.enemies = st.enemies.filter(x=>x.id!==best.id);
+      if (etype==='boss') st.bossDead = true;
+    }
+    yield {kind:'tower', tr, tc, er, ec, eid, etype, dmg: TOWER_DMG, killed};
+  }
+  if (st.bossDead){ yield {kind:'win'}; return; }
+
+  // 3) 적 행동
+  const order = st.enemies.map(e=>e.id);
+  for (const eid of order){
+    const e = st.enemies.find(x=>x.id===eid);
+    if (!e || e.hp<=0) continue;
+    const er = e.r, ec = e.c;
+    const tgt = pickAdjacentTarget(st, e);
+    if (tgt){
+      let dmg = e.atk;
+      if (tgt.kind==='unit'){
+        const u = unitById(st, tgt.uid);
+        if (!u) continue;
+        const onForest = tileAt(st,tgt.r,tgt.c).terrain==='forest';
+        if (onForest) dmg = Math.max(1, dmg-1);
+        u.hp -= dmg;
+        let killed=false, counter=0, cKilled=false;
+        if (u.hp<=0){ killed=true; st.units = st.units.filter(x=>x.id!==u.id); }
+        else if (UNITS[u.type].melee){
+          counter = 1; e.hp -= 1;
+          if (e.hp<=0){ cKilled=true; st.kills += 1; st.enemies = st.enemies.filter(x=>x.id!==e.id); if (e.type==='boss') st.bossDead = true; }
+        }
+        yield {kind:'eAttack', eid, etype:e.type, er, ec, tr:tgt.r, tc:tgt.c, tkind:'unit', utype:u.type, dmg, killed, counter, cKilled, ctype:e.type};
+        if (st.bossDead){ yield {kind:'win'}; return; }
+      } else if (tgt.kind==='castle'){
+        st.castleHp = Math.max(0, st.castleHp - dmg);
+        yield {kind:'eAttack', eid, etype:e.type, er, ec, tr:tgt.r, tc:tgt.c, tkind:'castle', dmg, killed: st.castleHp<=0};
+        if (st.castleHp<=0){ yield {kind:'defeat'}; return; }
+      } else {
+        const t = tileAt(st, tgt.r, tgt.c);
+        if (!t || !t.building) continue;
+        const btype = t.building.type;
+        t.building.hp -= dmg;
+        let killed=false;
+        if (t.building.hp<=0){ killed=true; t.building=null; }
+        yield {kind:'eAttack', eid, etype:e.type, er, ec, tr:tgt.r, tc:tgt.c, tkind:'building', btype, dmg, killed};
+      }
+    } else {
+      const step = enemyNextStep(st, e);
+      if (step){
+        const fr=er, fc=ec; e.r = step.r; e.c = step.c;
+        yield {kind:'eMove', eid, etype:e.type, fr, fc, tr:step.r, tc:step.c};
+      } else {
+        yield {kind:'eWait', eid};
+      }
+    }
+  }
+
+  // 4) 새 턴 시작
+  st.turn += 1;
+  st.ap = st.apMax;
+  for (const u of st.units){ u.moved=false; u.attacked=false; if (u.hp>0 && u.hp<u.maxHp) u.hp = Math.min(u.maxHp, u.hp+1); }
+  const spawned = spawnWave(st);
+  if (DECREE_TURNS.indexOf(st.turn)>=0 && st.decreeChosen.indexOf(st.turn)<0) st.pendingDecree = true;
+  yield {kind:'turnStart', turn: st.turn, spawned};
+}
+
+function endTurnSync(st){
+  st.phase = 'enemy';
+  const gen = enemyPhaseGen(st);
+  while (true){
+    const r = gen.next();
+    if (r.done) break;
+    const ev = r.value;
+    if (ev.kind==='defeat' || ev.kind==='win') break;
+  }
+  if (st.castleHp<=0){ st.phase='over'; st.result='defeat'; return 'defeat'; }
+  if (st.bossDead){ st.phase='over'; st.result='win'; return 'win'; }
+  st.phase = 'day'; return 'next';
+}
+
+/* =====================================================================
+   5. 턴 종료 예보 (텔레그래프)
+   ===================================================================== */
+function emptyPreview(){ return {threats:new Map(), moves:new Set(), intents:{}, income:null, castleDmg:0, unitDeaths:0, bldDeaths:0, towerKills:0, spawned:[]}; }
+function previewTurn(st){
+  const pv = emptyPreview();
+  if (!st || st.phase!=='day') return pv;
+  let c;
+  try { c = JSON.parse(JSON.stringify(st)); } catch(e){ return pv; }
+  const gen = enemyPhaseGen(c);
+  while (true){
+    const r = gen.next(); if (r.done) break;
+    const ev = r.value;
+    if (ev.kind==='income') pv.income = ev.inc;
+    else if (ev.kind==='tower'){ if (ev.killed) pv.towerKills += 1; }
+    else if (ev.kind==='eAttack'){
+      if (!pv.intents[ev.eid]) pv.intents[ev.eid] = {type:'attack', tr:ev.tr, tc:ev.tc, dmg:ev.dmg, tkind:ev.tkind};
+      const k = idx(ev.tr, ev.tc);
+      const cur = pv.threats.get(k) || {dmg:0, n:0};
+      cur.dmg += ev.dmg; cur.n += 1; pv.threats.set(k, cur);
+      if (ev.tkind==='castle') pv.castleDmg += ev.dmg;
+      if (ev.tkind==='unit' && ev.killed) pv.unitDeaths += 1;
+      if (ev.tkind==='building' && ev.killed) pv.bldDeaths += 1;
+      if (ev.tkind==='unit' && ev.killed && ev.utype===undefined) {}
+    }
+    else if (ev.kind==='eMove'){
+      if (!pv.intents[ev.eid]) pv.intents[ev.eid] = {type:'move', tr:ev.tr, tc:ev.tc};
+      pv.moves.add(idx(ev.tr, ev.tc));
+    }
+    else if (ev.kind==='eWait'){ if (!pv.intents[ev.eid]) pv.intents[ev.eid] = {type:'wait'}; }
+    else if (ev.kind==='turnStart'){ pv.spawned = ev.spawned; }
+  }
+  return pv;
+}
+
+/* =====================================================================
+   6. 점수 · 등급 · 기록 · 저장
+   ===================================================================== */
+function calcScore(st, result){
+  if (result==='win'){
+    const turnBonus = Math.max(0, 14 - st.turn) * 12;
+    return 200 + st.castleHp*5 + st.kills*6 + st.built*4 + turnBonus;
+  }
+  return st.kills*6 + st.built*4;
+}
+function gradeOf(st, result, score){
+  if (result!=='win') return 'C';
+  if (score>=470) return 'S';
+  if (score>=400) return 'A';
+  if (score>=320) return 'B';
+  return 'C';
+}
+function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+function lsSet(k,v){ try { localStorage.setItem(k,v); return true; } catch(e){ return false; } }
+function lsDel(k){ try { localStorage.removeItem(k); } catch(e){} }
+function readBest(kind){
+  try {
+    const raw = lsGet(kind==='daily' ? LS.bestDaily : LS.bestFree);
+    if (!raw) return null;
+    const b = JSON.parse(raw);
+    if (!b || typeof b.score!=='number') return null;
+    if (kind==='daily' && b.date !== todayKST()) return null; // 오늘의 기록만
+    return b;
+  } catch(e){ return null; }
+}
+function recordBest(st, result, score, grade){
+  const kind = st.mode==='daily' ? 'daily' : 'free';
+  const key = kind==='daily' ? LS.bestDaily : LS.bestFree;
+  let best = null;
+  try { const raw = lsGet(key); if (raw) best = JSON.parse(raw); } catch(e){ best=null; }
+  if (kind==='daily' && (!best || best.date !== todayKST())) best = null;
+  if (!best || score > best.score){
+    const nb = {score, grade, turn: st.turn, result, date: todayKST()};
+    lsSet(key, JSON.stringify(nb));
+    return true;
+  }
+  return false;
+}
+function saveGame(st){
+  if (!st || st.phase!=='day'){ lsDel(LS.save); return; }
+  try { lsSet(LS.save, JSON.stringify(st)); } catch(e){}
+}
+function loadSave(){
+  try {
+    const raw = lsGet(LS.save); if (!raw) return null;
+    const st = JSON.parse(raw);
+    if (!st || st.v!==1 || st.phase!=='day' || !Array.isArray(st.tiles) || st.tiles.length!==N*N) return null;
+    return st;
+  } catch(e){ return null; }
+}
+
+/* =====================================================================
+   7. 칙령 (2택1)
+   ===================================================================== */
+function hurtCastle(st, n){ st.castleHp = Math.max(1, st.castleHp - n); }
+const DECREES = [
+  {id:'mobilize', icon:'⚔️', name:'총동원령', good:'창병 2명 무료 소집', bad:'식량 −4',
+   apply(st){ let n=0; for (let i=0;i<2;i++){ if (spawnFreeUnit(st,'spear')) n++; } if (n<2) st.res.gold += 3*(2-n); st.res.food = Math.max(0, st.res.food-4); }},
+  {id:'tax', icon:'🪙', name:'세금 징수', good:'금화 +7', bad:'성벽 −3',
+   apply(st){ st.res.gold += 7; hurtCastle(st, 3); }},
+  {id:'wisdom', icon:'🔮', name:'고대의 지혜', good:'행동력 최대 +1 (영구)', bad:'금화 −5',
+   apply(st){ st.apMax += 1; st.ap = Math.min(st.apMax, st.ap + 1); st.res.gold = Math.max(0, st.res.gold-5); }},
+  {id:'wall', icon:'🛡️', name:'성벽 보강', good:'성벽 +7', bad:'목재 −4',
+   apply(st){ st.castleHp = Math.min(st.castleMax, st.castleHp + 7); st.res.wood = Math.max(0, st.res.wood-4); }},
+  {id:'fire', icon:'🔥', name:'화공 계책', good:'맵 위의 모든 적에게 피해 3', bad:'금화 −4',
+   apply(st){ st.res.gold = Math.max(0, st.res.gold-4); const kill=[]; for (const e of st.enemies){ e.hp -= 3; if (e.hp<=0) kill.push(e); } for (const e of kill){ st.enemies = st.enemies.filter(x=>x.id!==e.id); st.kills += 1; if (e.type==='boss') st.bossDead = true; } }},
+  {id:'lumber', icon:'🪵', name:'대대적 벌목', good:'목재 +8', bad:'식량 −3',
+   apply(st){ st.res.wood += 8; st.res.food = Math.max(0, st.res.food-3); }},
+  {id:'forge', icon:'🗡️', name:'무기 단련', good:'모든 아군 공격력 +1 (영구)', bad:'금화 −5',
+   apply(st){ st.atkBonus += 1; st.res.gold = Math.max(0, st.res.gold-5); }},
+  {id:'hunt', icon:'🏹', name:'사냥꾼 모집', good:'궁수 1명 무료 소집 + 금화 +3', bad:'다음 웨이브에 슬라임 +1',
+   apply(st){ if (!spawnFreeUnit(st,'archer')) st.res.gold += 3; st.res.gold += 3; st.extraNextWave = (st.extraNextWave||0) + 1; }},
+  {id:'harvest', icon:'🌾', name:'풍년 기원', good:'식량 +8, 성벽 +3', bad:'목재 −3',
+   apply(st){ st.res.food += 8; st.castleHp = Math.min(st.castleMax, st.castleHp+3); st.res.wood = Math.max(0, st.res.wood-3); }},
+  {id:'merc', icon:'💰', name:'용병 계약', good:'기사 1명 무료 소집 + 금화 +4', bad:'성벽 −4',
+   apply(st){ if (!spawnFreeUnit(st,'knight')) st.res.gold += 4; st.res.gold += 4; hurtCastle(st, 4); }},
+];
+function pickDecreePair(st){
+  const pool = DECREES.filter(d => st.usedDecrees.indexOf(d.id)<0).map(d=>d.id);
+  let src = pool.length>=2 ? pool : DECREES.map(d=>d.id);
+  const a = Math.floor(nextRnd(st) * src.length);
+  const idA = src[a]; src = src.slice(); src.splice(a,1);
+  const b = Math.floor(nextRnd(st) * src.length);
+  return [idA, src[b]];
+}
+
+/* =====================================================================
+   8. 벡터 아트 (SVG)
+   ===================================================================== */
+const SV = (inner, vb) => `<svg viewBox="${vb||'0 0 64 64'}" aria-hidden="true" focusable="false">${inner}</svg>`;
+const TERRAIN_SVG = {
+  plain: () => SV(`<g opacity=".6" stroke="#c6ecae" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M11 45 q3-8 6 0"/><path d="M25 52 q3-8 6 0"/><path d="M46 40 q3-8 6 0"/><path d="M39 54 q3-7 6 0"/><path d="M17 34 q2-5 4 0"/><path d="M52 51 q2-5 4 0"/></g>`),
+  forest: () => SV(`<polygon points="32,5 45,29 19,29" fill="#46a262"/><polygon points="32,15 49,43 15,43" fill="#2f814d"/><rect x="29" y="43" width="6" height="10" rx="1.5" fill="#7a4d27"/><polygon points="51,23 59,39 43,39" fill="#46a262"/><polygon points="51,31 61,50 41,50" fill="#2c7444"/><polygon points="13,27 20,39 6,39" fill="#46a262"/><polygon points="13,33 22,50 4,50" fill="#2c7444"/>`),
+  mine: () => SV(`<path d="M7 53 L19 27 L29 37 L38 17 L57 53 Z" fill="#8791af"/><path d="M38 17 L57 53 L40 53 Z" fill="#606986"/><circle cx="23" cy="45" r="4.2" fill="#f6c453"/><circle cx="33" cy="48" r="3" fill="#ffe08a"/><circle cx="13" cy="49" r="2.4" fill="#f6c453"/>`),
+  ruin: () => SV(`<rect x="11" y="28" width="9" height="26" rx="1.5" fill="#c6bbe0"/><rect x="44" y="22" width="9" height="32" rx="1.5" fill="#c6bbe0"/><rect x="8" y="23" width="15" height="6" rx="1.5" fill="#e4dcf8"/><rect x="41" y="17" width="15" height="6" rx="1.5" fill="#e4dcf8"/><path d="M20 30 Q32 11 44 24" stroke="#c6bbe0" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="22" y="53" width="22" height="4" rx="2" fill="#9085ad"/><circle cx="32" cy="43" r="5.2" fill="#f6c453"/><circle cx="32" cy="43" r="2.2" fill="#fff3c4"/>`),
+  gate: () => SV(`<path d="M5 60 L5 34 Q32 3 59 34 L59 60 Z" fill="#1e080f"/><path d="M5 60 L5 34 Q32 3 59 34 L59 60" stroke="#964158" stroke-width="5" fill="none" stroke-linejoin="round"/><path d="M17 60 L17 41 Q32 22 47 41 L47 60 Z" fill="#0d0407"/><path d="M5 34 L9 19 L17 28 M59 34 L55 19 L47 28" stroke="#964158" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="25" cy="46" r="3" fill="#ff5a5a"/><circle cx="39" cy="46" r="3" fill="#ff5a5a"/><circle cx="25" cy="46" r="6.5" fill="#ff5a5a" opacity=".28"/><circle cx="39" cy="46" r="6.5" fill="#ff5a5a" opacity=".28"/>`),
+  castle: () => SV(`<rect x="30" y="3" width="3" height="19" fill="#6b4423"/><path d="M33 3 L49 8 L33 13 Z" fill="#e2554f"/><rect x="14" y="30" width="36" height="28" rx="2" fill="#d9b05c"/><rect x="12" y="22" width="11" height="14" rx="1.5" fill="#edc97c"/><rect x="26.5" y="16" width="11" height="20" rx="1.5" fill="#f6dc9c"/><rect x="41" y="22" width="11" height="14" rx="1.5" fill="#edc97c"/><path d="M26 58 L26 47 Q32 40 38 47 L38 58 Z" fill="#4a3113"/><rect x="18" y="34" width="5" height="8" rx="2" fill="#4a3113"/><rect x="41" y="34" width="5" height="8" rx="2" fill="#4a3113"/><rect x="12" y="56" width="40" height="4" rx="2" fill="#a97a2c"/>`),
+};
+function bossgateSvg(st){
+  const open = st && st.bossSpawned;
+  return SV(`
+    <path d="M5 60 L5 34 Q32 3 59 34 L59 60 Z" fill="${open?'#2a0d2e':'#1b081f'}"/>
+    <path d="M5 60 L5 34 Q32 3 59 34 L59 60" stroke="${open?'#c77dff':'#7b3b8f'}" stroke-width="5" fill="none" stroke-linejoin="round"/>
+    <path d="M17 60 L17 41 Q32 22 47 41 L47 60 Z" fill="#0c040e"/>
+    <path d="M19 30 L12 12 L24 20 M45 30 L52 12 L40 20" stroke="${open?'#ff9de2':'#7b3b8f'}" stroke-width="4.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="32" cy="38" r="9" fill="#e9dcf7"/>
+    <circle cx="28.5" cy="37" r="2.6" fill="#2a0d2e"/><circle cx="35.5" cy="37" r="2.6" fill="#2a0d2e"/>
+    <path d="M29 43 L32 46 L35 43" stroke="#2a0d2e" stroke-width="2" fill="none" stroke-linecap="round"/>
+    ${open ? '<circle cx="32" cy="40" r="15" fill="#ff7bdb" opacity=".22"/>' : '<path d="M10 22 L54 52 M54 22 L10 52" stroke="#c9a2e0" stroke-width="3" stroke-linecap="round" opacity=".75"/><rect x="27" y="34" width="10" height="9" rx="2" fill="#c9a2e0"/>'}
+  `);
+}
+const BUILD_SVG = {
+  farm: SV(`<rect x="8" y="32" width="28" height="22" rx="2" fill="#c9553f"/><polygon points="4,33 22,14 40,33" fill="#8f2f2a"/><rect x="17" y="41" width="10" height="13" rx="1.5" fill="#f4e3c2"/><ellipse cx="45" cy="40" rx="4.2" ry="8" fill="#f6c453"/><path d="M45 48 V57" stroke="#b98a24" stroke-width="2.4"/><path d="M36 55 h18 M36 49 h18" stroke="#f6c453" stroke-width="2.6" stroke-linecap="round" opacity=".85"/>`),
+  lumber: SV(`<rect x="8" y="47" width="30" height="9" rx="4.5" fill="#9a6a3a"/><rect x="16" y="38" width="28" height="9" rx="4.5" fill="#b07d47"/><circle cx="13" cy="51.5" r="4.4" fill="#e6b983"/><circle cx="39" cy="42.5" r="4.4" fill="#e6b983"/><path d="M40 12 L50 33" stroke="#7a5230" stroke-width="4.5" stroke-linecap="round"/><path d="M32 10 Q46 4 55 17 L45 26 Z" fill="#d7deee"/><path d="M45 26 L50 33" stroke="#d7deee" stroke-width="4.2" stroke-linecap="round"/>`),
+  mine: SV(`<rect x="9" y="41" width="26" height="14" rx="2" fill="#6a7189"/><path d="M9 43 L22 33 L35 43" fill="#4f5570"/><circle cx="15" cy="55" r="4" fill="#2c3042"/><circle cx="29" cy="55" r="4" fill="#2c3042"/><circle cx="19" cy="46" r="3.4" fill="#f6c453"/><circle cx="27" cy="48" r="2.4" fill="#ffe08a"/><path d="M38 14 L54 36" stroke="#8a6a44" stroke-width="4" stroke-linecap="round"/><path d="M32 18 Q42 4 58 14" stroke="#d7deee" stroke-width="5.5" fill="none" stroke-linecap="round"/>`),
+  tower: SV(`<rect x="31" y="4" width="2.6" height="14" fill="#6b4423"/><path d="M33.6 4 L46 8 L33.6 12 Z" fill="#5aa0ff"/><rect x="20" y="18" width="24" height="8" rx="1.5" fill="#c3cbe0"/><rect x="20" y="13" width="6" height="7" fill="#c3cbe0"/><rect x="29" y="13" width="6" height="7" fill="#c3cbe0"/><rect x="38" y="13" width="6" height="7" fill="#c3cbe0"/><rect x="22" y="26" width="20" height="32" rx="1.5" fill="#a3acc4"/><rect x="22" y="26" width="7" height="32" fill="#b8c1d8"/><rect x="29" y="33" width="6" height="10" rx="3" fill="#1c2338"/><rect x="27" y="48" width="10" height="10" rx="1.5" fill="#3a2a18"/>`),
+  barracks: SV(`<rect x="31" y="4" width="2.6" height="12" fill="#6b4423"/><path d="M33.6 4 L46 8 L33.6 12 Z" fill="#f6c453"/><path d="M32 14 L54 56 H10 Z" fill="#4a67b8"/><path d="M32 14 L40 56 H24 Z" fill="#3a54a0"/><rect x="28" y="42" width="8" height="14" fill="#1b2650"/><path d="M22 36 L32 26 L42 36" stroke="#f6c453" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`),
+};
+const UNIT_SVG = {
+  spear: `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 24 L22 10" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/><polygon points="21,9 28,4 26,12" fill="#fff"/><path d="M5 15 Q5 27 17 27" stroke="#d6e4ff" stroke-width="2.8" fill="none" stroke-linecap="round"/></svg>`,
+  archer: `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 5 Q23 16 10 27" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M10 5 L10 27" stroke="#d6e4ff" stroke-width="2"/><path d="M5 16 L23 16" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><polygon points="22,11 30,16 22,21" fill="#fff"/></svg>`,
+  knight: `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 23 Q8 8 16 8 Q24 8 24 23 Z" fill="#fff"/><rect x="8" y="19" width="16" height="4.4" rx="1.4" fill="#fff"/><rect x="12" y="13" width="8" height="2.8" rx="1.2" fill="#2b58cc"/><path d="M16 3 Q23 2 22 9" stroke="#ffd166" stroke-width="3.2" fill="none" stroke-linecap="round"/></svg>`,
+};
+const ENEMY_SVG = {
+  slime: `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 27 Q4 8 16 8 Q28 8 28 27 Z" fill="#93ef93"/><circle cx="11.5" cy="18" r="2.4" fill="#123a1a"/><circle cx="20.5" cy="18" r="2.4" fill="#123a1a"/><path d="M12 23 Q16 26 20 23" stroke="#123a1a" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
+  goblin: `<svg viewBox="0 0 32 32" aria-hidden="true"><polygon points="7,12 2,3 12,8" fill="#7fd06a"/><polygon points="25,12 30,3 20,8" fill="#7fd06a"/><circle cx="16" cy="17" r="10" fill="#93df78"/><circle cx="12" cy="16" r="2.2" fill="#3a0c0c"/><circle cx="20" cy="16" r="2.2" fill="#3a0c0c"/><path d="M11 23 Q16 26 21 23" stroke="#3a0c0c" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
+  orc: `<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="18" r="11" fill="#5fae56"/><path d="M4 10 L14 14 M28 10 L18 14" stroke="#3f7a39" stroke-width="3.2" stroke-linecap="round"/><circle cx="12" cy="16" r="2.4" fill="#ffdc5a"/><circle cx="20" cy="16" r="2.4" fill="#ffdc5a"/><polygon points="9,22 12,20 12,26" fill="#fff"/><polygon points="23,22 20,20 20,26" fill="#fff"/></svg>`,
+  boss: `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 11 L9.5 3 L13 8.5 L16 1.5 L19 8.5 L22.5 3 L26 11 Z" fill="#ffd166"/><circle cx="16" cy="21" r="10.5" fill="#3f8a52"/><circle cx="12" cy="19" r="2.5" fill="#ff5a5a"/><circle cx="20" cy="19" r="2.5" fill="#ff5a5a"/><polygon points="8,26 13,23 13,29" fill="#fff"/><polygon points="24,26 19,23 19,29" fill="#fff"/></svg>`,
+};
+
+/* =====================================================================
+   9. 사운드 (Web Audio 합성)
+   ===================================================================== */
+const Sound = (function(){
+  let ctx = null;
+  function ac(){
+    if (ctx) return ctx;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      ctx = new AC();
+    } catch(e){ ctx = null; }
+    return ctx;
+  }
+  function tone(f, t0, dur, type, vol, f2){
+    const c = ctx; if (!c) return;
+    try {
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = type || 'sine';
+      o.frequency.setValueAtTime(f, t0);
+      if (f2) o.frequency.exponentialRampToValueAtTime(Math.max(30, f2), t0 + dur);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(vol || 0.12, t0 + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g); g.connect(c.destination);
+      o.start(t0); o.stop(t0 + dur + 0.03);
+    } catch(e){}
+  }
+  function noise(t0, dur, vol, hp){
+    const c = ctx; if (!c) return;
+    try {
+      const len = Math.max(1, Math.floor(c.sampleRate * dur));
+      const buf = c.createBuffer(1, len, c.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i=0;i<len;i++) d[i] = (Math.random()*2-1) * (1 - i/len);
+      const s = c.createBufferSource(); s.buffer = buf;
+      const g = c.createGain(); g.gain.value = vol || 0.1;
+      if (hp){ const f = c.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = hp; s.connect(f); f.connect(g); }
+      else s.connect(g);
+      g.connect(c.destination); s.start(t0);
+    } catch(e){}
+  }
+  function play(name){
+    const c = ac(); if (!c) return;
+    if (c.state === 'suspended'){ try { c.resume(); } catch(e){} }
+    const t = c.currentTime + 0.01;
+    switch(name){
+      case 'select': tone(680, t, .05, 'square', .035); break;
+      case 'error': tone(150, t, .12, 'sawtooth', .06, 110); break;
+      case 'build': tone(140, t, .14, 'sine', .22, 60); noise(t, .05, .07, 1200); tone(880, t+.07, .12, 'triangle', .08); break;
+      case 'claim': tone(440, t, .08, 'triangle', .085); tone(660, t+.07, .12, 'triangle', .085); break;
+      case 'excavate': tone(523, t, .08, 'triangle', .09); tone(784, t+.08, .1, 'triangle', .09); tone(1046, t+.16, .16, 'triangle', .075); break;
+      case 'recruit': tone(262, t, .12, 'sawtooth', .055, 330); tone(330, t+.1, .18, 'sawtooth', .055, 440); break;
+      case 'move': tone(300, t, .06, 'triangle', .06, 360); break;
+      case 'hit': noise(t, .09, .15, 400); tone(110, t, .12, 'sine', .19, 55); break;
+      case 'kill': tone(420, t, .1, 'square', .055, 180); tone(180, t+.08, .16, 'sine', .11, 70); break;
+      case 'tower': tone(980, t, .05, 'triangle', .08); noise(t, .05, .05, 2000); break;
+      case 'hurt': noise(t, .16, .18, 200); tone(90, t, .22, 'sine', .24, 45); break;
+      case 'turn': tone(110, t, .18, 'sine', .22, 70); noise(t, .06, .06, 300); break;
+      case 'wave': tone(196, t, .2, 'sawtooth', .045, 150); noise(t, .08, .05, 150); break;
+      case 'decree': tone(523, t, .12, 'triangle', .09); tone(659, t+.1, .12, 'triangle', .09); tone(784, t+.2, .12, 'triangle', .09); tone(1046, t+.3, .3, 'triangle', .11); break;
+      case 'win': [523,659,784,1046,1318].forEach((f,i)=>tone(f, t+i*.11, .28, 'triangle', .11)); break;
+      case 'lose': [392,330,262,196].forEach((f,i)=>tone(f, t+i*.16, .34, 'sawtooth', .06)); break;
+      case 'coin': tone(988, t, .05, 'triangle', .06); tone(1318, t+.05, .09, 'triangle', .06); break;
+    }
+  }
+  return {play, ac};
+})();
+
+/* =====================================================================
+   10. 앱 상태 · DOM
+   ===================================================================== */
+const G = { state:null, sel:null, mode:null, unitId:null, moveSet:null, targetSet:null, busy:false, modal:null, sfxOn:true, pv:null, confirmNew:null, lastBump:{} };
+
+function sfx(name){ if (G.sfxOn) Sound.play(name); }
+function buzz(ms){ try { if (navigator.vibrate) navigator.vibrate(ms); } catch(e){} try { if (window.Telegram && Telegram.WebApp && Telegram.WebApp.HapticFeedback) Telegram.WebApp.HapticFeedback.impactOccurred(ms>=25 ? 'medium' : 'light'); } catch(e){} }
+
+let bannerTimer = null;
+function banner(text, ms, cls){
+  const el = $('#banner'); if (!el) return;
+  el.textContent = text;
+  el.className = 'on' + (cls ? ' ' + cls : '');
+  clearTimeout(bannerTimer);
+  bannerTimer = setTimeout(()=>{ el.className = ''; }, ms || 1200);
+}
+
+/* ---------- render: top / resources ---------- */
+function renderTop(){
+  const st = G.state;
+  const pill = $('#turnPill');
+  if (!st){ pill.textContent = '턴 –/10'; pill.className = ''; return; }
+  if (st.turn <= 10){ pill.textContent = `턴 ${st.turn}/10`; pill.className = (st.turn===10 ? 'boss' : ''); }
+  else { pill.textContent = `연장전 ${st.turn}`; pill.className = 'boss'; }
+}
+function renderRes(){
+  const st = G.state;
+  if (!st) return;
+  const inc = incomeOf(st);
+  const set = (k, v, i) => {
+    const ve = $('#v-'+k), ie = $('#i-'+k);
+    if (ve.textContent !== String(v)){ ve.textContent = v; }
+    ie.textContent = '+' + i;
+  };
+  set('food', st.res.food, inc.food);
+  set('wood', st.res.wood, inc.wood);
+  set('gold', st.res.gold, inc.gold);
+  $('#v-hp').textContent = st.castleHp;
+  $('#v-hpmax').textContent = '/' + st.castleMax;
+  $('#v-hpbar').style.width = Math.round(100 * st.castleHp / st.castleMax) + '%';
+  $('#chip-hp').classList.toggle('low', st.castleHp <= st.castleMax*0.3);
+  // AP pips
+  let pips = '';
+  for (let i=0;i<st.apMax;i++) pips += `<span class="pip${i<st.ap?' on':''}"></span>`;
+  $('#apPips').innerHTML = pips;
+  $('#btnEndTurn').disabled = (st.phase !== 'day' || G.busy);
+  $('#btnEndTurn').textContent = st.phase === 'enemy' ? '적 차례…' : (st.turn>10 ? '턴 종료 ▶' : '턴 종료 ▶');
+}
+
+/* ---------- render: board ---------- */
+function arrowFor(dr, dc){
+  if (dr>0 && dc<0) return '↙'; if (dr>0 && dc>0) return '↘'; if (dr>0) return '↓';
+  if (dr<0 && dc<0) return '↖'; if (dr<0 && dc>0) return '↗'; if (dr<0) return '↑';
+  if (dc>0) return '→'; if (dc<0) return '←'; return '·';
+}
+function tileLabel(st, r, c){
+  const t = st.tiles[idx(r,c)];
+  const parts = [TERRAIN[t.terrain].name, t.owner ? '내 영토' : '미개척'];
+  if (t.building) parts.push(BUILD[t.building.type].name + ' HP ' + t.building.hp);
+  const u = unitAt(st,r,c); if (u) parts.push('아군 ' + UNITS[u.type].name + ' HP ' + u.hp + '/' + u.maxHp);
+  const es = enemiesAt(st,r,c);
+  if (es.length){ const e = es[0]; parts.push('적 ' + ENEMIES[e.type].name + (es.length>1 ? ' 외 ' + (es.length-1) + '체' : '') + ' HP ' + e.hp + '/' + e.maxHp); }
+  if (t.terrain==='castle') parts.push('성벽 ' + st.castleHp + '/' + st.castleMax);
+  return `${r+1}행 ${c+1}열 · ` + parts.join(' · ');
+}
+function renderBoard(){
+  const board = $('#board');
+  const st = G.state;
+  if (!st){
+    let h = '';
+    for (let r=0;r<N;r++) for (let c=0;c<N;c++) h += `<div class="tile blank" aria-hidden="true"></div>`;
+    board.innerHTML = h; return;
+  }
+  const pv = G.pv || emptyPreview();
+  let html = '';
+  for (let r=0;r<N;r++){
+    for (let c=0;c<N;c++){
+      const i = idx(r,c), t = st.tiles[i];
+      const es = enemiesAt(st,r,c);
+      const topE = es.length ? es.reduce((a,b)=> (b.maxHp>a.maxHp || (b.maxHp===a.maxHp && b.hp>a.hp)) ? b : a) : null;
+      const e = es.length ? (es.find(x=>{ const it=(pv.intents[x.id]); return it && it.type==='attack'; }) || topE) : null;
+      const u = unitAt(st,r,c);
+      const cls = ['tile', 't-'+t.terrain];
+      if (t.terrain!=='gate' && t.terrain!=='bossgate') cls.push(t.owner ? 'owned' : 'neutral');
+      if (G.sel && G.sel.r===r && G.sel.c===c) cls.push('sel');
+      if (G.mode==='move' && G.moveSet && G.moveSet.has(i)) cls.push('canMove');
+      if (G.mode==='target' && G.targetSet && G.targetSet.has(i)) cls.push('canTarget');
+      if (pv.threats.has(i)) cls.push('threat'); else if (pv.moves.has(i)) cls.push('threatMove');
+
+      let art = '';
+      if (t.terrain==='castle') art = TERRAIN_SVG.castle();
+      else if (t.terrain==='gate') art = TERRAIN_SVG.gate();
+      else if (t.terrain==='bossgate') art = bossgateSvg(st);
+      else if (t.building && u) art = '';
+      else if (t.building) art = BUILD_SVG[t.building.type];
+      else art = TERRAIN_SVG[t.terrain] ? TERRAIN_SVG[t.terrain]() : '';
+
+      let obj = '';
+      if (t.building && u) obj += `<span class="bmini" aria-hidden="true">${BUILD[t.building.type].icon}</span>`;
+      if (e){
+        obj += `<span class="tok e${e.type==='boss'?' boss':''}">${ENEMY_SVG[e.type]}</span>`;
+        if (es.length > 1) obj += `<span class="estack" aria-hidden="true">×${es.length}</span>`;
+      }
+      else if (u) obj += `<span class="tok p">${UNIT_SVG[u.type]}</span>`;
+
+      // 적 의도 (텔레그래프)
+      if (e){
+        const it = pv.intents[e.id];
+        if (it && it.type==='attack') obj += `<span class="intent" aria-hidden="true">⚔</span>`;
+        else if (it && it.type==='move') obj += `<span class="intent mv" aria-hidden="true">${arrowFor(it.tr-e.r, it.tc-e.c)}</span>`;
+      }
+      // 위협 배지
+      if (pv.threats.has(i)){
+        const th = pv.threats.get(i);
+        obj += `<span class="tbadge" aria-hidden="true">−${th.dmg}</span>`;
+      }
+
+      let hp = null, hpCls = '', hpn = '';
+      if (t.terrain==='castle'){ hp = [st.castleHp, st.castleMax]; hpCls = 'b'; hpn = `<span class="hpn castle" aria-hidden="true">${st.castleHp}/${st.castleMax}</span>`; }
+      else if (e){ hp = [e.hp, e.maxHp]; hpCls = 'e'; hpn = `<span class="hpn" aria-hidden="true">${e.hp}</span>`; }
+      else if (u){ hp = [u.hp, u.maxHp]; hpCls = ''; hpn = `<span class="hpn" aria-hidden="true">${u.hp}</span>`; }
+      else if (t.building){ hp = [t.building.hp, t.building.maxHp]; hpCls = 'b'; hpn = `<span class="hpn" aria-hidden="true">${t.building.hp}</span>`; }
+      const hpBar = hp ? `<span class="hpbar ${hpCls}" aria-hidden="true"><i style="width:${Math.max(0, Math.round(100*hp[0]/hp[1]))}%"></i></span>` : '';
+      const gl = (t.terrain==='gate') ? `<span class="glabel" aria-hidden="true">적 성문</span>` : (t.terrain==='bossgate' ? `<span class="glabel" aria-hidden="true">${st.bossSpawned ? '보스!' : '보스 성문'}</span>` : '');
+
+      html += `<button class="${cls.join(' ')}" id="tile-${r}-${c}" data-r="${r}" data-c="${c}" data-terrain="${t.terrain}" data-owner="${t.owner?1:0}"${t.building?` data-b="${t.building.type}"`:''}${u?` data-u="${u.type}"`:''}${e?` data-e="${e.type}"`:''} aria-label="${esc(tileLabel(st,r,c))}">`
+        + `<span class="art" aria-hidden="true">${art}</span>${obj}${hpBar}${hpn}${gl}</button>`;
+    }
+  }
+  board.innerHTML = html;
+}
+
+/* ---------- render: forecast ---------- */
+function renderForecast(){
+  const el = $('#forecast');
+  const st = G.state;
+  if (!st){ el.innerHTML = '<span class="lead">턴 종료 예보</span><span class="fsafe">타일을 눌러 왕국을 세우세요</span>'; return; }
+  const pv = G.pv || emptyPreview();
+  const inc = pv.income || incomeOf(st);
+  let h = `<span class="lead">턴 종료 예보</span>`;
+  h += `<span class="fg">🌾+${inc.food}</span><span class="fg">🪵+${inc.wood}</span><span class="fg">🪙+${inc.gold}</span>`;
+  h += `<span class="fsep">·</span>`;
+  if (pv.castleDmg>0) h += `<span class="fb">🏰 −${pv.castleDmg}</span>`;
+  else h += `<span class="fsafe">🛡 성벽 안전</span>`;
+  if (pv.unitDeaths) h += `<span class="fb">· 유닛 −${pv.unitDeaths}</span>`;
+  if (pv.bldDeaths) h += `<span class="fb">· 건물 −${pv.bldDeaths}</span>`;
+  if (pv.towerKills) h += `<span class="fg">· 탑 격퇴 ${pv.towerKills}</span>`;
+  if (st.phase!=='day') h = `<span class="lead">적의 차례</span><span class="fb">적이 움직이고 있어요…</span>`;
+  el.innerHTML = h;
+}
+
+/* ---------- render: log ---------- */
+function renderLog(){
+  const st = G.state;
+  if (!st) { $('#logLine').textContent = ''; $('#logList').innerHTML = ''; return; }
+  const last = st.log.length ? st.log[st.log.length-1] : null;
+  $('#logLine').textContent = last ? `턴 ${last.t} · ${last.text}` : '';
+  let h = '';
+  for (let i=st.log.length-1;i>=Math.max(0, st.log.length-7);i--){ const l = st.log[i]; h += `<div><b>턴 ${l.t}</b>${esc(l.text)}</div>`; }
+  $('#logList').innerHTML = h;
+}
+
+/* ---------- render: action panel ---------- */
+function btn(act, type, id, top, bottom, disabled, cls){
+  return `<button class="abtn ${cls||''}" data-act="${act}"${type?` data-type="${type}"`:''} id="${id}" ${disabled?'disabled':''}><span class="at">${top}</span><span class="ac">${bottom}</span></button>`;
+}
+function buildEff(tile, type){
+  if (type==='farm') return '+2🌾';
+  if (type==='lumber') return tile.terrain==='forest' ? '+3🪵' : '+1🪵';
+  if (type==='mine') return tile.terrain==='mine' ? '+3🪙' : '+1🪙';
+  if (type==='tower') return '공2 · HP10';
+  if (type==='barracks') return '모집−1';
+  return '';
+}
+function nextWaveText(st){
+  const t = st.turn + 1;
+  const w = WAVES[t];
+  if (!w) return null;
+  const cnt = {}; w.forEach(k => cnt[k] = (cnt[k]||0)+1);
+  return Object.keys(cnt).map(k => `${ENEMIES[k].name}×${cnt[k]}`).join(', ');
+}
+function renderPanel(){
+  const st = G.state;
+  const head = $('#panelHead'), icon = $('#panelIcon'), title = $('#panelTitle'), meta = $('#panelMeta'), actions = $('#actions');
+  if (!st){ head.style.display='none'; meta.textContent=''; actions.innerHTML=''; return; }
+  head.style.display='';
+  const setHead = (ic, t) => { icon.textContent = ic; title.innerHTML = t; };
+
+  if (st.phase !== 'day'){
+    setHead('⏳', '적의 차례');
+    meta.textContent = '적이 움직이고 공격합니다…';
+    actions.innerHTML = '';
+    return;
+  }
+  if (G.modal === 'decree'){
+    setHead('👑', '왕의 칙령'); meta.textContent = '칙령을 고르면 턴을 시작합니다.'; actions.innerHTML = ''; return;
+  }
+
+  // 모드: 이동 칸 선택
+  if (G.mode === 'move'){
+    const u = unitById(st, G.unitId);
+    setHead('🥾', `이동할 칸 선택 <span class="sub">${u ? UNITS[u.type].name : ''} · 1⚡</span>`);
+    meta.innerHTML = '파란 테두리 칸을 누르면 이동합니다. 다른 타일을 누르면 취소돼요.';
+    actions.innerHTML = btn('cancel','', 'act-cancel', '✕ 취소', '', false, 'full');
+    return;
+  }
+  if (G.mode === 'target'){
+    const u = unitById(st, G.unitId);
+    setHead('🎯', `공격할 적 선택 <span class="sub">${u ? UNITS[u.type].name : ''} · 1⚡</span>`);
+    meta.innerHTML = '빨간 테두리 적을 누르면 공격합니다. 다른 곳을 누르면 취소돼요.';
+    actions.innerHTML = btn('cancel','', 'act-cancel', '✕ 취소', '', false, 'full');
+    return;
+  }
+
+  // 선택 없음 → 기본 안내
+  if (!G.sel){
+    setHead('♛', '왕국을 지휘하세요');
+    const nw = nextWaveText(st);
+    let m = '타일을 눌러 <b>건설</b>·<b>모집</b>·<b>이동</b>·<b>공격</b>을 합니다. 행동력은 턴마다 <b>' + st.apMax + '</b> 회복돼요.';
+    if (nw) m += `<br>다음 웨이브(턴 ${st.turn+1}): <span class="r">${esc(nw)}</span>`;
+    if (st.turn===10) m += '<br><span class="r">보스 등장! 오크 대장을 격파하면 승리!</span>';
+    else if (st.turn>10) m += '<br><span class="r">연장전 — 보스를 격파하세요!</span>';
+    meta.innerHTML = m;
+    actions.innerHTML =
+      btn('sel-castle','', 'act-sel-castle', '🏰 성채', '모집', false, 'wide') +
+      btn('next-unit','', 'act-next-unit', '🛡 내 유닛', `${st.units.length}/${unitCap(st)}`, st.units.length===0);
+    return;
+  }
+
+  const r = G.sel.r, c = G.sel.c;
+  const t = st.tiles[idx(r,c)];
+  const u = unitAt(st,r,c), e = enemyAt(st,r,c);
+  const terr = TERRAIN[t.terrain];
+  const pos = `${r+1}행 ${c+1}열`;
+
+  // 적
+  if (e){
+    const ed = ENEMIES[e.type];
+    setHead(ed.icon, `${ed.name} <span class="sub">HP ${e.hp}/${e.maxHp} · 공격 ${e.atk}</span>`);
+    const it = (G.pv && G.pv.intents[e.id]) || null;
+    let intent = '이번 턴: 대기';
+    if (it && it.type==='attack'){
+      const tgt = it.tkind==='castle' ? '성채' : it.tkind==='unit' ? '아군 유닛' : (BUILD[st.tiles[idx(it.tr,it.tc)].building ? st.tiles[idx(it.tr,it.tc)].building.type : 'tower'] ? BUILD[st.tiles[idx(it.tr,it.tc)].building ? st.tiles[idx(it.tr,it.tc)].building.type : 'tower'].name : '건물');
+      intent = `<span class="r">이번 턴: (${it.tr+1}행 ${it.tc+1}열) ${tgt} 공격 · 피해 ${it.dmg}</span>`;
+    } else if (it && it.type==='move'){
+      intent = `이번 턴: (${it.tr+1}행 ${it.tc+1}열)로 이동`;
+    }
+    let m = intent + `<br>${pos} · 적 유닛`;
+    if (t.terrain==='forest') m += ' · 숲(받는 피해 −1)';
+    meta.innerHTML = m;
+    actions.innerHTML = '';
+    return;
+  }
+
+  // 아군 유닛
+  if (u){
+    const ud = UNITS[u.type];
+    const atk = ud.atk + st.atkBonus;
+    setHead(ud.icon, `${ud.name} <span class="sub">HP ${u.hp}/${u.maxHp} · 공격 ${atk} · 이동 ${ud.move} · 사거리 ${ud.range}</span>`);
+    const tg = attackTargets(st,u);
+    let m = `${ud.desc}`;
+    if (t.terrain==='forest') m += ' · <span class="g">숲에 서 있어 받는 피해 −1</span>';
+    m += `<br>이번 턴: 이동 ${u.moved?'<b>완료</b>':'가능'} · 공격 ${u.attacked?'<b>완료</b>':'가능'}`;
+    if (!u.moved && !u.attacked && st.ap<1) m += ' · <span class="r">행동력 없음</span>';
+    meta.innerHTML = m;
+    actions.innerHTML =
+      btn('move','', 'act-move', '🥾 이동', '사거리 안 1⚡', u.moved || st.ap<1) +
+      btn('attack','', 'act-attack', '⚔ 공격', tg.length ? `대상 ${tg.length} · 1⚡` : '사거리 안 적 없음', u.attacked || st.ap<1 || tg.length===0, tg.length && !u.attacked ? 'warn' : '');
+    return;
+  }
+
+  // 성채
+  if (t.terrain==='castle'){
+    setHead('🏰', `성채 <span class="sub">성벽 ${st.castleHp}/${st.castleMax} · 유닛 ${st.units.length}/${unitCap(st)}</span>`);
+    const disc = countBuildings(st,'barracks')>0;
+    const cap = unitCap(st);
+    meta.innerHTML = `여기서 유닛을 모집합니다.${disc ? ' <span class="g">병영 할인 −1🪙 적용 중</span>' : ''}${st.units.length>=cap ? ' <span class="r">유닛 상한이 가득 찼어요.</span>' : ''}`;
+    let h = '';
+    for (const k of UNIT_ORDER){
+      const cost = recruitCost(st, k);
+      const food = UNITS[k].food || 0;
+      const disabled = st.ap<1 || st.res.gold<cost || st.res.food<food || st.units.length>=cap;
+      h += btn('recruit', k, 'act-recruit-'+k, `${UNITS[k].icon} ${UNITS[k].name}`, `${cost}🪙${food?' '+food+'🌾':''} · HP${UNITS[k].hp} 공${UNITS[k].atk}`, disabled);
+    }
+    actions.innerHTML = h;
+    return;
+  }
+
+  // 적 성문 / 보스 성문
+  if (t.terrain==='gate' || t.terrain==='bossgate'){
+    setHead(t.terrain==='gate' ? '🚪' : '💀', `${terr.name}`);
+    let m = terr.desc;
+    if (t.terrain==='bossgate') m += st.bossSpawned ? '<br><span class="r">보스가 이미 나왔어요!</span>' : '<br>10턴이 시작되면 열립니다.';
+    meta.innerHTML = m; actions.innerHTML = '';
+    return;
+  }
+
+  // 유적
+  if (t.terrain==='ruin'){
+    const adj = t.owner || isAdjacentOwned(st,r,c);
+    setHead('🏛️', `유적 <span class="sub">${pos} · ${t.owner?'내 영토':'미개척'}</span>`);
+    let m = '발굴하면 <b>금화 +6</b>, <b>식량 +5</b>를 얻고 이 땅이 내 영토(평지)가 됩니다.';
+    if (!adj) m += '<br><span class="r">내 영토와 맞닿은 유적만 발굴할 수 있어요.</span>';
+    else if (st.ap<1) m += '<br><span class="r">행동력이 없어요.</span>';
+    meta.innerHTML = m;
+    actions.innerHTML = btn('excavate','', 'act-excavate', '⛏️ 유적 발굴', '1⚡ · 금화+6 식량+5', !adj || st.ap<1, adj && st.ap>=1 ? 'good' : '');
+    return;
+  }
+
+  // 건물
+  if (t.building){
+    const b = t.building, bd = BUILD[b.type];
+    let eff = bd.desc;
+    if (b.type==='lumber') eff = `매 턴 목재 +${1 + (t.terrain==='forest'?2:0)}${t.terrain==='forest' ? ' (숲 보너스 적용!)' : ''}`;
+    if (b.type==='mine') eff = `매 턴 금화 +${1 + (t.terrain==='mine'?2:0)}${t.terrain==='mine' ? ' (금광 보너스 적용!)' : ''}`;
+    setHead(bd.icon, `${bd.name} <span class="sub">내구 ${b.hp}/${b.maxHp} · ${pos}</span>`);
+    meta.innerHTML = `${eff}<br>적이 인접하면 공격받습니다.`;
+    actions.innerHTML = '';
+    return;
+  }
+
+  // 내 영토 빈 땅 → 건설
+  if (t.owner){
+    setHead('🏗️', `${terr.name} <span class="sub">${pos} · 내 영토</span>`);
+    let m = terr.desc;
+    if (t.terrain==='forest') m += ' — <span class="g">벌목장 목재 +3</span>';
+    if (t.terrain==='mine') m += ' — <span class="g">금광 금화 +3</span>';
+    if (st.ap<1) m += '<br><span class="r">행동력이 없어요 — 턴을 종료하세요.</span>';
+    else if (enemyAt(st,r,c)) m += '<br><span class="r">적이 있는 칸에는 지을 수 없어요.</span>';
+    meta.innerHTML = m;
+    let h = '';
+    for (const k of BUILD_ORDER){
+      const bd = BUILD[k];
+      const dis = st.ap<1 || !canPay(st, bd.cost);
+      h += btn('build', k, 'act-build-'+k, `${bd.icon} ${bd.name}`, `${costText(bd.cost)} · ${buildEff(t,k)}`, dis);
+    }
+    actions.innerHTML = h;
+    return;
+  }
+
+  // 미개척 땅 → 개척
+  const adj = isAdjacentOwned(st,r,c);
+  setHead('🚩', `${terr.name} <span class="sub">${pos} · 미개척</span>`);
+  let m = terr.desc + '<br>개척하면 내 영토가 되어 건설할 수 있어요.';
+  if (!adj) m += '<br><span class="r">내 영토와 맞닿은 땅만 개척할 수 있어요.</span>';
+  else if (st.ap<1) m += '<br><span class="r">행동력이 없어요.</span>';
+  meta.innerHTML = m;
+  actions.innerHTML = btn('claim','', 'act-claim', '🚩 이 땅 개척', '1⚡', !adj || st.ap<1, adj && st.ap>=1 ? 'good' : '');
+}
+
+/* ---------- render: all ---------- */
+function render(){
+  const st = G.state;
+  G.pv = (st && st.phase==='day') ? previewTurn(st) : emptyPreview();
+  renderTop();
+  renderRes();
+  renderBoard();
+  renderForecast();
+  renderPanel();
+  renderLog();
+}
+
+/* =====================================================================
+   11. FX (팝업 · 타격 · 흔들림)
+   ===================================================================== */
+function fxEl(r, c, cls, text){
+  const fx = $('#fx'); if (!fx) return null;
+  const d = document.createElement('div');
+  d.className = 'pop ' + cls;
+  d.textContent = text;
+  d.style.left = ((c + 0.5) / N * 100) + '%';
+  d.style.top = ((r + 0.5) / N * 100) + '%';
+  fx.appendChild(d);
+  setTimeout(()=>{ if (d.parentNode) d.parentNode.removeChild(d); }, 980);
+  return d;
+}
+function pop(r, c, text, cls){ return fxEl(r, c, cls||'dmg', text); }
+function slashAt(r, c){
+  const fx = $('#fx'); if (!fx) return;
+  const d = document.createElement('div');
+  d.className = 'slash';
+  d.style.left = ((c + 0.5) / N * 100) + '%';
+  d.style.top = ((r + 0.5) / N * 100) + '%';
+  fx.appendChild(d);
+  setTimeout(()=>{ if (d.parentNode) d.parentNode.removeChild(d); }, 300);
+}
+function shake(big){
+  const w = $('#boardWrap'); if (!w) return;
+  w.classList.remove('shake', 'shakeBig');
+  void w.offsetWidth;
+  w.classList.add(big ? 'shakeBig' : 'shake');
+  setTimeout(()=>w.classList.remove('shake','shakeBig'), big ? 460 : 320);
+}
+function handleEventFx(ev){
+  switch(ev.kind){
+    case 'income':
+      if (ev.inc.food || ev.inc.wood || ev.inc.gold){
+        pop(4, 2, `+${ev.inc.gold}🪙 +${ev.inc.wood}🪵 +${ev.inc.food}🌾`, 'gain sm');
+      }
+      break;
+    case 'tower':
+      sfx('tower'); slashAt(ev.er, ev.ec); pop(ev.er, ev.ec, '−'+ev.dmg, 'dmg');
+      if (ev.killed){ pop(ev.er, ev.ec, ev.etype==='boss' ? '보스 격파!' : '격파!', 'kill'); }
+      break;
+    case 'eMove': break;
+    case 'eAttack':
+      if (ev.tkind==='unit'){
+        sfx('hit'); pop(ev.tr, ev.tc, '−'+ev.dmg, 'dmg');
+        if (ev.killed){ pop(ev.tr, ev.tc, '유닛 전사…', 'kill'); }
+        if (ev.counter){ pop(ev.er, ev.ec, '반격 −1', 'mv'); if (ev.cKilled){ sfx('kill'); pop(ev.er, ev.ec, ev.ctype==='boss' ? '보스 격파!' : '격파!', 'kill'); } }
+        shake(false);
+      } else if (ev.tkind==='castle'){
+        sfx('hurt'); pop(ev.tr, ev.tc, '−'+ev.dmg, 'dmg'); shake(true); buzz(30);
+      } else {
+        sfx('hit'); pop(ev.tr, ev.tc, '−'+ev.dmg, 'dmg'); shake(false);
+        if (ev.killed) pop(ev.tr, ev.tc, (BUILD[ev.btype] ? BUILD[ev.btype].name : '건물') + ' 파괴!', 'kill');
+      }
+      break;
+    case 'eWait': break;
+    case 'defeat': sfx('lose'); break;
+    case 'win': sfx('win'); break;
+    case 'turnStart': {
+      const hasBoss = (ev.spawned||[]).some(s => s.type==='boss');
+      if (hasBoss){ banner('턴 10 · 보스 등장! 오크 대장을 격파하라', 1900, 'boss'); sfx('wave'); }
+      else if (ev.turn > 10){ banner('연장전 · 보스를 격파하라!', 1500, 'boss'); }
+      else if ((ev.spawned||[]).length){ banner(`턴 ${ev.turn} · 적 침공!`, 1200); sfx('wave'); }
+      else banner(`턴 ${ev.turn}`, 900);
+      break;
+    }
+  }
+}
+
+/* =====================================================================
+   12. 플레이어 행동 흐름
+   ===================================================================== */
+function err(msg){ sfx('error'); banner(msg, 1100, 'toast'); }
+function afterAction(){
+  const st = G.state;
+  saveGame(st);
+  if (st.ap === 0 && st.phase === 'day' && !st.pendingDecree){ pushLog(st, '행동력 소진 — 턴을 종료하세요'); }
+  render();
+}
+function doBuild(r, c, type){
+  const st = G.state; const res = actBuild(st, r, c, type);
+  if (!res.ok){ err(res.msg); return; }
+  sfx('build'); pop(r, c, BUILD[type].icon, 'gain');
+  G.sel = {r, c}; G.mode = null;
+  if (type==='tower' || type==='barracks') banner(`${BUILD[type].name} 완성!`, 800);
+  afterAction();
+}
+function doClaim(r, c){
+  const st = G.state; const res = actClaim(st, r, c);
+  if (!res.ok){ err(res.msg); return; }
+  sfx('claim'); pop(r, c, '🚩 개척!', 'gain');
+  G.sel = {r, c}; afterAction();
+}
+function doExcavate(r, c){
+  const st = G.state; const res = actExcavate(st, r, c);
+  if (!res.ok){ err(res.msg); return; }
+  sfx('excavate'); pop(r, c, '금화+6', 'gain'); setTimeout(()=>pop(r, c, '식량+5', 'gain'), 120); setTimeout(()=>pop(r, c, '🏛️', 'heal'), 240);
+  G.sel = {r, c}; afterAction();
+}
+function doRecruit(type){
+  const st = G.state; const res = actRecruit(st, type);
+  if (!res.ok){ err(res.msg); return; }
+  sfx('recruit'); pop(res.r, res.c, UNITS[type].icon + ' ' + UNITS[type].name, 'gain');
+  G.sel = {r: res.r, c: res.c}; G.mode = null; afterAction();
+}
+function enterMove(){
+  const st = G.state; if (!G.sel) return;
+  const u = unitAt(st, G.sel.r, G.sel.c); if (!u) return;
+  if (u.moved){ err('이미 이번 턴에 이동했어요'); return; }
+  if (st.ap<1){ err('행동력이 없어요'); return; }
+  const mv = reachableMoves(st, u);
+  if (!mv.length){ err('이동할 빈 칸이 없어요'); return; }
+  G.mode = 'move'; G.unitId = u.id; G.moveSet = new Set(mv.map(m => idx(m.r, m.c)));
+  sfx('select'); render();
+}
+function enterTarget(){
+  const st = G.state; if (!G.sel) return;
+  const u = unitAt(st, G.sel.r, G.sel.c); if (!u) return;
+  if (u.attacked){ err('이미 이번 턴에 공격했어요'); return; }
+  if (st.ap<1){ err('행동력이 없어요'); return; }
+  const tg = attackTargets(st, u);
+  if (!tg.length){ err('사거리 안에 적이 없어요'); return; }
+  G.mode = 'target'; G.unitId = u.id; G.targetSet = new Set(tg.map(e => idx(e.r, e.c)));
+  sfx('select'); render();
+}
+function doMove(u, tr, tc){
+  const st = G.state; const res = actMove(st, u, tr, tc);
+  if (!res.ok){ err(res.msg); return; }
+  sfx('move'); pop(tr, tc, '이동', 'mv');
+  G.mode = null; G.moveSet = null; G.sel = {r: tr, c: tc}; afterAction();
+}
+function doAttack(u, e){
+  const st = G.state;
+  const er = e.r, ec = e.c, etype = e.type;
+  const res = actAttack(st, u, e);
+  if (!res.ok){ err(res.msg); return; }
+  sfx('hit'); slashAt(er, ec); pop(er, ec, '−'+res.dmg, 'dmg'); shake(false); buzz(12);
+  G.mode = null; G.targetSet = null; G.sel = {r: u.r, c: u.c};
+  if (res.killed){
+    setTimeout(()=>{ sfx('kill'); pop(er, ec, etype==='boss' ? '보스 격파!' : '격파!', 'kill'); }, 110);
+  }
+  if (st.bossDead){
+    G.busy = true; saveGame(st); render();
+    setTimeout(()=>{ G.busy = false; finishGame('win'); }, 520);
+    return;
+  }
+  afterAction();
+}
+
+function onTileTap(r, c){
+  const st = G.state;
+  if (!st || G.busy || st.phase !== 'day' || G.modal) return;
+  if (st.pendingDecree){ openDecree(); return; }
+  if (G.mode === 'move'){
+    const u = unitById(st, G.unitId);
+    if (u && G.moveSet && G.moveSet.has(idx(r,c))){ doMove(u, r, c); return; }
+    if (G.sel && G.sel.r===r && G.sel.c===c){ G.mode=null; G.moveSet=null; render(); return; }
+    G.mode = null; G.moveSet = null;
+  } else if (G.mode === 'target'){
+    const u = unitById(st, G.unitId);
+    const e = enemyAt(st, r, c);
+    if (u && e && G.targetSet && G.targetSet.has(idx(r,c))){ doAttack(u, e); return; }
+    if (G.sel && G.sel.r===r && G.sel.c===c){ G.mode=null; G.targetSet=null; render(); return; }
+    G.mode = null; G.targetSet = null;
+  }
+  G.sel = {r, c};
+  sfx('select');
+  render();
+}
+
+function cycleUnit(){
+  const st = G.state; if (!st || !st.units.length) return;
+  const ready = st.units.filter(u => !u.moved || !u.attacked);
+  const list = ready.length ? ready : st.units;
+  let cur = -1;
+  if (G.sel){ cur = list.findIndex(u => u.r===G.sel.r && u.c===G.sel.c); }
+  const next = list[(cur + 1) % list.length];
+  G.sel = {r: next.r, c: next.c}; G.mode = null;
+  sfx('select'); render();
+}
+
+/* =====================================================================
+   13. 턴 종료 (애니메이션)
+   ===================================================================== */
+function delayFor(ev){
+  switch(ev.kind){
+    case 'income': return 360;
+    case 'tower': return 250;
+    case 'eMove': return 115;
+    case 'eAttack': return 300;
+    case 'eWait': return 0;
+    case 'turnStart': return 320;
+    default: return 120;
+  }
+}
+async function endTurn(){
+  const st = G.state;
+  if (!st || st.phase !== 'day' || G.busy || G.modal) return;
+  if (st.pendingDecree){ openDecree(); return; }
+  st.phase = 'enemy'; G.busy = true; G.sel = null; G.mode = null; G.unitId = null; G.moveSet = null; G.targetSet = null;
+  sfx('turn');
+  render();
+  const gen = enemyPhaseGen(st);
+  while (true){
+    const nx = gen.next();
+    if (nx.done) break;
+    const ev = nx.value;
+    handleEventFx(ev);
+    render();
+    const d = delayFor(ev);
+    if (d) await sleep(d);
+    if (ev.kind === 'defeat' || ev.kind === 'win') break;
+  }
+  if (st.castleHp <= 0){ finishGame('defeat'); return; }
+  if (st.bossDead){ finishGame('win'); return; }
+  st.phase = 'day'; G.busy = false;
+  saveGame(st);
+  render();
+  if (st.pendingDecree) setTimeout(()=>{ if (G.state===st && !G.modal) openDecree(); }, 300);
+}
+
+/* =====================================================================
+   14. 게임 시작 · 종료 · 결과
+   ===================================================================== */
+function startGame(mode, seed, extra){
+  const st = newState(mode, seed, extra);
+  G.state = st; G.sel = null; G.mode = null; G.unitId = null; G.moveSet = null; G.targetSet = null; G.busy = false; G.confirmNew = null;
+  closeModals();
+  saveGame(st);
+  render();
+  banner(mode === 'daily' ? `오늘의 도전 · ${st.date}` : '자유 모드 · 새 영지', 1300);
+  sfx('claim');
+}
+function finishGame(result){
+  const st = G.state; if (!st) return;
+  st.phase = 'over'; st.result = result; st.endedAt = Date.now();
+  G.busy = false; G.sel = null; G.mode = null;
+  const score = calcScore(st, result);
+  const grade = gradeOf(st, result, score);
+  const isNew = recordBest(st, result, score, grade);
+  saveGame(st); // phase over → save 제거
+  render();
+  showResult(result, score, grade, isNew);
+}
+
+function showResult(result, score, grade, isNew){
+  const st = G.state;
+  const win = result === 'win';
+  const sub = win
+    ? (st.mode === 'daily' ? `오늘의 도전 (${st.date}) 클리어` : '자유 모드 클리어')
+    : (st.mode === 'daily' ? `오늘의 도전 (${st.date}) · 성채가 무너졌습니다` : '성채가 무너졌습니다');
+  const b = readBest(st.mode === 'daily' ? 'daily' : 'free');
+  const sheet = $('#resultSheet');
+  sheet.innerHTML = `
+    <div class="grade ${grade}">${grade}</div>
+    <div class="rtitle">${win ? '왕국을 지켜냈다!' : '성채가 무너졌다…'}</div>
+    <p class="rsub">${esc(sub)}</p>
+    <div class="rscore">${score}<small>점</small></div>
+    ${isNew ? '<div style="text-align:center"><span class="rnew">🏆 최고 기록 갱신!</span></div>' : ''}
+    <div class="rstats">
+      <div class="rstat"><span class="rl">턴</span><span class="rv">${st.turn}</span></div>
+      <div class="rstat"><span class="rl">처치</span><span class="rv">${st.kills}</span></div>
+      <div class="rstat"><span class="rl">성벽</span><span class="rv">${st.castleHp}</span></div>
+      <div class="rstat"><span class="rl">건물</span><span class="rv">${st.built}</span></div>
+    </div>
+    <button class="bigbtn primary" id="btnAgain"><span class="bt">${win ? '한 판 더!' : '다시 도전!'}</span><span class="bs">${st.mode==='daily' ? '오늘의 도전 · 같은 지형' : '자유 모드 · 새 지형'}</span></button>
+    <button class="bigbtn" id="btnHome"><span class="bt">첫 화면으로</span><span class="bs">${b ? `최고 기록 ${b.score}점 (${b.grade})` : ''}</span></button>
+  `;
+  openModal('result');
+}
+function restartSame(){
+  const st = G.state;
+  if (!st) return;
+  if (st.mode === 'daily') startGame('daily', hashStr('otk-daily-' + todayKST()), {date: todayKST()});
+  else startGame('free', (Math.random() * 0xffffffff) >>> 0, {});
+}
+
+/* =====================================================================
+   15. 모달
+   ===================================================================== */
+function openModal(id){
+  closeModals();
+  const m = $('#modal-' + id); if (!m) return;
+  m.classList.add('open');
+  G.modal = id;
+  renderPanel();
+}
+function closeModals(){
+  ['start','decree','result','codex','help'].forEach(k => { const m = $('#modal-'+k); if (m) m.classList.remove('open'); });
+  G.modal = null;
+}
+function closeModal(){
+  const which = G.modal;
+  if (which === 'decree') return; // 칙령은 반드시 골라야 함
+  closeModals(); G.confirmNew = null; render();
+}
+
+function openStart(){
+  const d = todayKST();
+  const inGame = !!(G.state && G.state.phase === 'day');
+  const bf = readBest('free'), bd = readBest('daily');
+  const sheet = $('#startSheet');
+  let h = `
+    <div class="emblem" aria-hidden="true">♛</div>
+    <h1 class="game-title">한 턴 왕국</h1>
+    <p class="tagline">5×5 미니 영지 SLG · 10턴의 침공을 막아라</p>
+    <p class="oneguide">타일을 눌러 <b>짓고 · 모집하고 · 공격</b>한 뒤 <b>턴 종료</b>.<br>적이 어디로 올지는 지도에 미리 보여요.</p>
+  `;
+  if (inGame && G.confirmNew){
+    h += `<div class="confirmBox">진행 중인 판(턴 ${G.state.turn})이 사라져요. 정말 새로 시작할까요?</div>`;
+    h += `<button class="bigbtn primary" id="btnConfirmNew"><span class="bt">새로 시작하기</span><span class="bs">${G.confirmNew==='daily' ? '오늘의 도전' : '자유 모드 · 새 지형'}</span></button>`;
+    h += `<button class="bigbtn" id="btnCancelNew"><span class="bt">취소 — 계속하기</span></button>`;
+  } else if (inGame){
+    h += `<button class="bigbtn good" id="btnResume"><span class="bt">계속하기</span><span class="bs">턴 ${G.state.turn} · ${G.state.mode==='daily' ? '오늘의 도전' : '자유 모드'} (${G.state.units.length}유닛 · 성벽 ${G.state.castleHp})</span></button>`;
+    h += `<button class="bigbtn" id="btnDaily"><span class="bt">오늘의 도전 새로 시작</span><span class="bs">${d} · 모두 같은 지형${bd ? ` · 오늘 최고 ${bd.score}점` : ''}</span></button>`;
+    h += `<button class="bigbtn" id="btnFree"><span class="bt">자유 모드 새로 시작</span><span class="bs">매판 새 지형${bf ? ` · 최고 ${bf.score}점 (${bf.grade})` : ''}</span></button>`;
+  } else {
+    h += `<button class="bigbtn primary" id="btnDaily"><span class="bt">오늘의 도전</span><span class="bs">${d} · 모두 같은 지형${bd ? ` · 오늘 최고 ${bd.score}점 (${bd.grade})` : ' · 첫 도전!'}</span></button>`;
+    h += `<button class="bigbtn good" id="btnFree"><span class="bt">자유 모드</span><span class="bs">매판 새 지형${bf ? ` · 최고 ${bf.score}점 (${bf.grade})` : ''}</span></button>`;
+  }
+  h += `
+    <div class="startFoot"><button id="btnStartCodex">📖 도감</button><button id="btnStartHelp">❓ 도움말</button></div>
+    <div class="bestline">${bf ? `자유 최고 ${bf.score}점 (${bf.grade})` : '자유 최고 기록 없음'} · ${bd ? `오늘 최고 ${bd.score}점 (${bd.grade})` : '오늘 기록 없음'}</div>
+    <div class="enLine">One Turn Kingdom — a tiny 5×5 turn-based kingdom defense. Tap tiles to build, recruit, move and attack; the enemy's next move is always shown on the map.</div>
+  `;
+  sheet.innerHTML = h;
+  openModal('start');
+}
+
+function openDecree(){
+  const st = G.state; if (!st) return;
+  if (!st.decreePair || st.decreePair.length !== 2){
+    st.decreePair = pickDecreePair(st);
+    saveGame(st);
+  }
+  const a = DECREES.find(d => d.id === st.decreePair[0]);
+  const b = DECREES.find(d => d.id === st.decreePair[1]);
+  const card = (d, i) => `
+    <button class="dcard" id="decree-${i}" data-i="${i}">
+      <span class="di" aria-hidden="true">${d.icon}</span>
+      <span class="dn">${d.name}</span>
+      <span class="dg">＋ ${d.good}</span>
+      <span class="db">− ${d.bad}</span>
+      <span class="pick">이 칙령을 받는다</span>
+    </button>`;
+  $('#decreeSheet').innerHTML = `
+    <div class="modalhead"><h2>👑 왕의 칙령</h2></div>
+    <p class="modalsub">턴 ${st.turn} · 두 장 중 <b>하나</b>를 고르세요. 좋은 효과와 대가가 함께 옵니다.</p>
+    <div class="dcards">${card(a,0)}${card(b,1)}</div>
+  `;
+  openModal('decree');
+  sfx('decree');
+}
+function chooseDecree(i){
+  const st = G.state; if (!st || !st.decreePair) return;
+  const id = st.decreePair[i]; const d = DECREES.find(x => x.id === id); if (!d) return;
+  d.apply(st);
+  st.usedDecrees.push(id); st.decreeChosen.push(st.turn); st.pendingDecree = false; st.decreePair = null;
+  pushLog(st, `칙령 「${d.name}」 발동`);
+  closeModals();
+  sfx('decree');
+  banner(`칙령 「${d.name}」 발동!`, 1300);
+  if (st.bossDead){ finishGame('win'); return; }
+  saveGame(st);
+  render();
+}
+
+function openCodex(){
+  const sheet = $('#codexSheet');
+  const cd = (ic, n, d) => `<div class="cdx"><span class="ce" aria-hidden="true">${ic}</span><span><div class="cn">${n}</div><div class="cd">${d}</div></span></div>`;
+  let h = `<div class="modalhead"><h2>📖 왕국 도감</h2><button class="x" id="codexClose" aria-label="닫기">✕</button></div>`;
+  h += `<div class="cdxsec">건물 (건설 1⚡)</div><div class="cdxgrid">`;
+  for (const k of BUILD_ORDER){ const b = BUILD[k]; h += cd(b.icon, `${b.name} <span style="color:var(--muted);font-weight:600">${costText(b.cost)}</span>`, b.desc + ` · 내구 ${BUILD_HP[k]}`); }
+  h += `</div><div class="cdxsec">유닛 (모집 1⚡)</div><div class="cdxgrid">`;
+  for (const k of UNIT_ORDER){ const u = UNITS[k]; h += cd(u.icon, `${u.name} <span style="color:var(--muted);font-weight:600">${u.cost}🪙 ${u.food||0}🌾</span>`, `HP${u.hp} · 공격${u.atk} · 이동${u.move} · 사거리${u.range}`); }
+  h += `</div><div class="cdxsec">적</div><div class="cdxgrid">`;
+  for (const k of ['slime','goblin','orc','boss']){ const e = ENEMIES[k]; h += cd(e.icon, e.name, `HP${e.hp} · 공격${e.atk}`); }
+  h += `</div><div class="cdxsec">지형</div><div class="cdxgrid">`;
+  for (const k of ['plain','forest','mine','ruin','castle','gate','bossgate']){ const t = TERRAIN[k]; const ic = {plain:'🟩',forest:'🌲',mine:'⛰️',ruin:'🏛️',castle:'🏰',gate:'🚪',bossgate:'💀'}[k]; h += cd(ic, t.name, t.desc); }
+  h += `</div>
+    <div class="startFoot" style="margin-top:12px"><button id="codexHelp">❓ 도움말</button><button id="codexClose2">닫기</button></div>`;
+  sheet.innerHTML = h;
+  openModal('codex');
+}
+function openHelp(){
+  const sheet = $('#helpSheet');
+  sheet.innerHTML = `
+    <div class="modalhead"><h2>❓ 도움말</h2><button class="x" id="helpClose" aria-label="닫기">✕</button></div>
+    <ul class="helplist">
+      <li><span class="k">1</span><b>목표</b> — 10턴의 침공을 막고, 10턴에 나타나는 <b>보스(오크 대장)</b>를 격파하세요. 성벽이 0이 되면 패배!</li>
+      <li><span class="k">2</span><b>행동력(⚡)</b> — 턴마다 4점. 건설·개척·발굴·모집·이동·공격이 모두 1⚡씩 씁니다. 한 유닛은 턴당 한 번 이동, 한 번 공격.</li>
+      <li><span class="k">3</span><b>건설</b> — 내 영토(금색 테두리) 빈 칸을 눌러 농장·벌목장·금광·방어탑·병영을 짓습니다. 숲엔 벌목장, 금광 타일엔 금광이 +2 보너스!</li>
+      <li><span class="k">4</span><b>모집</b> — 성채(또는 병영)를 눌러 창병·궁수·기사를 모집합니다. 금화와 식량이 들고, 병영이 있으면 1🪙 할인!</li>
+      <li><span class="k">5</span><b>적의 의도</b> — 적 머리 위 ⚔는 공격, 화살표는 이동. 빨간 줄무늬 칸은 이번 턴에 때릴 곳(피해 숫자)이에요. 턴 종료 전 <b>예보</b>를 꼭 확인하세요.</li>
+      <li><span class="k">6</span><b>칙령</b> — 4·7·10턴 시작에 두 장 중 하나를 고릅니다. 좋은 효과와 대가가 함께 있어요.</li>
+      <li><span class="k">7</span><b>점수</b> — 승리 보너스 + 남은 성벽 + 처치 + 건물 + 빠른 클리어. S/A/B/C 등급이 매겨지고 최고 기록은 기기에 저장됩니다.</li>
+    </ul>
+    <div class="startFoot" style="margin-top:12px"><button id="helpCodex">📖 도감</button><button id="helpClose2">닫기</button></div>
+  `;
+  openModal('help');
+}
+
+/* =====================================================================
+   16. 이벤트 · 부팅
+   ===================================================================== */
+function updateSoundBtn(){
+  const b = $('#btnSound'); if (!b) return;
+  b.textContent = G.sfxOn ? '🔊' : '🔇';
+  b.setAttribute('aria-label', G.sfxOn ? '소리 끄기' : '소리 켜기');
+  b.classList.toggle('on', G.sfxOn);
+}
+function bind(){
+  // 보드 (이벤트 위임)
+  $('#board').addEventListener('click', (e) => {
+    const t = e.target.closest('.tile'); if (!t || t.classList.contains('blank')) return;
+    const r = +t.getAttribute('data-r'), c = +t.getAttribute('data-c');
+    onTileTap(r, c);
+  });
+  // 액션 패널
+  $('#actions').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-act]'); if (!b || b.disabled) return;
+    const act = b.getAttribute('data-act'), type = b.getAttribute('data-type');
+    const st = G.state; if (!st || G.busy || st.phase !== 'day' || G.modal) return;
+    switch(act){
+      case 'build': if (G.sel) doBuild(G.sel.r, G.sel.c, type); break;
+      case 'claim': if (G.sel) doClaim(G.sel.r, G.sel.c); break;
+      case 'excavate': if (G.sel) doExcavate(G.sel.r, G.sel.c); break;
+      case 'recruit': doRecruit(type); break;
+      case 'move': enterMove(); break;
+      case 'attack': enterTarget(); break;
+      case 'cancel': G.mode = null; G.moveSet = null; G.targetSet = null; render(); break;
+      case 'sel-castle': G.sel = {r: CASTLE.r, c: CASTLE.c}; G.mode = null; sfx('select'); render(); break;
+      case 'next-unit': cycleUnit(); break;
+    }
+  });
+  // 턴 종료
+  $('#btnEndTurn').addEventListener('click', () => { endTurn(); });
+  // 상단 버튼
+  $('#btnSound').addEventListener('click', () => {
+    G.sfxOn = !G.sfxOn;
+    lsSet(LS.muted, G.sfxOn ? '0' : '1');
+    updateSoundBtn();
+    if (G.sfxOn) sfx('coin');
+  });
+  $('#btnCodex').addEventListener('click', () => { if (G.modal) return; openCodex(); sfx('select'); });
+  $('#btnMenu').addEventListener('click', () => { if (G.modal === 'decree' || G.modal === 'result') return; sfx('select'); openStart(); });
+
+  // 시작 모달 내부 (위임)
+  $('#startSheet').addEventListener('click', (e) => {
+    const el = e.target.closest('button'); if (!el) return;
+    const id = el.id;
+    if (id === 'btnResume'){ closeModals(); render(); return; }
+    if (id === 'btnDaily' || id === 'btnFree'){
+      const kind = id === 'btnDaily' ? 'daily' : 'free';
+      const inGame = !!(G.state && G.state.phase === 'day');
+      if (inGame){ G.confirmNew = kind; openStart(); return; }
+      if (kind === 'daily') startGame('daily', hashStr('otk-daily-' + todayKST()), {date: todayKST()});
+      else startGame('free', (Math.random() * 0xffffffff) >>> 0, {});
+      return;
+    }
+    if (id === 'btnConfirmNew'){
+      const kind = G.confirmNew === 'daily' ? 'daily' : 'free'; G.confirmNew = null;
+      if (kind === 'daily') startGame('daily', hashStr('otk-daily-' + todayKST()), {date: todayKST()});
+      else startGame('free', (Math.random() * 0xffffffff) >>> 0, {});
+      return;
+    }
+    if (id === 'btnCancelNew'){ G.confirmNew = null; closeModals(); render(); return; }
+    if (id === 'btnStartCodex'){ openCodex(); sfx('select'); return; }
+    if (id === 'btnStartHelp'){ openHelp(); sfx('select'); return; }
+  });
+  // 칙령
+  $('#decreeSheet').addEventListener('click', (e) => {
+    const el = e.target.closest('button.dcard'); if (!el) return;
+    chooseDecree(+el.getAttribute('data-i'));
+  });
+  // 결과
+  $('#resultSheet').addEventListener('click', (e) => {
+    const el = e.target.closest('button'); if (!el) return;
+    if (el.id === 'btnAgain'){ restartSame(); return; }
+    if (el.id === 'btnHome'){ G.state = null; G.sel = null; closeModals(); render(); openStart(); return; }
+  });
+  // 도감 · 도움말
+  $('#codexSheet').addEventListener('click', (e) => {
+    const el = e.target.closest('button'); if (!el) return;
+    if (el.id === 'codexHelp'){ openHelp(); return; }
+    if (el.id === 'codexClose' || el.id === 'codexClose2'){ closeModal(); return; }
+  });
+  $('#helpSheet').addEventListener('click', (e) => {
+    const el = e.target.closest('button'); if (!el) return;
+    if (el.id === 'helpCodex'){ openCodex(); return; }
+    if (el.id === 'helpClose' || el.id === 'helpClose2'){ closeModal(); return; }
+  });
+  // 바깥 클릭으로 닫기
+  ['start','codex','help'].forEach(k => {
+    const m = $('#modal-' + k);
+    m.addEventListener('click', (e) => { if (e.target === m){ G.confirmNew = null; closeModal(); } });
+  });
+  // 첫 상호작용에 오디오 활성화
+  const wake = () => { const c = Sound.ac(); if (c && c.state === 'suspended'){ try { c.resume(); } catch(e){} } };
+  document.addEventListener('pointerdown', wake, {passive:true});
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape'){ if (G.modal && G.modal !== 'decree'){ G.confirmNew = null; closeModal(); } }
+    if (e.key === 'Enter' && G.modal === 'result'){ const b = $('#btnAgain'); if (b) b.click(); }
+  });
+}
+
+function boot(){
+  G.sfxOn = (lsGet(LS.muted) !== '1');
+  updateSoundBtn();
+  bind();
+  const saved = loadSave();
+  if (saved){
+    G.state = saved;
+    render();
+    if (saved.pendingDecree) setTimeout(()=>{ if (G.state === saved && !G.modal && saved.phase === 'day') openDecree(); }, 60);
+    else banner(`이어서 진행 · 턴 ${saved.turn}`, 900);
+  } else {
+    G.state = null;
+    render();
+    openStart();
+  }
+}
+
+// QA · 시뮬레이션용 공개 API
+window.OTK = {
+  version: VERSION, N, BUILD, UNITS, ENEMIES, WAVES, DECREES, DECREE_TURNS, BUILD_HP, TERRAIN,
+  G, newState, idx, tileAt, unitAt, enemyAt, unitById, enemyById, incomeOf, unitCap, recruitCost,
+  actBuild, actClaim, actExcavate, actRecruit, actMove, actAttack, attackTargets, reachableMoves,
+  enemyPhaseGen, endTurnSync, previewTurn, spawnWave, calcScore, gradeOf, pickDecreePair, nextRnd,
+  startGame, saveGame, loadSave, finishGame, openStart, openCodex, openHelp, openDecree, chooseDecree,
+  render, endTurn, hashStr, todayKST, DECREE_list: DECREES,
+};
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+else boot();
+})();
+</script>
+</body>
+</html>
