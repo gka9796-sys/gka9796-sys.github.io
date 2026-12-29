@@ -1,0 +1,14 @@
+{
+  "name": "부모님·업무폰 10분 정리 가이드",
+  "short_name": "폰 정리 가이드",
+  "description": "5년 치 연락처·카톡·문자가 쌓인 부모님 폰과 업무폰을 10분 만에 정리하는 큰 글씨 체크리스트",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f8fc",
+  "theme_color": "#12306b",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
