@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f172a">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>2주 무료 파일럿 제안 — 매장 블루투스 원탭 체험 (BT TAP)</title>
+<style>
+  :root{ --ink:#0f172a; --sub:#475569; --line:#e2e8f0; --pri:#1d4ed8; --pri2:#2563eb; --cyan:#0891b2; --mint:#0d9488; --amber:#b45309; --bg:#eef2f9; --card:#ffffff; }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  html,body{ margin:0; padding:0; background:var(--bg); color:var(--ink);
+    font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    letter-spacing:-.02em; word-break:keep-all; overflow-wrap:anywhere;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a{ color:inherit; }
+  .wrap{ width:min(1080px, calc(100% - 32px)); margin:0 auto; padding: 22px 0 40px; }
+  .topnav{ position:sticky; top:0; z-index:10; background:#0f172ae6; backdrop-filter:blur(8px); color:#e2e8f0; }
+  .topnav .in{ width:min(1080px, calc(100% - 32px)); margin:0 auto; display:flex; align-items:center; gap:14px; height:52px; font-size:13px; font-weight:700; overflow-x:auto; white-space:nowrap; }
+  .topnav b{ color:#fff; margin-right:auto; letter-spacing:0; }
+  .topnav a{ color:#bfdbfe; text-decoration:none; }
+  .topnav a:hover{ color:#fff; }
+
+  /* hero */
+  .hero{ position:relative; overflow:hidden; border-radius:26px; padding: clamp(22px, 4vw, 44px); color:#fff;
+    background: radial-gradient(ellipse at 85% 10%, #06b6d455 0, transparent 55%), linear-gradient(128deg, #0f172a 0%, #112868 52%, #1d4ed8 100%);
+    box-shadow: 0 16px 40px #1535752b; }
+  .kick{ font-size:12.5px; font-weight:800; color:#a5f3fc; letter-spacing:.04em; }
+  .hero h1{ font-size: clamp(25px, 4.4vw, 42px); line-height:1.22; letter-spacing:-.055em; margin:10px 0 10px; font-weight:900; }
+  .hero h1 em{ font-style:normal; color:#7dd3fc; }
+  .hero p{ margin:0; color:#dbeafe; font-size: clamp(14px, 1.6vw, 17px); line-height:1.65; max-width:760px; }
+  .pills{ display:flex; gap:8px; flex-wrap:wrap; margin:16px 0 0; }
+  .pill{ display:inline-flex; align-items:center; gap:5px; padding:6px 12px; border-radius:999px; font-size:12.5px; font-weight:800; background:#ffffff1c; border:1px solid #ffffff38; color:#e0f2fe; }
+  .pill.solid{ background:#fff; color:#1d4ed8; border-color:#fff; }
+  .herobtns{ display:flex; gap:10px; flex-wrap:wrap; margin-top:20px; }
+  .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:50px; padding:0 22px; border-radius:14px; font-weight:800; font-size:15px; text-decoration:none; border:0; cursor:pointer; font-family:inherit; letter-spacing:inherit; }
+  .btn.white{ background:#fff; color:#154fc9; box-shadow:0 8px 22px #08193633; }
+  .btn.ghost{ background:#ffffff17; color:#fff; border:1.5px solid #ffffff4d; }
+  .btn.blue{ background:linear-gradient(135deg,#2563eb,#0891b2); color:#fff; box-shadow:0 10px 24px #0e74904d; }
+  .btn.line{ background:#fff; color:#1d4ed8; border:1.5px solid #bfdbfe; }
+
+  /* sections */
+  section{ margin-top: 26px; }
+  .sec-h{ display:flex; align-items:center; gap:10px; margin: 0 0 12px; }
+  .sec-h .n{ flex:none; width:28px; height:28px; border-radius:50%; background:var(--pri2); color:#fff; display:grid; place-items:center; font-size:13px; font-weight:900; }
+  .sec-h h2{ margin:0; font-size: clamp(19px, 2.4vw, 25px); letter-spacing:-.045em; font-weight:900; }
+  .sec-h small{ color:var(--sub); font-size:12.5px; font-weight:700; margin-left:auto; text-align:right; }
+  .grid3{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; }
+  .grid2{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px; box-shadow:0 6px 18px #0f172a0a; }
+  .card h3{ margin:0 0 6px; font-size:16px; letter-spacing:-.03em; }
+  .card p{ margin:0; font-size:13.5px; line-height:1.6; color:#334155; }
+  .card .tag{ display:inline-block; font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:999px; margin-bottom:8px; }
+  .tag.red{ background:#fee2e2; color:#991b1b; }
+  .tag.blue{ background:#dbeafe; color:#1e40af; }
+  .tag.mint{ background:#ccfbf1; color:#115e59; }
+  .tag.amber{ background:#fef3c7; color:#92400e; }
+  .tag.gray{ background:#e2e8f0; color:#334155; }
+
+  .quote{ margin:0; padding:14px 16px; border-left:4px solid #93c5fd; background:#eff6ff; border-radius:0 14px 14px 0; font-size:14px; line-height:1.6; color:#1e3a8a; }
+
+  /* solution cards */
+  .sol{ display:flex; flex-direction:column; gap:10px; }
+  .sol .num{ font-size:12px; font-weight:900; color:#fff; background:#0f172a; display:inline-block; width:fit-content; padding:3px 10px; border-radius:8px; }
+  .sol h3{ font-size: clamp(18px, 2vw, 22px); margin:0; letter-spacing:-.04em; }
+  .sol ul{ margin:0; padding-left:18px; font-size:13.5px; line-height:1.65; color:#334155; }
+  .sol li{ margin:2px 0; }
+  .sol .links{ display:flex; gap:8px; flex-wrap:wrap; margin-top:auto; padding-top:6px; }
+  .uri{ font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12.5px; background:#f1f5f9; border:1px solid #e2e8f0; border-radius:8px; padding:3px 8px; color:#0f172a; }
+  .note{ font-size:12px; line-height:1.55; color:#64748b; }
+  .note b{ color:#92400e; }
+  .okbox{ border:1px solid #99f6e4; background:#f0fdfa; border-radius:14px; padding:12px 14px; font-size:13.5px; line-height:1.6; color:#134e4a; }
+  .okbox b{ color:#0f766e; }
+
+  /* table */
+  table{ width:100%; border-collapse:collapse; background:#fff; border-radius:14px; overflow:hidden; box-shadow:0 6px 18px #0f172a0a; }
+  th,td{ border-bottom:1px solid var(--line); padding:11px 13px; text-align:left; vertical-align:top; font-size:13.5px; line-height:1.55; }
+  th{ background:#f1f5f9; font-weight:800; font-size:12.5px; color:#334155; }
+  tr:last-child td{ border-bottom:0; }
+  td b{ color:#0f172a; }
+
+  /* steps */
+  .steps{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:10px; }
+  .step{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:14px; }
+  .step .s{ font-size:12px; font-weight:900; color:var(--pri2); }
+  .step h3{ margin:4px 0 4px; font-size:15px; }
+  .step p{ margin:0; font-size:12.5px; line-height:1.55; color:#475569; }
+
+  /* demo links */
+  .demos{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; }
+  .demo{ display:flex; flex-direction:column; gap:4px; background:#0f172a; color:#e2e8f0; border-radius:18px; padding:16px; text-decoration:none; transition:transform .12s; }
+  .demo:hover{ transform:translateY(-2px); }
+  .demo small{ color:#93c5fd; font-weight:800; font-size:11.5px; letter-spacing:.03em; }
+  .demo strong{ font-size:16.5px; color:#fff; }
+  .demo span{ font-family: ui-monospace, Menlo, Consolas, monospace; font-size:12px; color:#a5f3fc; word-break:break-all; }
+  .demo p{ margin:4px 0 0; font-size:12.5px; color:#cbd5e1; line-height:1.5; }
+
+  .cta{ margin-top: 26px; display:flex; gap:16px; align-items:center; justify-content:space-between; flex-wrap:wrap;
+    border-radius:20px; padding: 18px 22px; background:linear-gradient(128deg,#0f172a,#1d4ed8); color:#fff; }
+  .cta b{ font-size:clamp(16px,2vw,20px); }
+  .cta p{ margin:4px 0 0; font-size:13px; color:#dbeafe; line-height:1.55; }
+  .cta .mail{ font-family: ui-monospace, Menlo, Consolas, monospace; color:#a5f3fc; font-weight:700; }
+  .foot{ margin-top:18px; font-size:11.5px; color:#64748b; line-height:1.65; }
+  .foot b{ color:#334155; }
+  .chip{ display:inline-block; padding:1px 7px; border-radius:999px; font-size:10.5px; font-weight:800; }
+  .chip.real{ background:#dcfce7; color:#166534; } .chip.est{ background:#fef3c7; color:#92400e; }
+
+  @media (max-width: 820px){
+    .grid3, .grid2, .demos{ grid-template-columns:1fr; }
+    .steps{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+    .sec-h small{ display:none; }
+  }
+  @media (max-width: 460px){
+    .steps{ grid-template-columns:1fr; }
+    .topnav .in{ height:46px; font-size:12px; }
+  }
+  @media print{
+    body{ background:#fff; }
+    .topnav{ display:none; }
+    .wrap{ width:auto; padding:0; }
+    .hero,.cta,.demo{ box-shadow:none; }
+    section{ break-inside:avoid; }
+    @page{ size: A4; margin: 10mm; }
+  }
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="문서 목차">
+  <div class="in">
+    <b>BT TAP · 2주 무료 파일럿 제안</b>
+    <a href="#problem">문제</a>
+    <a href="#solution">해법 2종</a>
+    <a href="#pilot">2주 무료 조건</a>
+    <a href="#flow">진행 절차</a>
+    <a href="#demos">데모</a>
+    <a href="#contact">문의</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="kick">B2B 제안 · 매장 거치 태블릿·QR 체험 · 2주 무료 파일럿</div>
+    <h1>블루투스 목록 30개 앞에서 고객이<br><em>포기하지 않게</em> — 2주 무료로 매장에서 직접 확인하세요</h1>
+    <p>진열대 옆 태블릿 1대(또는 라벨 1장)로, 고객이 “눈앞의 이 제품”을 바로 비교 체험하고 1탭 투표로 할인 쿠폰을 받습니다.
+       매장은 <b>체험 횟수·투표 분포·쿠폰 발급</b>을 데이터로 봅니다. 설치·운영 0원, 매장 부담 0.</p>
+    <div class="pills">
+      <span class="pill solid">2주 무료 · 0원</span>
+      <span class="pill">손님 앱 설치 0</span>
+      <span class="pill">매장 부담 0 (라벨·세팅·리포트 제안자 몫)</span>
+      <span class="pill">종료 후 전환율 리포트 1장</span>
+    </div>
+    <div class="herobtns">
+      <a class="btn white" href="kiosk.html">▶ 태블릿 키오스크 데모 열기</a>
+      <a class="btn ghost" href="./">폰 체험 데모 열기</a>
+      <a class="btn ghost" href="one-pager.html">1장 요약 제안서</a>
+      <button class="btn ghost" type="button" onclick="window.print()">🖨 인쇄 / PDF 저장</button>
+    </div>
+  </header>
+
+  <section id="problem">
+    <div class="sec-h"><span class="n">1</span><h2>문제 — 매장에서 실제로 생기는 일</h2><small>현장 관찰 기반 가설 · 정량 실측 아님</small></div>
+    <div class="grid3">
+      <div class="card"><span class="tag red">고객</span><h3>“어느 이름이 내 앞 기기지?”</h3>
+        <p>블루투스 목록에 수십 개 기기 이름이 뜹니다. 눈앞의 제품 이름을 찾지 못해 연결을 포기하거나, 직원을 부릅니다.</p></div>
+      <div class="card"><span class="tag amber">직원</span><h3>같은 연결 설명을 하루에도 여러 번</h3>
+        <p>“이거 어떻게 연결해요?” 응대가 반복됩니다. 청음은 되는데, 그 과정이 매번 사람 손을 거칩니다.</p></div>
+      <div class="card"><span class="tag gray">점주·브랜드</span><h3>체험이 매출로 이어졌는지 기록이 없음</h3>
+        <p>몇 명이·얼마나 오래 들어봤고, 쿠폰이 구매로 이어졌는지 남는 데이터가 없습니다.</p></div>
+    </div>
+    <p class="note" style="margin-top:10px"><b>먼저 정직하게:</b> OS 정책상 “웹 페이지 한 번으로 그 제품까지 자동 페어링”은 만들 수 없습니다(iPhone Safari는 Web Bluetooth 미지원, NFC URL 태그는 페이지만 엶 · 자세한 표는 <a href="one-pager.html">1장 제안서</a>). 그래서 이 서비스는 <b>① 그 제품 1개만 보여주기 ② 연결 3단계 안내 ③ 체험·투표·쿠폰의 측정</b>을 해결합니다.</p>
+  </section>
+
+  <section id="solution">
+    <div class="sec-h"><span class="n">2</span><h2>해법 2종 — 어느 쪽이든 매장 부담 0</h2><small>둘 다 같은 날 함께 쓸 수 있음</small></div>
+    <div class="grid2">
+      <div class="card sol">
+        <span class="num">해법 ① · 손님 폰</span>
+        <span class="tag blue">손님 폰 설치 0개 · QR/NFC 라벨 1장</span>
+        <h3>진열대 라벨을 톡 → 그 제품 1개만</h3>
+        <ul>
+          <li>라벨 QR을 열면 <b>눈앞 제품 1개만</b> 큰 카드로 표시</li>
+          <li>연결 3단계 안내(안드로이드·아이폰 자동 분기)</li>
+          <li>60초 체험 타이머 · 합성음 샘플 3종</li>
+          <li>1분 후기(별점) → <b>즉시 할인 쿠폰 코드</b></li>
+          <li>매장주 대시보드: 제품별 체험·평균 시간·쿠폰 전환</li>
+        </ul>
+        <div class="links">
+          <a class="btn line" href="./">폰 체험 데모 →</a>
+          <span class="uri">/bt-tap-demo/</span>
+        </div>
+      </div>
+      <div class="card sol">
+        <span class="num">해법 ② · 매장 태블릿</span>
+        <span class="tag mint">거치 태블릿 1대에 한 번만 띄우면 끝</span>
+        <h3>A/B/C 원탭 비교 청음 키오스크</h3>
+        <ul>
+          <li>손님 폰·앱 설치 없이 <b>A/B/C를 탭해 바로 소리 전환</b></li>
+          <li>샘플 음원 3트랙: 보컬 · 베이스 · 현장 소음</li>
+          <li>60초 비교 타이머 → “어느 게 더 좋았나요?” <b>1탭 투표</b></li>
+          <li>투표 즉시 <b>할인 쿠폰 QR</b> + 30분 카운트다운</li>
+          <li>매장주 집계: 득표 분포·평균 비교 시간·쿠폰 발급 → JSON/CSV, Google Sheets 무료 템플릿</li>
+        </ul>
+        <div class="links">
+          <a class="btn line" href="kiosk.html">태블릿 키오스크 데모 →</a>
+          <span class="uri">/bt-tap-demo/kiosk.html</span>
+        </div>
+      </div>
+    </div>
+    <div class="okbox" style="margin-top:12px"><b>데모에 대한 안내</b> — 지금 공개된 데모의 키오스크는 <b>시뮬레이션</b>입니다. 진열대의 실제 헤드폰·스피커를 전환하는 것이 아니라, 기기별 음색 차이를 흉내 낸 합성음(EQ 프로파일)으로 체험 흐름을 검증하는 화면입니다. 실제 매장 적용 시에는 매장 기기·음원 소스에 맞춰 세팅합니다.</div>
+  </section>
+
+  <section id="pilot">
+    <div class="sec-h"><span class="n">3</span><h2>2주 무료 파일럿 — 조건은 딱 하나, “2주만 써보고 알려주세요”</h2></div>
+    <table>
+      <thead><tr><th style="width:20%">항목</th><th>내용</th><th style="width:24%">매장이 해 주실 것</th></tr></thead>
+      <tbody>
+        <tr><td><b>비용</b></td><td><b>0원</b> — 설치·운영·리포트까지 제안자 부담. 유료 전환은 서면 합의 시에만.</td><td>없음</td></tr>
+        <tr><td><b>설치</b></td><td>제품 5~10개(A/B/C 포함) 선정 → 태블릿 브라우저에서 키오스크 화면 열고 전체 화면, 필요 시 QR 라벨 인쇄·부착. 직원 10분 안내.</td><td>진열대 자리, 직원 1명 10분</td></tr>
+        <tr><td><b>운영 2주</b></td><td>고객이 자유롭게 비교 청음 → 투표 → 쿠폰. 기록은 매장 태블릿에만 저장(익명).</td><td>쿠폰 사용 시 직원 확인 1탭</td></tr>
+        <tr><td><b>종료 후</b></td><td><b>전환율 리포트 1장</b>: 체험 횟수 · A/B/C 투표 분포 · 평균 비교 시간 · 쿠폰 발급/사용 · (가능하면) 구매 연결</td><td>30분 피드백 미팅</td></tr>
+        <tr><td><b>개인정보</b></td><td>이름·전화번호·계정을 받지 않습니다. 체험 시간·투표·쿠폰 코드만 브라우저에 저장.</td><td>없음</td></tr>
+        <tr><td><b>중단</b></td><td>원하시면 <b>즉시 철수</b> — 브라우저 화면을 닫으면 끝입니다.</td><td>없음</td></tr>
+      </tbody>
+    </table>
+    <p class="note" style="margin-top:10px"><b>종료 후 전환율 리포트 1장</b>은 카운터에서 바로 쓸 수 있는 A4 한 장으로 드립니다. “계속할지”는 리포트를 보고 정하시면 됩니다. (연장·유료 전환은 전적으로 매장 선택)</p>
+  </section>
+
+  <section id="flow">
+    <div class="sec-h"><span class="n">4</span><h2>진행 절차 — 미팅 15분 + 설치 10분이면 시작</h2></div>
+    <div class="steps">
+      <div class="step"><div class="s">STEP 1</div><h3>15분 미팅</h3><p>비교할 제품 5~10개(A/B/C 포함)와 진열대 위치만 정합니다.</p></div>
+      <div class="step"><div class="s">STEP 2</div><h3>10분 설치</h3><p>태블릿에서 키오스크 화면 열고 전체 화면. 매장명·기기명·쿠폰 문구 세팅.</p></div>
+      <div class="step"><div class="s">STEP 3</div><h3>2주 운영</h3><p>고객이 알아서 체험·투표·쿠폰. 기록은 태블릿 로컬에 쌓임.</p></div>
+      <div class="step"><div class="s">STEP 4</div><h3>리포트 1장</h3><p>JSON/CSV·시트 집계로 전환율 리포트를 만들어 30분 피드백 미팅.</p></div>
+    </div>
+  </section>
+
+  <section id="demos">
+    <div class="sec-h"><span class="n">5</span><h2>지금 바로 열어볼 데모</h2><small>전부 무료 공개 링크 · 외부 요청 0건</small></div>
+    <div class="demos">
+      <a class="demo" href="./">
+        <small>SOLUTION ①</small>
+        <strong>폰 체험 데모 (원탭)</strong>
+        <span>/bt-tap-demo/</span>
+        <p>진열대 라벨 톡 → 제품 1개 카드 → 연결 안내 → 타이머 → 후기 → 쿠폰 → 매장주 대시보드·라벨 생성기</p>
+      </a>
+      <a class="demo" href="kiosk.html">
+        <small>SOLUTION ②</small>
+        <strong>태블릿 키오스크 데모</strong>
+        <span>/bt-tap-demo/kiosk.html</span>
+        <p>A/B/C 원탭 비교 청음(시뮬레이션 합성음) → 60초 타이머 → 1탭 투표 → 쿠폰 QR → 매장주 집계·JSON/CSV</p>
+      </a>
+      <a class="demo" href="one-pager.html">
+        <small>SUMMARY</small>
+        <strong>B2B 1장 제안서</strong>
+        <span>/bt-tap-demo/one-pager.html</span>
+        <p>문제·기술 한계 표·2주 파일럿·가격안·통과 기준을 A4 한 장으로 인쇄 가능</p>
+      </a>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="cta">
+      <div>
+        <b>요청: 15분 미팅 1회 (또는 아래 데모 링크만 먼저 보셔도 됩니다)</b>
+        <p>제품 5~10개와 진열대 번호만 정해 주시면, 2주 무료 파일럿을 바로 세팅해 드립니다.</p>
+      </div>
+      <div>
+        <p style="margin:0 0 6px">제안 · 실행: <b>함종식</b></p>
+        <p style="margin:0"><span class="mail">gka9796@gmail.com</span></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot">
+    <b>숫자의 성격</b> · <span class="chip real">데모 동작 확인</span> 키오스크·폰 체험·쿠폰 QR·JSON/CSV·Google Sheets 템플릿은 공개 데모에서 실제 동작함 ·
+    <span class="chip est">제안·가설</span> 문제 서술·파일럿 조건·리포트 항목은 현장 적용 전 제안이며 시장 실측값이 아닙니다. <br>
+    작성 2026-12-30 · 함종식 · 매장 블루투스 원탭 체험(BT TAP) 2주 무료 파일럿 제안서 · 이 페이지는 외부 요청 없이 동작합니다.
+  </div>
+</div>
+</body>
+</html>

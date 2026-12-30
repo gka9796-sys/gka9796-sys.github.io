@@ -61,6 +61,8 @@ main{padding:20px 0 calc(100px + env(safe-area-inset-bottom))}
 .homehero h1{font-size:clamp(26px,8vw,36px);letter-spacing:-.065em;margin:11px 0 8px;font-weight:820;line-height:1.25}
 .homehero p{color:#dce8ff;font-size:15px;line-height:1.65}
 .start{background:#fff;color:#154fc9;min-height:56px;font-size:17px;font-weight:800;box-shadow:0 4px 16px #0819362b;width:100%}
+.hero-actions{display:grid;gap:10px;position:relative;z-index:1}
+.kiosk-cta{background:#dcebff;color:#1246b8;box-shadow:0 4px 16px #08193624;text-decoration:none;border:1px solid #b9d3ff}
 .stage{position:relative;height:210px;display:grid;place-items:center;isolation:isolate;pointer-events:none}
 .homehero>div:first-child,.start{position:relative;z-index:1}
 .orbit,.orbit:before,.orbit:after{border:1px solid #bdeaff30;border-radius:50%;position:absolute;z-index:-1}
@@ -211,6 +213,8 @@ main:has(.product){padding-top:6px}
 .stage{grid-area:1/2/3/3;height:auto;min-height:240px}
 .stage .art{width:112%}
 .start{width:fit-content;min-width:216px;padding-inline:26px;margin-top:24px;align-self:end}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hero-actions .start{margin-top:24px}
 .homehero h1{font-size:clamp(28px,4.2vw,48px)}
 .homehero p{font-size:16px}
 .tags,.labels,.fields{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -2771,7 +2775,10 @@ function home(){
  <div class="stage"><div class="orbit"></div>${illustration(p)}
  <div class="btball">${icon('bt',25)}</div>
  <div class="float-tag"><b>#A2</b> WH-1000XM5</div></div>
+ <div class="hero-actions">
  <button class="btn start" data-go="tap/${p.id}">${icon('tap',25)}진열대 태그를 톡!</button>
+ <a class="btn start kiosk-cta" href="kiosk.html" aria-label="매장 거치 태블릿 비교 청음 키오스크 모드 열기">${icon('chart',25)}태블릿 키오스크 모드</a>
+ </div>
  </section>
  <div class="between shelf-title"><div class="title"><h2>진열대 태그</h2><span class="chip sample">샘플 데이터</span></div><small>총 6개 제품</small></div>
  <section class="tags" aria-label="제품 태그 선택">${products.map(item=>`
