@@ -1,0 +1,2033 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0a6b5d">
+<meta name="description" content="컴활·한능검·SQLD·정처기 4대 자격증 오리지널 예상문제 80선과 실전 모의고사. 공식 출제기준 기반 비공식 학습 도구.">
+<title>4대 자격증 통합 CBT — 컴활·한능검·SQLD·정처기</title>
+<style>/* ============================================================
+   4대 자격증 통합 CBT — style.css
+   Light: warm paper + deep emerald / Dark: deep navy
+   ============================================================ */
+:root{
+  color-scheme: light dark;
+  --bg:#f3f1ea;
+  --bg2:#e7e3d7;
+  --card:#ffffff;
+  --card2:#f7f5ef;
+  --ink:#15202b;
+  --ink2:#46586a;
+  --ink3:#56697a;
+  --line:#e0dbcd;
+  --line2:#cfc9b8;
+  --brand:#0a6b5d;
+  --brand-2:#075247;
+  --brand-soft:#dff0eb;
+  --brand-ink:#ffffff;
+  --gold:#8a5a08;
+  --gold-soft:#f7ecd4;
+  --ok:#0d7249;
+  --ok-soft:#dff3e8;
+  --on-ok:#ffffff;
+  --bad:#ad231b;
+  --bad-soft:#fbe6e3;
+  --on-bad:#ffffff;
+  --shadow:0 1px 2px rgba(15,25,35,.05),0 8px 22px rgba(15,25,35,.06);
+  --radius:18px;
+  --sans:'Pretendard','Noto Sans KR','Apple SD Gothic Neo',system-ui,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono','Noto Sans Mono','SFMono-Regular',Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0d151e;
+    --bg2:#091017;
+    --card:#15212d;
+    --card2:#1b2b39;
+    --ink:#eef4f8;
+    --ink2:#b6c5d2;
+    --ink3:#9db0c0;
+    --line:#26394a;
+    --line2:#364d61;
+    --brand:#4fd1b5;
+    --brand-2:#7ee3cc;
+    --brand-soft:#123a32;
+    --brand-ink:#04231e;
+    --gold:#f0c463;
+    --gold-soft:#392d10;
+    --ok:#5fd99a;
+    --ok-soft:#113626;
+    --on-ok:#06281a;
+    --bad:#ff8f85;
+    --bad-soft:#3d1c19;
+    --on-bad:#3a0d09;
+    --shadow:0 1px 2px rgba(0,0,0,.3);
+  }
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+html{font-size:16px;}
+body{
+  background:var(--bg2);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+button,input{font-family:inherit;}
+button{color:inherit;}
+[hidden]{display:none !important;}
+
+#app{
+  position:relative;
+  max-width:480px;
+  margin:0 auto;
+  min-height:100vh;
+  min-height:100dvh;
+  background:var(--bg);
+  padding-bottom:calc(70px + env(safe-area-inset-bottom));
+  overflow-x:clip;
+}
+@media (min-width:900px){
+  #app{box-shadow:0 0 0 1px var(--line), 0 20px 60px rgba(0,0,0,.12);}
+}
+
+/* ---------- app bar ---------- */
+.appbar{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;gap:8px;
+  padding:10px 12px 10px 16px;
+  background:var(--bg);
+  border-bottom:1px solid var(--line);
+  min-height:62px;
+}
+.brand{flex:1;min-width:0;}
+.brand-title{font-size:16px;font-weight:800;letter-spacing:-.02em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.brand-sub{font-size:10.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px;line-height:1.3;}
+.iconbtn{
+  flex:0 0 auto;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);
+  font-size:18px;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0;
+}
+.iconbtn:active{transform:scale(.94);}
+.iconbtn.on{color:var(--gold);border-color:var(--gold);}
+
+/* ---------- generic ---------- */
+.screen{padding:0;}
+.wrap{padding:0 16px;}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px;margin-top:12px;box-shadow:var(--shadow);
+}
+.card h3{font-size:14px;font-weight:800;margin:0 0 8px;display:flex;align-items:baseline;gap:8px;letter-spacing:-.01em;}
+.h3sub{font-size:11.5px;font-weight:600;color:var(--ink2);}
+.muted{color:var(--ink2);font-size:13px;margin:0;line-height:1.6;}
+.disclaimer{font-size:11.5px;color:var(--ink2);line-height:1.65;margin:18px 2px 0;word-break:keep-all;}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:48px;padding:0 14px;border-radius:14px;
+  border:1px solid var(--line2);background:var(--card);color:var(--ink);
+  font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;text-align:center;
+  transition:transform .07s ease;
+}
+.btn:active{transform:scale(.98);}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink);}
+a.btn{text-decoration:none;}
+.btn.block{display:flex;width:100%;}
+.btn.col{flex-direction:column;gap:1px;padding:10px 14px;min-height:58px;}
+.btn small{font-size:11.5px;font-weight:600;color:var(--ink2);line-height:1.35;}
+.btn.primary small{color:var(--brand-ink);}
+.btn.sm{min-height:44px;padding:0 12px;font-size:13px;border-radius:12px;}
+.btn[disabled]{opacity:.42;cursor:default;pointer-events:none;}
+.btn:focus-visible,.iconbtn:focus-visible,.opt:focus-visible,.certcard:focus-visible,.quickcard:focus-visible,.chip:focus-visible,.tab:focus-visible,.snum:focus-visible{outline:2px solid var(--brand);outline-offset:2px;}
+
+/* ---------- home ---------- */
+.hero{
+  position:relative;margin-top:12px;border-radius:22px;overflow:hidden;
+  background:linear-gradient(118deg, rgba(7,24,36,.90) 0%, rgba(8,42,42,.78) 55%, rgba(8,72,60,.66) 100%), url('assets/hero_bg.jpg') center 32%/cover no-repeat;
+  color:#ffffff;padding:18px 18px 16px;min-height:158px;
+  display:flex;flex-direction:column;justify-content:flex-end;box-shadow:var(--shadow);
+}
+.hero-kicker{font-size:11.5px;font-weight:700;color:#b9f3e2;margin:0 0 5px;letter-spacing:.01em;}
+.hero h1{font-size:23px;line-height:1.28;font-weight:800;margin:0 0 12px;letter-spacing:-.02em;}
+.hero-stats{display:flex;gap:7px;flex-wrap:wrap;}
+.hero-stats span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);border-radius:999px;padding:3px 10px;font-size:11.5px;color:#ffffff;}
+.hero-stats b{font-size:13px;font-weight:800;}
+
+.quickcard{
+  margin-top:12px;width:100%;display:flex;align-items:center;gap:12px;
+  padding:13px 14px;border-radius:var(--radius);background:var(--card);
+  border:1px solid var(--line);box-shadow:var(--shadow);text-align:left;cursor:pointer;color:var(--ink);
+}
+.quickcard:active{transform:scale(.985);}
+.quick-ico{font-size:27px;line-height:1;flex:0 0 auto;width:36px;text-align:center;}
+.quick-body{flex:1;min-width:0;}
+.quick-title{font-size:15px;font-weight:800;letter-spacing:-.01em;line-height:1.3;}
+.quick-sub{font-size:12px;color:var(--ink2);margin-top:2px;line-height:1.4;}
+.quick-go{flex:0 0 auto;font-size:13px;font-weight:800;color:var(--brand);white-space:nowrap;}
+
+.sec-title{display:flex;align-items:baseline;justify-content:space-between;margin:20px 2px 9px;font-size:16px;font-weight:800;letter-spacing:-.01em;}
+.sec-title span{font-size:11.5px;font-weight:600;color:var(--ink2);}
+
+.certcard{
+  display:block;width:100%;text-align:left;background:var(--card);
+  border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px;margin:0 0 10px;
+  box-shadow:var(--shadow);cursor:pointer;color:var(--ink);
+  transition:transform .08s ease,border-color .15s;
+}
+.certcard:active{transform:scale(.985);}
+.cc-top{display:flex;align-items:center;gap:12px;}
+.cc-emblem{width:52px;height:52px;border-radius:14px;flex:0 0 auto;object-fit:cover;background:var(--card2);}
+.cc-titlewrap{flex:1;min-width:0;}
+.cc-name{font-size:16.5px;font-weight:800;letter-spacing:-.015em;line-height:1.25;}
+.cc-grade{font-size:12px;font-weight:700;color:var(--cc,var(--brand));margin-left:4px;white-space:nowrap;}
+.cc-meta{font-size:12px;color:var(--ink2);margin-top:2px;line-height:1.35;word-break:keep-all;}
+.cc-dday{margin-left:auto;flex:0 0 auto;font-size:12px;font-weight:800;color:var(--gold);background:var(--gold-soft);padding:4px 8px;border-radius:999px;white-space:nowrap;}
+.cc-row2{display:flex;gap:4px 12px;flex-wrap:wrap;margin-top:9px;font-size:12px;color:var(--ink2);}
+.cc-row2 b{color:var(--ink);font-weight:800;}
+.cc-gauge{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:11.5px;color:var(--ink2);}
+.cc-gauge .bar{flex:1;height:8px;border-radius:99px;background:var(--bg2);overflow:hidden;min-width:0;}
+.cc-gauge .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--cc,var(--brand)),var(--brand));}
+.cc-gauge b{font-size:12px;color:var(--ink);min-width:34px;text-align:right;font-variant-numeric:tabular-nums;}
+
+/* ---------- cert detail ---------- */
+.detail-head{display:flex;gap:13px;align-items:center;padding:14px 0 2px;}
+.emblem-lg{width:68px;height:68px;border-radius:19px;flex:0 0 auto;object-fit:cover;background:var(--card2);}
+.dname{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.25;}
+.dsub{font-size:12px;color:var(--ink2);margin-top:3px;line-height:1.4;}
+.basis-chip{display:inline-block;margin-top:6px;font-size:11px;font-weight:700;color:var(--brand);background:var(--brand-soft);padding:3px 8px;border-radius:8px;line-height:1.35;}
+
+.irow{display:flex;gap:10px;padding:7px 0;border-top:1px dashed var(--line);font-size:12.5px;line-height:1.55;}
+.irow:first-of-type{border-top:0;padding-top:2px;}
+.irow dt{flex:0 0 62px;color:var(--ink2);font-weight:700;margin:0;}
+.irow dd{margin:0;flex:1;min-width:0;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;}
+
+.dday-show{display:flex;align-items:baseline;gap:10px;margin:2px 0 10px;}
+.dday-big{font-size:30px;font-weight:800;letter-spacing:-.02em;color:var(--brand);line-height:1.1;font-variant-numeric:tabular-nums;}
+.dday-show span{font-size:12.5px;color:var(--ink2);font-weight:600;}
+.dday-row{display:flex;gap:8px;align-items:center;}
+input[type="date"]{
+  flex:1;min-width:0;min-height:44px;padding:8px 10px;border-radius:12px;
+  border:1px solid var(--line2);background:var(--card2);color:var(--ink);font:inherit;font-size:13.5px;
+}
+
+.rgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;}
+.rcell{background:var(--card2);border-radius:12px;padding:9px 2px;text-align:center;}
+.rcell b{display:block;font-size:18px;font-weight:800;line-height:1.25;font-variant-numeric:tabular-nums;}
+.rcell span{font-size:10.5px;color:var(--ink2);}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;padding:7px 0;border-top:1px dashed var(--line);color:var(--ink2);margin:0;}
+.hrow:first-of-type{border-top:0;}
+.hrow b{color:var(--ink);font-weight:800;}
+.pbadge{font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;}
+.pbadge.ok{color:var(--ok);background:var(--ok-soft);}
+.pbadge.no{color:var(--bad);background:var(--bad-soft);}
+.hlist{margin-top:4px;}
+
+.actions{display:flex;flex-direction:column;gap:9px;margin-top:14px;}
+.a2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+
+/* ---------- quiz ---------- */
+.quizbar{
+  position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:6px;
+  padding:8px 10px;background:var(--bg);border-bottom:1px solid var(--line);min-height:60px;
+}
+.qbar-title{flex:1;min-width:0;text-align:center;}
+.qbar-title b{display:block;font-size:14px;font-weight:800;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.qbar-title span{display:block;font-size:11px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.timer{
+  flex:0 0 auto;min-width:60px;text-align:center;font-family:var(--mono);
+  font-weight:700;font-size:14.5px;padding:7px 8px;border-radius:10px;
+  background:var(--card);border:1px solid var(--line);font-variant-numeric:tabular-nums;color:var(--ink);
+}
+.timer.warn{color:var(--gold);border-color:var(--gold);}
+.timer.danger{color:var(--bad);border-color:var(--bad);background:var(--bad-soft);}
+.qprog{display:flex;align-items:center;gap:10px;padding:10px 16px 0;font-size:12px;color:var(--ink2);font-weight:700;font-variant-numeric:tabular-nums;}
+.qprog .bar{flex:1;height:6px;border-radius:99px;background:var(--bg2);overflow:hidden;}
+.qprog .bar i{display:block;height:100%;background:var(--brand);border-radius:99px;}
+.qwrap{padding:12px 16px 112px;min-width:0;}
+.qmeta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
+.tag{font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px;background:var(--card2);border:1px solid var(--line);color:var(--ink2);line-height:1.4;}
+.tag.subj{background:var(--brand-soft);color:var(--brand);border-color:transparent;}
+.tag.pts{background:var(--gold-soft);color:var(--gold);border-color:transparent;}
+.qtext{font-size:17px;line-height:1.62;font-weight:700;letter-spacing:-.01em;margin:0 0 12px;word-break:keep-all;overflow-wrap:anywhere;}
+.qcode{
+  font-family:var(--mono);font-size:13px;line-height:1.6;white-space:pre;overflow-x:auto;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin:0 0 12px;
+  color:var(--ink);max-width:100%;-webkit-overflow-scrolling:touch;
+}
+.opts{display:flex;flex-direction:column;gap:9px;}
+.opt{
+  display:flex;align-items:flex-start;gap:10px;width:100%;min-height:54px;padding:12px 13px;
+  border-radius:14px;border:1.5px solid var(--line2);background:var(--card);color:var(--ink);
+  font:inherit;font-size:14.5px;line-height:1.5;text-align:left;cursor:pointer;
+  word-break:keep-all;overflow-wrap:anywhere;transition:border-color .12s,background .12s;
+}
+.opt:active{transform:scale(.993);}
+.opt .num{
+  flex:0 0 26px;height:26px;border-radius:50%;border:1.5px solid var(--line2);
+  display:grid;place-items:center;font-size:12.5px;font-weight:800;color:var(--ink2);margin-top:0;line-height:1;
+}
+.opt .otxt{flex:1;min-width:0;padding-top:1px;}
+.opt .mark{flex:0 0 auto;font-weight:900;font-size:15px;margin-top:2px;}
+.opt.sel{border-color:var(--brand);background:var(--brand-soft);}
+.opt.sel .num{background:var(--brand);border-color:var(--brand);color:var(--brand-ink);}
+.opt.correct{border-color:var(--ok);background:var(--ok-soft);}
+.opt.correct .num{background:var(--ok);border-color:var(--ok);color:var(--on-ok);}
+.opt.correct .mark{color:var(--ok);}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft);}
+.opt.wrong .num{background:var(--bad);border-color:var(--bad);color:var(--on-bad);}
+.opt.wrong .mark{color:var(--bad);}
+.opt.other{color:var(--ink2);}
+.opt[disabled]{cursor:default;}
+.opt[disabled]:active{transform:none;}
+
+.fb{margin-top:14px;border-radius:16px;padding:13px 14px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);}
+.fb-head{display:flex;align-items:center;gap:6px;font-weight:800;font-size:15px;margin-bottom:6px;letter-spacing:-.01em;}
+.fb.ok .fb-head{color:var(--ok);}
+.fb.no .fb-head{color:var(--bad);}
+.fb-ans{font-size:13px;font-weight:800;color:var(--ink);margin-bottom:6px;line-height:1.5;overflow-wrap:anywhere;}
+.fb-exp{font-size:13.5px;line-height:1.68;color:var(--ink);margin:0 0 10px;word-break:keep-all;overflow-wrap:anywhere;}
+.fb-tip{font-size:12.5px;line-height:1.62;background:var(--gold-soft);color:var(--ink);border-radius:12px;padding:9px 11px;word-break:keep-all;overflow-wrap:anywhere;}
+.fb-tip b{color:var(--gold);font-weight:800;}
+
+.qfoot{
+  position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:480px;z-index:25;
+  display:flex;gap:8px;align-items:center;
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  background:var(--bg);border-top:1px solid var(--line);
+}
+.qfoot .btn{flex:1;min-height:50px;padding:0 10px;font-size:14px;}
+.qfoot .btn.small{flex:0 0 auto;min-width:66px;}
+.foot-hint{flex:1;text-align:center;font-size:12.5px;color:var(--ink2);font-weight:600;padding:14px 4px;line-height:1.4;}
+
+/* ---------- sheet ---------- */
+.sheet-backdrop{position:fixed;inset:0;z-index:60;background:rgba(6,12,18,.58);display:flex;align-items:flex-end;justify-content:center;}
+.sheet{
+  width:100%;max-width:480px;max-height:88vh;overflow-y:auto;
+  background:var(--card);color:var(--ink);border-radius:22px 22px 0 0;
+  padding:18px 18px calc(16px + env(safe-area-inset-bottom));
+  box-shadow:0 -12px 40px rgba(0,0,0,.3);animation:sheetUp .2s ease-out;
+}
+@keyframes sheetUp{from{transform:translateY(26px);opacity:.5;}to{transform:none;opacity:1;}}
+.sheet h2{font-size:17px;font-weight:800;margin:0 0 6px;letter-spacing:-.01em;}
+.sheet p{font-size:13px;color:var(--ink2);line-height:1.65;margin:0 0 10px;word-break:keep-all;}
+.sheet-actions{display:flex;flex-direction:column;gap:8px;margin-top:12px;}
+.sheet-actions.row{flex-direction:row;}
+.sheet-actions.row .btn{flex:1;padding:0 8px;}
+.sheet-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:6px;}
+.snum{
+  position:relative;height:46px;border-radius:12px;border:1.5px solid var(--line2);
+  background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:14px;cursor:pointer;padding:0;
+}
+.snum.done{background:var(--brand-soft);border-color:var(--brand);color:var(--brand);}
+.snum.cur{outline:2px solid var(--brand);outline-offset:2px;}
+.snum .star{position:absolute;top:1px;right:4px;font-size:9px;color:var(--gold);line-height:1;}
+.opt-pick{display:flex;flex-direction:column;gap:8px;}
+.card-preview{width:100%;border-radius:14px;border:1px solid var(--line);display:block;margin:4px 0 6px;}
+
+/* ---------- result ---------- */
+.res-top{display:flex;align-items:center;gap:8px;padding:9px 12px;min-height:60px;position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);}
+.res-title{flex:1;text-align:center;font-size:15px;font-weight:800;letter-spacing:-.01em;}
+.res-top .spacer{width:44px;flex:0 0 auto;}
+.score-card{
+  position:relative;margin:12px 16px 0;background:var(--card);border:1px solid var(--line);
+  border-radius:22px;padding:16px 16px 14px;box-shadow:var(--shadow);overflow:hidden;
+}
+.score-card::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:linear-gradient(90deg,var(--brand),var(--cc,var(--brand)));}
+.res-cert{display:flex;align-items:center;gap:10px;}
+.res-cert img{width:44px;height:44px;border-radius:12px;flex:0 0 auto;}
+.res-cert b{display:block;font-size:15px;font-weight:800;line-height:1.3;}
+.res-cert span{display:block;font-size:11.5px;color:var(--ink2);margin-top:1px;}
+.score-row{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:10px;}
+.score-big{display:flex;align-items:baseline;gap:3px;line-height:1;}
+.score-big b{font-size:56px;font-weight:900;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--ink);}
+.score-big span{font-size:18px;font-weight:800;color:var(--ink2);}
+.stamp{
+  flex:0 0 auto;border:3px solid currentColor;border-radius:14px;padding:5px 13px 4px;
+  font-size:23px;font-weight:900;letter-spacing:.08em;transform:rotate(-8deg);
+  color:var(--ok);animation:stampIn .5s cubic-bezier(.2,1.4,.4,1) both;
+}
+.stamp.fail{color:var(--bad);}
+@keyframes stampIn{0%{transform:rotate(-8deg) scale(2.4);opacity:0;}60%{transform:rotate(-8deg) scale(.9);opacity:1;}100%{transform:rotate(-8deg) scale(1);opacity:1;}}
+.res-line{font-size:13px;font-weight:700;color:var(--ink2);margin-top:6px;}
+.failnote{background:var(--bad-soft);color:var(--bad);border-radius:12px;padding:9px 11px;font-size:12.5px;font-weight:800;margin-top:9px;line-height:1.5;word-break:keep-all;}
+.crit{font-size:12px;color:var(--ink2);margin:9px 0 0;line-height:1.6;word-break:keep-all;}
+.res-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px;}
+.res-meta div{background:var(--card2);border-radius:12px;padding:8px 4px;text-align:center;}
+.res-meta b{display:block;font-size:16px;font-weight:800;line-height:1.3;font-variant-numeric:tabular-nums;}
+.res-meta span{font-size:10.5px;color:var(--ink2);}
+.sbar{margin-bottom:11px;}
+.sbar:last-of-type{margin-bottom:2px;}
+.sbar-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;margin-bottom:4px;}
+.sbar-name{font-weight:700;color:var(--ink);}
+.sbar-score{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;}
+.failbadge{font-style:normal;font-size:10.5px;font-weight:800;color:var(--bad);background:var(--bad-soft);padding:1px 6px;border-radius:999px;margin-left:4px;}
+.sbar .bar{height:8px;border-radius:99px;background:var(--bg2);overflow:hidden;}
+.sbar .bar i{display:block;height:100%;border-radius:99px;background:var(--brand);}
+.sbar .bar i.bad{background:var(--bad);}
+.sbar-sub{font-size:11px;color:var(--ink2);margin-top:3px;font-variant-numeric:tabular-nums;}
+.res-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px 16px 0;}
+.res-actions .span2{grid-column:1 / -1;}
+
+/* summary (practice/quick) */
+.sum-card{margin:12px 16px 0;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 16px;text-align:center;box-shadow:var(--shadow);}
+.sum-card .big{font-size:44px;font-weight:900;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums;}
+.sum-card .big span{font-size:18px;color:var(--ink2);font-weight:800;}
+.sum-card p{font-size:13px;color:var(--ink2);margin:6px 0 0;line-height:1.6;}
+.sum-list{margin:12px 16px 0;}
+.sum-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px dashed var(--line);font-size:12.5px;color:var(--ink);}
+.sum-row:first-child{border-top:0;}
+.sum-row .mk{flex:0 0 auto;width:20px;text-align:center;font-weight:900;}
+.sum-row .mk.ok{color:var(--ok);}
+.sum-row .mk.no{color:var(--bad);}
+.sum-row .snip{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink2);}
+
+/* ---------- wrong / fav ---------- */
+.list-head{padding:12px 16px 0;}
+.list-head h2{font-size:17px;font-weight:800;margin:0 0 3px;letter-spacing:-.01em;}
+.list-head p{font-size:12px;color:var(--ink2);margin:0;line-height:1.5;}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:10px 16px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+.chips::-webkit-scrollbar{display:none;}
+.chip{
+  flex:0 0 auto;min-height:44px;padding:0 13px;border-radius:999px;border:1px solid var(--line2);
+  background:var(--card);color:var(--ink2);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;
+}
+.chip.on{background:var(--brand);color:var(--brand-ink);border-color:var(--brand);}
+.chip b{font-weight:800;}
+.list-bar{padding:8px 16px 0;}
+.list-body{padding:8px 16px 0;}
+.wrow{display:flex;gap:8px;align-items:stretch;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 10px 10px 12px;margin-bottom:8px;box-shadow:var(--shadow);}
+.wmain{flex:1;min-width:0;text-align:left;background:none;border:0;padding:2px 0;cursor:pointer;color:var(--ink);font:inherit;min-height:44px;}
+.wmeta{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--ink2);margin-bottom:4px;flex-wrap:wrap;}
+.cdot{width:8px;height:8px;border-radius:50%;flex:0 0 auto;}
+.wcnt{color:var(--gold);background:var(--gold-soft);padding:1px 6px;border-radius:999px;font-size:10.5px;font-weight:800;}
+.wsnip{font-size:13px;font-weight:700;line-height:1.45;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;}
+.wrow .btn{align-self:center;flex:0 0 auto;}
+.empty{padding:38px 22px;text-align:center;color:var(--ink2);font-size:13.5px;line-height:1.75;}
+.empty .eico{font-size:34px;display:block;margin-bottom:8px;}
+
+/* ---------- tab bar ---------- */
+.tabbar{
+  position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:480px;z-index:30;
+  display:flex;background:var(--card);border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom);
+  box-shadow:0 -6px 18px rgba(15,25,35,.06);
+}
+.tab{
+  flex:1;min-height:56px;border:0;background:transparent;color:var(--ink2);
+  font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;position:relative;padding:0;
+}
+.tab + .tab::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:1px;background:var(--line);}
+.tab.on{color:var(--brand);font-weight:800;}
+.tab.on::after{content:"";position:absolute;left:50%;top:0;width:28px;height:3px;border-radius:0 0 4px 4px;background:var(--brand);transform:translateX(-50%);}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:86px;transform:translateX(-50%) translateY(8px);
+  background:var(--ink);color:var(--bg);padding:10px 15px;border-radius:12px;
+  font-size:12.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
+  z-index:90;max-width:min(440px,calc(100% - 36px));text-align:center;line-height:1.45;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ---------- narrow / wide ---------- */
+@media (max-width:350px){
+  .hero h1{font-size:20px;}
+  .cc-emblem{width:46px;height:46px;}
+  .cc-name{font-size:15px;}
+  .score-big b{font-size:48px;}
+  .stamp{font-size:20px;padding:4px 10px 3px;}
+  .brand-sub{font-size:9.5px;}
+  .rgrid{grid-template-columns:repeat(4,1fr);gap:5px;}
+  .rcell b{font-size:16px;}
+  .rcell span{font-size:9.5px;letter-spacing:-.02em;white-space:nowrap;}
+  .a2{grid-template-columns:1fr;}
+  .qfoot .btn{font-size:13px;}
+}
+@media (prefers-color-scheme: dark){
+  .certcard[data-cert="comhwal"] .cc-grade{color:#7db7ff;}
+  .certcard[data-cert="hanneung"] .cc-grade{color:#ffb37a;}
+  .certcard[data-cert="sqld"] .cc-grade{color:#5fd9b8;}
+  .certcard[data-cert="jeongcheogi"] .cc-grade{color:#b9a8ff;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001s !important;transition-duration:.001s !important;}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="appbar" class="appbar">
+    <button id="btnBack" class="iconbtn" data-action="cert-back" aria-label="뒤로" hidden>←</button>
+    <div class="brand">
+      <div class="brand-title" id="brandTitle">4대 자격증 통합 CBT</div>
+      <div class="brand-sub" id="brandSub">공식 출제기준 기반 오리지널 예상문제 · 비공식 학습 도구</div>
+    </div>
+    <button id="btnMute" class="iconbtn" data-action="toggle-mute" aria-label="효과음 켜기/끄기" aria-pressed="false">🔊</button>
+    <button id="btnInfo" class="iconbtn" data-action="open-info" aria-label="앱 정보와 출처">ⓘ</button>
+  </header>
+
+  <main id="main">
+    <section id="scrHome" class="screen"></section>
+    <section id="scrCert" class="screen" hidden></section>
+    <section id="scrQuiz" class="screen" hidden></section>
+    <section id="scrResult" class="screen" hidden></section>
+    <section id="scrWrong" class="screen" hidden></section>
+    <section id="scrFav" class="screen" hidden></section>
+  </main>
+
+  <nav id="tabbar" class="tabbar" aria-label="하단 메뉴">
+    <button class="tab on" id="tab-home" data-action="tab" data-tab="home">홈</button>
+    <button class="tab" id="tab-wrong" data-action="tab" data-tab="wrong">오답노트</button>
+    <button class="tab" id="tab-fav" data-action="tab" data-tab="fav">즐겨찾기</button>
+  </nav>
+</div>
+
+<div id="sheetBackdrop" class="sheet-backdrop" hidden>
+  <div id="sheet" class="sheet" role="dialog" aria-modal="true" aria-label="대화상자"></div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>/* ============================================================
+   4대 자격증 통합 CBT — app.js (완전 오프라인 · 외부 요청 0)
+   ============================================================ */
+(function () {
+  'use strict';
+
+  /* ===================== 1. 데이터 ===================== */
+  var QUESTIONS = [{"id": "comhwal-01", "cert": "comhwal", "subject": "cs", "q": "정답(레이블)을 붙인 학습 데이터를 사용해 컴퓨터가 규칙을 스스로 찾아내도록 하는 기계학습 방법은?", "opts": ["비지도 학습", "지도 학습", "강화 학습", "전이 학습"], "a": 1, "exp": "지도 학습은 입력 데이터와 정답(레이블)을 함께 주고 입력과 정답의 관계를 학습하는 방법입니다. 예: 스팸 메일 분류, 이미지 분류.", "tip": "비지도 학습은 정답 없이 데이터의 패턴·군집을 찾고, 강화 학습은 보상으로 시행착오하며 학습합니다.", "tag": "인공지능(AI) 기초 활용 — 데이터와 기계학습"}, {"id": "comhwal-02", "cert": "comhwal", "subject": "cs", "q": "생성형 인공지능(AI)의 활용에 대한 설명으로 옳지 않은 것은?", "opts": ["학습 데이터가 한쪽으로 치우치면 AI의 결과도 편향될 수 있다.", "사실과 다른 그럴듯한 답변을 내놓을 수 있어 결과를 사람이 검증해야 한다.", "AI가 만든 답변은 항상 사실이므로 출처 확인 없이 그대로 사용한다.", "개인정보나 회사의 기밀 정보를 입력하지 않도록 주의해야 한다."], "a": 2, "exp": "생성형 AI는 사실과 다른 내용(환각)을 그럴듯하게 만들 수 있으므로 중요한 내용은 원문이나 공신력 있는 자료로 확인해야 합니다.", "tip": "'항상 사실'이라는 표현이 들어간 보기는 AI의 한계를 무시한 설명이므로 옳지 않습니다.", "tag": "인공지능(AI) 기초 활용 — 한계와 유의사항 / AI 윤리"}, {"id": "comhwal-03", "cert": "comhwal", "subject": "cs", "q": "Windows 11에서 블루투스, 프린터, 마우스 같은 장치를 연결·관리하는 설정 메뉴로 가장 알맞은 것은?", "opts": ["Bluetooth 및 장치", "개인정보 및 보안", "Windows 업데이트", "시간 및 언어"], "a": 0, "exp": "Windows 11(2027 출제기준)에서는 장치·블루투스·프린터·마우스 설정이 [설정] - [Bluetooth 및 장치] 메뉴로 통합되어 있습니다.", "tip": "개인정보 및 보안은 보안·방화벽, Windows 업데이트는 업데이트 관리, 시간 및 언어는 날짜·시간·언어 설정입니다.", "tag": "컴퓨터 일반 — 시스템 설정 변경 (Windows 11)"}, {"id": "comhwal-04", "cert": "comhwal", "subject": "cs", "q": "온라인 자료의 저작권에 대한 설명으로 옳지 않은 것은?", "opts": ["다른 사람이 만든 프로그램을 허락 없이 복제하여 판매하면 저작권 침해에 해당한다.", "공개된 저작물이라도 인용할 때는 출처를 밝히고 필요한 범위에서 사용해야 한다.", "AI가 생성한 결과물도 사용 전에 해당 서비스의 이용 약관과 권리 관계를 확인해야 한다.", "인터넷에 공개된 자료는 저작권이 없으므로 누구나 자유롭게 복제·배포할 수 있다."], "a": 3, "exp": "인터넷에 게시된 글·사진·음악에도 저작권이 있으며, 무단 복제·배포는 저작권 침해가 될 수 있습니다.", "tip": "'공개 = 저작권 포기'가 아닙니다. 저작권은 창작과 동시에 발생합니다.", "tag": "컴퓨터 일반 — 정보 윤리·저작권·개인정보 보호"}, {"id": "comhwal-05", "cert": "comhwal", "subject": "cs", "q": "CPU와 주기억장치(RAM) 사이의 속도 차이를 줄이기 위해 사용하는 고속 임시 기억장치로, CPU 내부 또는 가까이에 위치하는 것은?", "opts": ["가상 메모리", "캐시 메모리", "ROM", "보조기억장치"], "a": 1, "exp": "캐시 메모리는 자주 쓰는 데이터를 CPU 가까이에 임시로 저장해 주기억장치보다 빠르게 접근하도록 하는 고속 기억장치입니다.", "tip": "가상 메모리는 보조기억장치의 일부를 주기억장치처럼 쓰는 기법, ROM은 내용을 읽기만 하는 비휘발성 기억장치입니다.", "tag": "컴퓨터 일반 — 컴퓨터 하드웨어"}, {"id": "comhwal-06", "cert": "comhwal", "subject": "cs", "q": "사람이 기억하기 쉬운 도메인 이름(예: www.example.com)을 컴퓨터가 사용하는 IP 주소로 변환해 주는 시스템은?", "opts": ["DHCP", "NAT", "DNS", "FTP"], "a": 2, "exp": "DNS(Domain Name System)는 도메인 이름을 IP 주소로 변환(또는 그 반대)하는 이름 해석 시스템입니다.", "tip": "DHCP는 IP 주소 자동 할당, NAT는 사설 IP를 공인 IP로 변환, FTP는 파일 전송 프로토콜입니다.", "tag": "컴퓨터 일반 — 정보통신과 인터넷"}, {"id": "comhwal-07", "cert": "comhwal", "subject": "cs", "q": "다른 프로그램이나 파일을 숙주로 삼지 않고 네트워크를 통해 스스로 복제·전파되는 악성 프로그램은?", "opts": ["웜(Worm)", "바이러스(Virus)", "트로이 목마", "랜섬웨어"], "a": 0, "exp": "웜은 자기 복제 기능으로 네트워크를 통해 스스로 퍼지는 악성 코드입니다. 바이러스는 다른 파일이나 프로그램에 기생해 전파됩니다.", "tip": "트로이 목마는 정상 프로그램으로 위장하고, 랜섬웨어는 파일을 암호화한 뒤 금전을 요구합니다.", "tag": "컴퓨터 일반 — 정보사회와 컴퓨터 보안"}, {"id": "comhwal-08", "cert": "comhwal", "subject": "ss", "q": "엑셀 수식에서 셀 주소 A1을 A$1로 바꾸었을 때, 아래쪽으로 수식을 복사해도 고정되는 것은?", "opts": ["열 문자(A)", "행 번호(1)", "행과 열 모두", "행과 열 모두 아님"], "a": 1, "exp": "A$1은 행 앞에 $가 붙은 혼합 참조로, 아래로 복사해도 행 번호 1은 고정되고 열(A)만 함께 바뀝니다.", "tip": "$A$1은 행·열 모두 고정(절대 참조), A1은 둘 다 바뀌는 상대 참조입니다.", "tag": "스프레드시트 일반 — 수식의 활용"}, {"id": "comhwal-09", "cert": "comhwal", "subject": "ss", "q": "=VLOOKUP(찾을값, 범위, 열번호, 옵션)에서 네 번째 인수(옵션)를 FALSE 또는 0으로 지정했을 때의 의미는?", "opts": ["찾을값과 근사하게 일치하는 가장 큰 값을 찾는다.", "찾을값이 없으면 오류 대신 0을 반환한다.", "범위의 첫 열이 아니라 마지막 열에서 찾는다.", "찾을값과 정확히 일치하는 값만 찾는다."], "a": 3, "exp": "VLOOKUP의 네 번째 인수는 일치 방식을 정합니다. FALSE(0)는 정확히 일치하는 값만 찾고, TRUE(1) 또는 생략 시에는 정렬된 데이터에서 근사값을 찾습니다.", "tip": "TRUE(생략)일 때는 찾을 범위의 첫 열이 반드시 오름차순으로 정렬되어 있어야 합니다.", "tag": "스프레드시트 일반 — 수식의 활용"}, {"id": "comhwal-10", "cert": "comhwal", "subject": "ss", "q": "A1:A4 셀에 각각 10, 20, 점수, 30이 들어 있을 때 =AVERAGE(A1:A4)의 결과는?", "opts": ["15", "25", "20", "#VALUE!"], "a": 2, "exp": "AVERAGE 함수는 범위 안의 숫자만 골라 평균을 계산하고 텍스트는 무시합니다. (10+20+30)÷3 = 20입니다.", "tip": "AVERAGE는 텍스트를 0으로 치지 않고 아예 빼고 계산합니다. COUNT로 숫자 개수(3개)를 확인해 보세요.", "tag": "스프레드시트 일반 — 수식의 활용"}, {"id": "comhwal-11", "cert": "comhwal", "subject": "ss", "q": "지정한 범위에서 찾을 값이 몇 번째 위치에 있는지 그 상대 위치(순번)를 반환하는 함수는?", "opts": ["MATCH", "INDEX", "CHOOSE", "OFFSET"], "a": 0, "exp": "MATCH(찾을값, 찾을범위, 일치옵션)는 범위에서 찾을 값의 상대적인 위치(순번)를 반환합니다. INDEX와 함께 자주 쓰입니다.", "tip": "INDEX는 행·열 번호에 해당하는 값을 반환하는 함수로, MATCH와 역할이 반대입니다.", "tag": "스프레드시트 일반 — 수식의 활용"}, {"id": "comhwal-12", "cert": "comhwal", "subject": "ss", "q": "엑셀의 부분합 기능을 사용하기 전에 먼저 해야 하는 작업으로 옳은 것은?", "opts": ["부분합을 적용할 범위를 표로 변환한다.", "부분합의 기준이 되는 열을 기준으로 데이터를 정렬한다.", "조건부 서식으로 같은 값에 색을 칠한다.", "피벗 테이블을 먼저 만든다."], "a": 1, "exp": "부분합은 같은 값을 가진 행이 연속으로 모여 있을 때 소계를 계산하므로, 먼저 기준 열을 기준으로 데이터를 정렬해야 합니다.", "tip": "정렬 없이 부분합을 실행하면 같은 값이 떨어져 있어 소계가 여러 번 생깁니다.", "tag": "스프레드시트 일반 — 데이터 관리"}, {"id": "comhwal-13", "cert": "comhwal", "subject": "ss", "q": "시간의 흐름에 따른 여러 계열 데이터의 변화 추이를 비교하기에 가장 적절한 차트는?", "opts": ["원형 차트", "도넛형 차트", "꺾은선형 차트", "방사형 차트"], "a": 2, "exp": "꺾은선형 차트는 가로축을 시간·순서로 두고 각 계열의 변화 추이를 선의 기울기로 비교하기에 적합합니다.", "tip": "원형·도넛형은 전체에 대한 부분의 비율, 방사형은 여러 변수의 균형을 비교할 때 사용합니다.", "tag": "스프레드시트 일반 — 차트의 작성"}, {"id": "comhwal-14", "cert": "comhwal", "subject": "ss", "q": "엑셀 매크로에 대한 설명으로 옳지 않은 것은?", "opts": ["매크로는 반복적인 작업을 자동으로 처리하기 위해 사용한다.", "[개발 도구] 탭의 [매크로 기록]에서 기록을 시작할 수 있다.", "기록된 매크로는 VBA 코드로 편집할 수 있다.", "매크로는 한 번 기록하면 내용을 수정할 수 없다."], "a": 3, "exp": "매크로는 기록 후에도 VBA 편집기에서 코드를 수정하거나 삭제할 수 있으며, 필요하면 새로 기록할 수도 있습니다.", "tip": "'한 번 기록하면 수정할 수 없다'는 설명은 매크로를 VBA로 편집할 수 있다는 점과 어긋납니다.", "tag": "스프레드시트 일반 — 매크로 및 프로그래밍"}, {"id": "comhwal-15", "cert": "comhwal", "subject": "db", "q": "테이블에서 각 레코드(행)를 유일하게 구분할 수 있는 필드 또는 필드의 집합을 무엇이라고 하는가?", "opts": ["기본 키(Primary Key)", "외래 키(Foreign Key)", "인덱스(Index)", "조인(Join)"], "a": 0, "exp": "기본 키는 레코드를 유일하게 식별하는 키로, 중복값과 NULL 값을 가질 수 없습니다.", "tip": "외래 키는 다른 테이블의 기본 키를 참조하는 필드, 인덱스는 검색 속도를 높이기 위한 구조입니다.", "tag": "데이터베이스 일반 — 데이터베이스 개요 / 테이블"}, {"id": "comhwal-16", "cert": "comhwal", "subject": "db", "q": "SQL에서 테이블의 특정 조건에 맞는 행(레코드)만 조회하려고 할 때 사용하는 절은?", "opts": ["GROUP BY", "WHERE", "ORDER BY", "HAVING"], "a": 1, "exp": "WHERE 절은 FROM으로 가져온 행에 조건을 적용해 조건을 만족하는 행만 남깁니다.", "tip": "GROUP BY는 그룹화, ORDER BY는 정렬, HAVING은 그룹화 결과에 대한 조건 지정입니다.", "tag": "데이터베이스 일반 — 데이터베이스 질의(Query)"}, {"id": "comhwal-17", "cert": "comhwal", "subject": "db", "q": "한 테이블의 필드가 다른 테이블의 기본 키를 참조하여 두 테이블의 관계를 연결하는 키는?", "opts": ["기본 키(Primary Key)", "슈퍼 키(Super Key)", "외래 키(Foreign Key)", "대체 키(Alternate Key)"], "a": 2, "exp": "외래 키는 다른 테이블의 기본 키를 참조하는 필드로, 참조하는 값이 실제로 존재하도록 참조 무결성을 유지합니다.", "tip": "슈퍼 키는 레코드를 유일하게 구분할 수 있는 속성들의 집합, 대체 키는 기본 키가 아닌 후보 키입니다.", "tag": "데이터베이스 일반 — 테이블(Table) 작성 / 관계"}, {"id": "comhwal-18", "cert": "comhwal", "subject": "db", "q": "데이터의 중복을 최소화하고 삽입·삭제·갱신 이상 현상을 줄이기 위해 테이블을 여러 개로 분리하는 과정은?", "opts": ["역정규화", "인덱싱", "클러스터링", "정규화(Normalization)"], "a": 3, "exp": "정규화는 중복을 줄이고 데이터 무결성을 유지하기 위해 속성 간 종속 관계를 바탕으로 테이블을 분리하는 과정입니다.", "tip": "역정규화는 조회 성능을 위해 이미 분리된 테이블을 다시 합치거나 중복을 허용하는 작업입니다.", "tag": "데이터베이스 일반 — 데이터베이스 개요"}, {"id": "comhwal-19", "cert": "comhwal", "subject": "db", "q": "Access에서 사용자가 데이터를 입력·수정·조회하기 쉽도록 화면을 구성한 개체는?", "opts": ["폼(Form)", "테이블(Table)", "쿼리(Query)", "보고서(Report)"], "a": 0, "exp": "폼은 테이블이나 쿼리의 데이터를 화면에서 입력·수정·조회하는 데 사용하는 개체입니다.", "tip": "보고서는 데이터를 출력·인쇄하기 위한 개체이고, 쿼리는 데이터를 검색·조작하는 개체입니다.", "tag": "데이터베이스 일반 — 폼(Form)의 작성"}, {"id": "comhwal-20", "cert": "comhwal", "subject": "db", "q": "다음 SQL에서 빈칸 [ ]에 알맞은 절은?", "opts": ["WHERE", "ORDER BY", "HAVING", "JOIN"], "a": 2, "exp": "그룹화된 결과(부서별 평균 급여)에 조건을 지정할 때는 HAVING 절을 사용합니다. WHERE 절에는 집계 함수를 쓸 수 없습니다.", "tip": "WHERE는 그룹화 전 개별 행에, HAVING은 GROUP BY로 묶은 뒤 그룹에 조건을 겁니다.", "tag": "데이터베이스 일반 — 데이터베이스 질의(Query)", "code": "SELECT 부서, AVG(급여)\nFROM 직원\nGROUP BY 부서\n[        ] AVG(급여) >= 3000000;"}, {"id": "hanneung-01", "cert": "hanneung", "subject": "pre", "q": "구석기 시대 사람들의 생활 모습으로 옳은 것은?", "opts": ["뗀석기를 사용하였고, 무리를 지어 이동하며 사냥과 채집을 하였다.", "간석기와 빗살무늬 토기를 만들어 농사를 지었다.", "비파형 동검과 고인돌을 만들고 계급이 발생하였다.", "철제 농기구를 사용하여 벼농사를 활발히 지었다.", "소를 이용한 깊이갈이로 농업 생산력을 높였다."], "a": 0, "exp": "구석기 시대는 뗀석기(주먹도끼, 찍개 등)를 사용하고 이동 생활을 하며 사냥·채집으로 생활했습니다. 신석기 시대에 간석기와 토기가 등장했습니다.", "tip": "비파형 동검·고인돌은 청동기, 철제 농기구는 철기 시대의 특징입니다.", "tag": "선사 시대", "pts": 1}, {"id": "hanneung-02", "cert": "hanneung", "subject": "pre", "q": "고조선에 대한 설명으로 옳은 것은?", "opts": ["사출도를 다스리는 마가, 우가, 저가가 있었다.", "사회 질서를 유지하기 위해 8조법이 있었다.", "제가 회의에서 국가의 중대사를 결정하였다.", "소도라고 불리는 신성 구역이 있었다.", "영고라는 제천 행사를 열었다."], "a": 1, "exp": "고조선은 사유 재산과 계급이 발생한 사회로, 사회 질서 유지를 위해 8조법을 두었습니다(현재 3개 조항이 전해짐).", "tip": "사출도·마가·영고는 부여, 제가 회의는 고구려, 소도는 삼한의 특징입니다.", "tag": "고조선과 여러 나라의 성장", "pts": 2}, {"id": "hanneung-03", "cert": "hanneung", "subject": "pre", "q": "고구려 장수왕의 업적으로 옳은 것은?", "opts": ["영락이라는 연호를 사용하였다.", "백제의 수도 한성을 함락시켰다.", "국내성에서 평양으로 수도를 옮기고 남진 정책을 추진하였다.", "태학을 설립하여 인재를 양성하였다.", "천리장성을 쌓아 당의 침입에 대비하였다."], "a": 2, "exp": "장수왕은 427년 수도를 국내성에서 평양으로 옮기고 남진 정책을 펼쳐 한강 유역으로 세력을 넓혔습니다(충주 고구려비).", "tip": "영락 연호와 한성 함락은 광개토 대왕, 태학은 소수림왕, 천리장성은 영류왕 때의 일입니다.", "tag": "고구려의 발전", "pts": 2}, {"id": "hanneung-04", "cert": "hanneung", "subject": "pre", "q": "통일 신라 시기에 대한 설명으로 옳은 것은?", "opts": ["지방에 12목을 두고 지방관을 파견하였다.", "22담로를 두어 왕족을 지방에 파견하였다.", "지방을 5방으로 나누고 방령을 두었다.", "지방을 9주 5소경으로 나누었다.", "지방을 5도 양계로 나누었다."], "a": 3, "exp": "신문왕은 지방에 9주를 두고, 수도가 아닌 중요한 지역에 5소경을 설치하였습니다.", "tip": "12목·5도 양계는 고려, 22담로·5방은 백제의 지방 제도입니다.", "tag": "통일 신라와 발해", "pts": 2}, {"id": "hanneung-05", "cert": "hanneung", "subject": "pre", "q": "발해에 대한 설명으로 옳은 것은?", "opts": ["제가 회의에서 국가의 중대사를 결정하였다.", "화백 회의에서 만장일치로 국가의 일을 결정하였다.", "신라와 당의 연합군에 의해 멸망하였다.", "골품제에 따라 관직 승진을 제한하였다.", "고구려 유민과 말갈인이 연합하여 건국하였다."], "a": 4, "exp": "발해는 고구려 유민(대조영)과 말갈인이 연합하여 세운 나라로, 고구려의 전통 위에 당의 3성 6부 제도를 수용하며 '해동성국'이라 불렸습니다.", "tip": "제가 회의는 고구려, 화백 회의·골품제는 신라, 신라·당 연합군에 의한 멸망은 백제·고구려의 이야기입니다.", "tag": "통일 신라와 발해", "pts": 3}, {"id": "hanneung-06", "cert": "hanneung", "subject": "pre", "q": "고려 성종 시기의 사실로 옳은 것은?", "opts": ["12목을 두고 지방관을 파견하였다.", "5도 양계의 지방 제도를 완성하였다.", "전민변정도감을 설치하였다.", "전국에 22담로를 설치하였다.", "국학을 설립하였다."], "a": 0, "exp": "성종은 최승로의 시무 28조를 받아들여 유교 정치 이념을 바탕으로 12목을 두고 지방관을 파견했습니다.", "tip": "5도 양계는 현종 때, 전민변정도감은 원 간섭기·공민왕 때의 일이며, 22담로는 백제, 국학은 신라 신문왕 때입니다.", "tag": "고려의 정치 제도", "pts": 2}, {"id": "hanneung-07", "cert": "hanneung", "subject": "pre", "q": "고려 시대 역사서에 대한 설명으로 옳은 것은?", "opts": ["김부식이 기전체 형식으로 『삼국유사』를 편찬하였다.", "일연이 『삼국유사』를 지어 단군 이야기 등을 기록하였다.", "혜초가 『왕오천축국전』을 남겼다.", "정인지가 『고려사절요』를 편찬하였다.", "김종서가 『고려사』를 편찬하였다."], "a": 1, "exp": "일연은 『삼국유사』를 지어 단군 신화와 향가 등 고대의 기록을 전했습니다. 김부식의 저서는 『삼국사기』(기전체, 현존 최고의 역사서)입니다.", "tip": "혜초는 통일 신라 승려, 정인지·김종서는 조선 시대의 학자입니다.", "tag": "고려의 문화", "pts": 1}, {"id": "hanneung-08", "cert": "hanneung", "subject": "pre", "q": "조선 세조의 정책으로 옳은 것은?", "opts": ["집현전을 설치하여 학문을 장려하였다.", "4군 6진을 개척하여 북방 영토를 넓혔다.", "현직 관리에게만 수조권을 주는 직전법을 실시하였다.", "대동법을 실시하였다.", "균역법을 실시하였다."], "a": 2, "exp": "세조는 현직 관리에게만 수조권을 주는 직전법을 시행하고 5위 체제를 정비했으며, 『경국대전』 편찬을 시작했습니다.", "tip": "집현전·4군 6진은 세종, 대동법은 광해군·숙종, 균역법은 영조의 정책입니다.", "tag": "조선 전기", "pts": 2}, {"id": "hanneung-09", "cert": "hanneung", "subject": "pre", "q": "조선 영조의 정책으로 옳은 것은?", "opts": ["대동법을 처음으로 실시하였다.", "직전법을 실시하였다.", "훈련도감을 설치하였다.", "균역법을 실시하여 군역 부담을 줄였다.", "전민변정도감을 설치하였다."], "a": 3, "exp": "영조는 1750년 균역법을 실시해 군포 부담을 2필에서 1필로 줄였고, 탕평비를 세우고 『속대전』을 편찬했습니다.", "tip": "대동법은 광해군 때 시작, 직전법은 세조, 훈련도감은 선조, 전민변정도감은 고려 시대 제도입니다.", "tag": "조선 후기", "pts": 3}, {"id": "hanneung-10", "cert": "hanneung", "subject": "pre", "q": "다음 사건을 발생한 순서대로 옳게 나열한 것은?", "opts": ["㉠ → ㉢ → ㉡ → ㉣", "㉡ → ㉠ → ㉣ → ㉢", "㉢ → ㉠ → ㉡ → ㉣", "㉠ → ㉡ → ㉣ → ㉢", "㉠ → ㉡ → ㉢ → ㉣"], "a": 4, "exp": "임진왜란(1592) → 병자호란(1636) → 균역법 실시(1750) → 임오군란(1882) 순입니다.", "tip": "임오군란(1882)은 개항 이후의 사건이므로 균역법(18세기)보다 뒤입니다.", "tag": "조선 전기·후기 — 사건의 순서", "code": "㉠ 임진왜란    ㉡ 병자호란    ㉢ 균역법 실시    ㉣ 임오군란", "pts": 2}, {"id": "hanneung-11", "cert": "hanneung", "subject": "mod", "q": "갑신정변에 대한 설명으로 옳은 것은?", "opts": ["우정총국 개국 축하연을 계기로 일어났으며 3일 만에 실패하였다.", "1894년 동학 농민군과 연합하여 일어났다.", "홍범 14조를 반포한 사건이다.", "대한국 국제를 반포한 사건이다.", "3·15 부정 선거에 대한 항의로 일어났다."], "a": 0, "exp": "김옥균 등 급진 개화파는 1884년 우정총국 개국 축하연을 이용해 정변을 일으켰으나 청군의 개입으로 3일 만에 실패했습니다(3일 천하).", "tip": "홍범 14조는 1896년, 대한국 국제는 1899년, 3·15 부정 선거 항의는 1960년 4·19 혁명입니다.", "tag": "개화 정책과 개화당", "pts": 1}, {"id": "hanneung-12", "cert": "hanneung", "subject": "mod", "q": "제1차 갑오개혁의 내용으로 옳은 것은?", "opts": ["집강소를 설치하여 폐정 개혁안을 실천하였다.", "군국기무처를 설치하여 개혁을 추진하고, 신분제와 과거제를 폐지하였다.", "대한국 국제를 반포하였다.", "홍범 14조를 반포하였다.", "지계를 발급하여 토지 소유권을 증명하였다."], "a": 1, "exp": "제1차 갑오개혁(1894)은 군국기무처를 중심으로 추진되어 신분제 폐지, 과거제 폐지, 은본위 화폐 제도 등 근대적 개혁을 추진했습니다.", "tip": "집강소는 동학 농민군, 대한국 국제·지계는 대한제국(광무개혁), 홍범 14조는 1896년의 일입니다.", "tag": "갑오개혁과 동학 농민 운동", "pts": 2}, {"id": "hanneung-13", "cert": "hanneung", "subject": "mod", "q": "대한제국의 광무개혁 내용으로 옳은 것은?", "opts": ["군국기무처를 설치하였다.", "별기군을 창설하였다.", "지계를 발급하여 토지 소유권을 증명하였다.", "전민변정도감을 설치하였다.", "균역법을 실시하였다."], "a": 2, "exp": "대한제국은 양전 사업으로 토지를 측량하고 지계를 발급해 토지 소유권을 증명했으며, 대한국 국제(1899)를 반포했습니다.", "tip": "군국기무처는 갑오개혁, 별기군은 1881년 개화 정책, 전민변정도감은 고려, 균역법은 조선 영조 때입니다.", "tag": "대한제국과 광무개혁", "pts": 2}, {"id": "hanneung-14", "cert": "hanneung", "subject": "mod", "q": "국채보상운동에 대한 설명으로 옳은 것은?", "opts": ["을사늑약 체결 직후 의병들이 일으켰다.", "대한제국 황제가 주도하여 실시하였다.", "일본의 황무지 개간권 요구에 반대하였다.", "1907년 대구에서 시작되어 전국으로 퍼졌다.", "5·10 총선거에 반대하여 일어났다."], "a": 3, "exp": "국채보상운동은 1907년 대구에서 시작되어 국채 1,300만 원을 국민의 모금으로 갚자는 전국적 운동으로 번졌습니다(『대한매일신보』 보도).", "tip": "황무지 개간권 반대는 1905년 보안회, 5·10 총선거는 1948년의 일입니다.", "tag": "항일 의병 운동과 애국 계몽 운동", "pts": 2}, {"id": "hanneung-15", "cert": "hanneung", "subject": "mod", "q": "3·1 운동의 결과로 옳은 것은?", "opts": ["독립협회가 창립되었다.", "헌병 경찰 제도가 도입되었다.", "국가 보안법이 제정되었다.", "을사늑약이 체결되었다.", "대한민국 임시 정부가 수립되었다."], "a": 4, "exp": "3·1 운동 이후 국내외 임시 정부가 세워졌고, 상하이에서 대한민국 임시 정부가 수립되었습니다(1919).", "tip": "독립협회(1896), 헌병 경찰 제도(1910년대 무단 통치), 을사늑약(1905)은 3·1 운동 이전입니다.", "tag": "3·1 운동과 대한민국 임시 정부", "pts": 1}, {"id": "hanneung-16", "cert": "hanneung", "subject": "mod", "q": "광주 학생 항일 운동(1929)에 대한 설명으로 옳은 것은?", "opts": ["신간회의 지원을 받아 전국으로 확산되었다.", "3·1 운동 직후에 일어났다.", "민족 유일당 운동의 계기가 되었다.", "의열단이 창설되는 계기가 되었다.", "6·10 만세 운동으로 이어졌다."], "a": 0, "exp": "1929년 광주에서 시작된 학생 항일 운동은 신간회가 진상 조사단을 파견하며 지원했고, 전국적인 학생·시민 운동으로 확산되었습니다.", "tip": "신간회 창립은 1927년, 민족 유일당 운동은 1920년대 자치론 계열의 주장, 의열단 창설은 1919년입니다.", "tag": "일제 강점기 민족 운동", "pts": 3}, {"id": "hanneung-17", "cert": "hanneung", "subject": "mod", "q": "1920년 만주 지역의 무장 독립군에 대한 설명으로 옳은 것은?", "opts": ["김원봉이 이끄는 의열단이 청산리에서 승리하였다.", "홍범도 부대가 봉오동에서 일본군을 크게 무찔렀다.", "독립군은 미국 의회에 독립을 청원하였다.", "3·1 운동 직후 경성에서 조직되었다.", "대한민국 임시 정부의 직할 군대였다."], "a": 1, "exp": "1920년 6월 홍범도 부대가 봉오동에서 일본군을 물리쳤고, 같은 해 10월 김좌진의 북로군정서와 홍범도 부대 등이 청산리에서 큰 승리를 거두었습니다.", "tip": "의열단은 김원봉이 1919년 만주에서 조직한 무력 투쟁 단체, 임시 정부 직할군은 1940년 창설된 한국광복군입니다.", "tag": "1920년대 무장 독립 투쟁", "pts": 3}, {"id": "hanneung-18", "cert": "hanneung", "subject": "mod", "q": "1920~1930년대 일제 강점기 사회·경제 운동에 대한 설명으로 옳지 않은 것은?", "opts": ["물산 장려 운동은 '내 살림 내 것으로'를 내걸고 국산품 애용을 주장하였다.", "형평 운동은 백정에 대한 차별 철폐를 내걸고 진주에서 시작되었다.", "암태도 소작 쟁의는 일제가 주도한 관제 농민 운동이었다.", "원산 총파업은 1929년 원산의 노동자들이 임금 인상 등을 요구하며 일으켰다.", "민립 대학 설립 운동은 국민의 모금으로 대학을 세우자며 전개되었다."], "a": 2, "exp": "암태도 소작 쟁의(1923)는 소작인들이 지주에 맞서 소작료 인하를 요구한 대표적인 소작 쟁의로, 관제 운동이 아닙니다.", "tip": "관제 운동은 일제가 만든 조선 농민 총동맹 같은 단체가 이끌었습니다.", "tag": "일제 강점기 사회·경제 운동", "pts": 2}, {"id": "hanneung-19", "cert": "hanneung", "subject": "mod", "q": "다음 사건을 발생한 순서대로 옳게 나열한 것은?", "opts": ["㉠ → ㉡ → ㉢ → ㉣", "㉢ → ㉠ → ㉡ → ㉣", "㉠ → ㉢ → ㉣ → ㉡", "㉠ → ㉢ → ㉡ → ㉣", "㉡ → ㉠ → ㉢ → ㉣"], "a": 3, "exp": "8·15 광복(1945.8) → 모스크바 3국 외상 회의(1945.12) → 5·10 총선거(1948.5) → 대한민국 정부 수립(1948.8.15) 순입니다.", "tip": "모스크바 3국 외상 회의의 결정으로 미소 공동 위원회가 설치되었고, 이 과정이 막히며 5·10 총선거가 실시되었습니다.", "tag": "광복과 대한민국 정부 수립", "code": "㉠ 8·15 광복    ㉡ 5·10 총선거    ㉢ 모스크바 3국 외상 회의    ㉣ 대한민국 정부 수립", "pts": 2}, {"id": "hanneung-20", "cert": "hanneung", "subject": "mod", "q": "4·19 혁명에 대한 설명으로 옳은 것은?", "opts": ["유신 체제를 종식시키는 결과를 가져왔다.", "5·16 군사 정변이 일어나는 계기가 되었다.", "대통령 직선제 개헌을 이끌어 냈다.", "6월 민주 항쟁의 결과로 일어났다.", "3·15 부정 선거에 항의하는 시위가 계기가 되었다."], "a": 4, "exp": "1960년 3·15 부정 선거에 항의하는 마산·서울의 시위가 4·19 혁명으로 번져 이승만 대통령이 물러나고 허정 과도 정부가 출범했습니다.", "tip": "유신 종식은 10·26 사건(1979), 대통령 직선제 개헌은 1987년 6월 민주 항쟁의 결과입니다.", "tag": "대한민국 민주주의의 발전", "pts": 2}, {"id": "sqld-01", "cert": "sqld", "subject": "model", "q": "발생 시점에 따른 엔티티 분류 중 두 개 이상의 엔티티로부터 발생하고, 사건이나 행위에 의해 새로 생성되는 엔티티는?", "opts": ["기본 엔티티", "중심 엔티티", "행위 엔티티", "유형 엔티티"], "a": 2, "exp": "행위 엔티티는 두 개 이상의 부모 엔티티로부터 발생하며, 사건·행위에 의해 생성되고 자주 내용이 변경됩니다(예: 주문 내역, 수강 기록).", "tip": "기본 엔티티는 업무에 원래 존재하는 독립 엔티티, 중심 엔티티는 기본 엔티티 간의 행위를 생성하는 엔티티입니다.", "tag": "엔티티"}, {"id": "sqld-02", "cert": "sqld", "subject": "model", "q": "원래 업무에 존재하는 속성이 아니라 데이터 모델링을 위해 업무 규칙을 변형하거나 새로 정의한 속성은?", "opts": ["기본 속성", "설계 속성", "파생 속성", "복합 속성"], "a": 1, "exp": "설계 속성은 데이터 모델링 과정에서 업무 규칙화·변형을 통해 새로 만들거나 변형해 정의하는 속성입니다(예: 구분 코드, 일련번호).", "tip": "기본 속성은 업무에서 직접 사용하는 속성, 파생 속성은 다른 속성에서 계산되어 생성되는 속성입니다.", "tag": "속성"}, {"id": "sqld-03", "cert": "sqld", "subject": "model", "q": "릴레이션의 모든 속성 값이 원자값(더 이상 쪼갤 수 없는 값)이어야 한다는 조건을 만족하는 정규형은?", "opts": ["제1정규형(1NF)", "제2정규형(2NF)", "제3정규형(3NF)", "보이스-코드 정규형(BCNF)"], "a": 0, "exp": "제1정규형(1NF)은 모든 속성이 원자값을 갖도록 복수값·반복 그룹을 제거한 정규형입니다.", "tip": "제2정규형은 부분 함수 종속 제거, 제3정규형은 이행 함수 종속 제거, BCNF는 결정자이면서 후보키가 아닌 것을 제거합니다.", "tag": "데이터 모델과 SQL — 정규화"}, {"id": "sqld-04", "cert": "sqld", "subject": "model", "q": "주식별자(기본 식별자)의 특징으로 옳지 않은 것은?", "opts": ["유일성: 각 인스턴스를 유일하게 구분할 수 있어야 한다.", "최소성: 최소한의 속성으로 구성되어야 한다.", "불변성: 한 번 지정한 값은 되도록 변하지 않아야 한다.", "변경성: 업무 환경에 따라 값이 자주 바뀌어도 된다."], "a": 3, "exp": "주식별자는 유일성·최소성·불변성·존재성을 만족해야 하며, 값이 자주 바뀌면 다른 엔티티의 참조 값까지 연쇄적으로 바뀌므로 불변성을 가져야 합니다.", "tip": "변경성은 주식별자의 특징이 아니라 오히려 피해야 할 성질입니다.", "tag": "식별자"}, {"id": "sqld-05", "cert": "sqld", "subject": "sql", "q": "SQL 문장의 논리적 실행 순서로 옳은 것은?", "opts": ["FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY", "SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY", "FROM → SELECT → WHERE → GROUP BY → HAVING → ORDER BY", "FROM → WHERE → SELECT → GROUP BY → HAVING → ORDER BY"], "a": 0, "exp": "SQL은 FROM에서 데이터를 가져와 WHERE로 거르고, GROUP BY로 묶고 HAVING으로 그룹을 거른 뒤 SELECT로 출력하고 마지막에 ORDER BY로 정렬합니다.", "tip": "SELECT 절에 정의한 별칭(ALIAS)을 WHERE 절에서 사용할 수 없는 것도 이 실행 순서 때문입니다.", "tag": "SQL 기본 — SELECT 문"}, {"id": "sqld-06", "cert": "sqld", "subject": "sql", "q": "NULLIF(10, 10)의 실행 결과로 옳은 것은?", "opts": ["0", "10", "NULL", "1"], "a": 2, "exp": "NULLIF(a, b)는 a와 b가 같으면 NULL을, 다르면 a를 반환합니다. NULLIF(10, 10)은 두 값이 같으므로 NULL입니다.", "tip": "NVL(a, b)는 a가 NULL이면 b를 반환하고, COALESCE는 여러 인수 중 첫 번째 non-NULL 값을 반환합니다.", "tag": "SQL 기본 — 함수"}, {"id": "sqld-07", "cert": "sqld", "subject": "sql", "q": "다음 테이블 T에서 SELECT COUNT(*), COUNT(A) FROM T;의 결과로 옳은 것은?", "opts": ["4, 3", "3, 3", "4, 4", "3, 4"], "a": 0, "exp": "COUNT(*)는 NULL과 관계없이 전체 행 수(4)를 세고, COUNT(A)는 A가 NULL인 행을 제외한 값의 개수(3)를 셉니다.", "tip": "집계 함수는 특별한 경우를 제외하고 NULL을 계산에서 제외합니다.", "tag": "SQL 기본 — GROUP BY, HAVING 절 / NULL", "code": "T (컬럼 A)\n--------\n1\nNULL\n10\n20"}, {"id": "sqld-08", "cert": "sqld", "subject": "sql", "q": "SELECT 부서, COUNT(*) FROM 사원 GROUP BY 부서 HAVING COUNT(*) >= 5;에 대한 설명으로 옳은 것은?", "opts": ["부서를 묶기 전에 사원 수가 5명 이상인 부서만 먼저 걸러서 조회한다.", "부서별로 묶어 사원 수를 구한 뒤, 사원 수가 5명 이상인 부서만 조회한다.", "전체 사원 수가 5명 이상일 때만 모든 부서를 조회한다.", "부서별 사원 수가 5명 이상인 부서의 사원 이름만 조회한다."], "a": 1, "exp": "GROUP BY 부서는 부서별로 그룹을 만들고, HAVING COUNT(*) >= 5는 그룹화 후 사원 수가 5 이상인 부서만 남깁니다.", "tip": "HAVING은 그룹화 이후에 적용되므로 WHERE 절에서는 집계 함수 COUNT(*)를 사용할 수 없습니다.", "tag": "SQL 기본 — GROUP BY, HAVING 절"}, {"id": "sqld-09", "cert": "sqld", "subject": "sql", "q": "SELECT 지역, 상품, SUM(매출) FROM 판매 GROUP BY ROLLUP(지역, 상품);의 결과에 만들어지는 집계 수준의 조합으로 옳은 것은?", "opts": ["(지역, 상품), (지역), (전체)", "(지역, 상품), (상품), (전체)", "(지역, 상품), (전체)", "(지역), (상품), (전체)"], "a": 0, "exp": "ROLLUP(지역, 상품)은 (지역, 상품) → (지역) → (전체) 순으로 소계와 총계를 만듭니다(컬럼 n개일 때 n+1개 집계 수준).", "tip": "CUBE는 (지역, 상품), (지역), (상품), (전체) 모든 조합을 만들고, GROUPING SETS는 지정한 조합만 만듭니다.", "tag": "SQL 활용 — 그룹 함수"}, {"id": "sqld-10", "cert": "sqld", "subject": "sql", "q": "다음 두 테이블에 대해 SELECT A.id, B.id FROM A LEFT JOIN B ON A.id = B.id;의 결과로 옳은 것은?", "opts": ["1행: (2, 2), 2행: (3, 3)", "1행: (1, NULL), 2행: (2, 2), 3행: (3, 3)", "1행: (1, NULL), 2행: (2, 2), 3행: (3, 3), 4행: (NULL, 4)", "1행: (1, 1), 2행: (2, 2), 3행: (3, 3)"], "a": 1, "exp": "LEFT OUTER JOIN은 왼쪽 테이블 A의 모든 행을 유지하고, 오른쪽 B에 일치하는 행이 없으면 B 컬럼을 NULL로 채웁니다. A의 id 1은 B에 없으므로 (1, NULL), id 2·3은 일치해 (2, 2), (3, 3)이 됩니다.", "tip": "A의 모든 행이 나온다는 점이 LEFT JOIN의 특징이며, B의 4는 결과에 나오지 않습니다.", "tag": "SQL 기본 — 조인 / 표준 조인", "code": "A            B\nid           id\n1            2\n2            3\n3            4"}, {"id": "sqld-11", "cert": "sqld", "subject": "sql", "q": "두 테이블에서 컬럼 이름이 같은 모든 컬럼을 나열하지 않고도 자동으로 조인 기준으로 사용하며, 결과에 중복 컬럼을 하나만 반환하는 조인은?", "opts": ["CROSS JOIN", "SELF JOIN", "NATURAL JOIN", "FULL OUTER JOIN"], "a": 2, "exp": "NATURAL JOIN은 두 테이블의 동일한 이름을 가진 컬럼을 자동으로 조인 조건으로 사용하고, 해당 컬럼을 한 번만 출력합니다.", "tip": "CROSS JOIN은 조건 없이 모든 행을 조합(카티션 곱), SELF JOIN은 같은 테이블을 자기 자신과 조인합니다.", "tag": "SQL 기본 — 조인"}, {"id": "sqld-12", "cert": "sqld", "subject": "sql", "q": "다음 중 다중 행 서브쿼리에서 사용하는 비교 연산자로 옳지 않은 것은?", "opts": ["IN", "ANY", "ALL", "="], "a": 3, "exp": "=는 단일 행 서브쿼리에서만 사용하는 비교 연산자입니다. 다중 행 서브쿼리에는 IN, ANY, ALL, EXISTS 등을 사용합니다.", "tip": "서브쿼리가 여러 행을 반환하는데 =, <, > 같은 단일 행 연산자를 쓰면 오류가 발생합니다.", "tag": "SQL 활용 — 서브쿼리"}, {"id": "sqld-13", "cert": "sqld", "subject": "sql", "q": "두 쿼리의 결과를 합치되 중복된 행을 허용하는 집합 연산자는?", "opts": ["UNION", "UNION ALL", "INTERSECT", "MINUS"], "a": 1, "exp": "UNION ALL은 두 결과의 합집합을 구하면서 중복 행을 제거하지 않습니다. UNION은 중복 행을 제거합니다.", "tip": "INTERSECT는 공통 행, MINUS(EXCEPT)는 앞 결과에서 뒤 결과를 뺀 행을 반환합니다.", "tag": "SQL 활용 — 집합 연산자"}, {"id": "sqld-14", "cert": "sqld", "subject": "sql", "q": "점수가 100, 100, 90인 세 행에 대해 RANK() OVER (ORDER BY 점수 DESC)의 결과로 옳은 것은?", "opts": ["1, 2, 3", "1, 1, 2", "1, 1, 3", "3, 2, 1"], "a": 2, "exp": "RANK는 같은 값에 같은 순위를 주고 다음 순위를 건너뜁니다. 100점 두 명이 1등이면 90점은 3등입니다(1, 1, 3).", "tip": "DENSE_RANK는 건너뛰지 않아 1, 1, 2이고, ROW_NUMBER는 동점과 무관하게 1, 2, 3을 부여합니다.", "tag": "SQL 활용 — 윈도우 함수"}, {"id": "sqld-15", "cert": "sqld", "subject": "sql", "q": "오라클에서 ROWNUM에 대한 설명으로 옳은 것은?", "opts": ["ORDER BY로 정렬한 결과에 순번을 부여한다.", "ROWNUM은 NULL 값을 제외하고 번호를 부여한다.", "ROWNUM은 항상 0부터 시작한다.", "ORDER BY보다 먼저 행 번호가 부여되므로 정렬 후 상위 N건은 서브쿼리로 먼저 정렬해야 한다."], "a": 3, "exp": "ROWNUM은 FROM·WHERE 단계에서 행이 조회되는 순서대로 부여된 뒤 ORDER BY가 적용됩니다. 그래서 정렬 후 상위 N건을 구할 때는 ORDER BY를 한 서브쿼리에서 정렬한 후 바깥에서 ROWNUM 조건을 걸어야 합니다.", "tip": "ROWNUM은 1부터 시작하며 NULL과 무관하게 행마다 부여됩니다.", "tag": "SQL 활용 — Top N 쿼리"}, {"id": "sqld-16", "cert": "sqld", "subject": "sql", "q": "오라클의 계층형 질의에서 현재 행이 속한 계층의 레벨(루트는 1)을 반환하는 의사 컬럼은?", "opts": ["ROWNUM", "ROWID", "LEVEL", "CONNECT_BY_ISLEAF"], "a": 2, "exp": "LEVEL은 계층형 질의에서 루트 행이 1이고 자식으로 내려갈수록 1씩 증가하는 계층 레벨을 반환합니다.", "tip": "CONNECT_BY_ISLEAF는 리프 노드 여부(1/0)를 반환하고, ROWNUM·ROWID는 행 번호·행의 물리적 주소입니다.", "tag": "SQL 활용 — 계층형 질의"}, {"id": "sqld-17", "cert": "sqld", "subject": "sql", "q": "오라클에서 REGEXP_LIKE(컬럼, '^[0-9]+$')의 의미로 옳은 것은?", "opts": ["컬럼 값이 모두 숫자로만 이루어져 있는지 검사한다.", "컬럼 값에 숫자가 하나 이상 포함되어 있는지 검사한다.", "컬럼 값에서 숫자가 아닌 문자를 모두 제거한다.", "컬럼 값이 영문 소문자로만 이루어져 있는지 검사한다."], "a": 0, "exp": "^는 문자열의 시작, [0-9]+는 하나 이상의 숫자, $는 문자열의 끝을 의미하므로 전체 문자열이 숫자로만 이루어졌는지 검사합니다.", "tip": "$가 없으면 '123a'처럼 숫자로 시작하는 문자열도 일치할 수 있습니다.", "tag": "SQL 활용 — 정규 표현식"}, {"id": "sqld-18", "cert": "sqld", "subject": "sql", "q": "다음 중 트랜잭션을 제어하는 TCL 명령어가 아닌 것은?", "opts": ["COMMIT", "ROLLBACK", "SAVEPOINT", "DELETE"], "a": 3, "exp": "DELETE는 데이터를 삭제하는 DML 명령어입니다. COMMIT·ROLLBACK·SAVEPOINT가 TCL에 해당합니다.", "tip": "TCL: COMMIT(확정), ROLLBACK(취소), SAVEPOINT(임시 저장점).", "tag": "SQL 활용 — 관리 구문 (TCL)"}, {"id": "sqld-19", "cert": "sqld", "subject": "sql", "q": "TRUNCATE TABLE에 대한 설명으로 옳지 않은 것은?", "opts": ["테이블의 모든 행을 삭제하지만 테이블 구조는 남는다.", "ROLLBACK으로 삭제를 취소할 수 있다.", "DDL이므로 수행 후 자동으로 커밋된다.", "DELETE보다 빠르게 전체 행을 삭제할 수 있다."], "a": 1, "exp": "TRUNCATE는 DDL로 자동 커밋되므로 ROLLBACK으로 되돌릴 수 없습니다. 테이블 구조는 유지되고 모든 행만 삭제됩니다.", "tip": "ROLLBACK이 가능한 것은 DML인 DELETE이며, TRUNCATE는 되돌릴 수 없습니다.", "tag": "SQL 활용 — 관리 구문 (DDL)"}, {"id": "sqld-20", "cert": "sqld", "subject": "sql", "q": "다음 중 DCL(데이터 제어어)에 해당하는 명령어만 묶은 것은?", "opts": ["GRANT, REVOKE", "COMMIT, ROLLBACK", "INSERT, UPDATE", "CREATE, ALTER"], "a": 0, "exp": "DCL은 데이터베이스 사용 권한을 부여·회수하는 GRANT와 REVOKE입니다.", "tip": "COMMIT·ROLLBACK은 TCL, INSERT·UPDATE·DELETE는 DML, CREATE·ALTER·DROP은 DDL입니다.", "tag": "SQL 활용 — 관리 구문 (DCL)"}, {"id": "jeongcheogi-01", "cert": "jeongcheogi", "subject": "sw", "q": "다음 중 결합도(Coupling)가 가장 낮아 모듈 간 독립성이 가장 높은 것은?", "opts": ["내용 결합도(Content Coupling)", "공통 결합도(Common Coupling)", "제어 결합도(Control Coupling)", "데이터 결합도(Data Coupling)"], "a": 3, "exp": "결합도는 내려갈수록 좋습니다: 내용 → 공통 → 외부 → 제어 → 스탬프 → 데이터. 데이터 결합도는 모듈이 파라미터로 단순 데이터만 주고받는 가장 약한 결합입니다.", "tip": "내용 결합도는 다른 모듈의 내부 데이터를 직접 참조하는 가장 나쁜 결합입니다.", "tag": "소프트웨어 개발 — 애플리케이션 설계 (결합도)"}, {"id": "jeongcheogi-02", "cert": "jeongcheogi", "subject": "sw", "q": "UML 다이어그램 중 객체들 사이의 메시지 전달을 시간의 흐름에 따라 표현하는 동적 다이어그램은?", "opts": ["클래스 다이어그램", "유스케이스 다이어그램", "시퀀스 다이어그램", "컴포넌트 다이어그램"], "a": 2, "exp": "시퀀스 다이어그램은 시간 흐름에 따른 객체 간 상호작용(메시지)을 표시하는 동적 다이어그램입니다.", "tip": "클래스·컴포넌트 다이어그램은 정적인 구조를 표현하고, 유스케이스 다이어그램은 사용자 관점의 기능을 표현합니다.", "tag": "소프트웨어 개발 — 요구사항 확인 (UML)"}, {"id": "jeongcheogi-03", "cert": "jeongcheogi", "subject": "sw", "q": "다음 중 생성(Creational) 디자인 패턴이 아닌 것은?", "opts": ["Singleton 패턴", "Factory Method 패턴", "Builder 패턴", "Adapter 패턴"], "a": 3, "exp": "Adapter 패턴은 클래스의 인터페이스를 다른 인터페이스로 변환하는 구조(Structural) 패턴입니다. Singleton, Factory Method, Builder, Prototype, Abstract Factory가 생성 패턴입니다.", "tip": "구조 패턴: Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy / 행위 패턴: Observer, Strategy, Command 등.", "tag": "소프트웨어 개발 — 애플리케이션 설계 (디자인 패턴)"}, {"id": "jeongcheogi-04", "cert": "jeongcheogi", "subject": "sw", "q": "다음 중 화이트박스 테스트 기법에 해당하는 것은?", "opts": ["동치 분할 검사", "경계값 분석", "원인-결과 그래프", "기초 경로 검사"], "a": 3, "exp": "기초 경로 검사(Base Path Testing)는 프로그램의 제어 흐름 그래프를 바탕으로 독립적 경로를 최소 한 번씩 수행하는 화이트박스 테스트입니다.", "tip": "동치 분할, 경계값 분석, 원인-결과 그래프는 입력값을 기준으로 하는 블랙박스 테스트 기법입니다.", "tag": "소프트웨어 개발 — 애플리케이션 테스트 관리"}, {"id": "jeongcheogi-05", "cert": "jeongcheogi", "subject": "sw", "q": "소프트웨어 형상 관리의 절차를 바르게 나열한 것은?", "opts": ["형상 식별 → 형상 통제 → 형상 감사 → 형상 기록", "형상 통제 → 형상 식별 → 형상 기록 → 형상 감사", "형상 식별 → 형상 감사 → 형상 통제 → 형상 기록", "형상 기록 → 형상 식별 → 형상 통제 → 형상 감사"], "a": 0, "exp": "형상 관리는 형상 식별 → 형상 통제(변경 관리) → 형상 감사 → 형상 기록 순으로 수행합니다.", "tip": "변경 요청이 들어오면 먼저 형상 통제 위원회에서 검토·승인한 뒤 형상 감사와 기록이 이어집니다.", "tag": "소프트웨어 개발 — 제품 소프트웨어 패키징 (형상 관리)"}, {"id": "jeongcheogi-06", "cert": "jeongcheogi", "subject": "db", "q": "이행 함수 종속성을 제거하여 정규형을 만족시키는 단계는?", "opts": ["제3정규형", "제1정규형", "제2정규형", "보이스-코드 정규형"], "a": 0, "exp": "제3정규형은 기본키가 아닌 모든 속성이 이행적 함수 종속(A→B, B→C)을 만족하지 않도록 분해하는 단계입니다.", "tip": "제2정규형은 부분 함수 종속 제거, 제1정규형은 원자값(반복 그룹 제거)입니다.", "tag": "데이터베이스 구축 — 논리 데이터베이스 설계 (정규화)"}, {"id": "jeongcheogi-07", "cert": "jeongcheogi", "subject": "db", "q": "데이터베이스 뷰(VIEW)에 대한 설명으로 옳지 않은 것은?", "opts": ["뷰는 하나 이상의 기본 테이블로부터 유도된 가상 테이블이다.", "뷰는 실제 데이터를 독립적으로 저장하지 않는다.", "뷰를 사용하면 데이터의 접근을 제한하여 보안을 높일 수 있다.", "뷰를 통해 기본 테이블의 데이터를 변경하면 항상 모든 변경이 자유롭게 허용된다."], "a": 3, "exp": "뷰는 논리적으로만 존재하는 가상 테이블이며, 뷰를 통한 변경은 기본 테이블의 제약(집계·조인 등)에 따라 제한될 수 있습니다. 모든 변경이 자유롭게 허용되는 것은 아닙니다.", "tip": "뷰의 장점: 논리적 독립성, 보안성, 사용 편의성 / 단점: 인덱스 제약, 변경 제약 등.", "tag": "데이터베이스 구축 — 고급 SQL 작성 (뷰)"}, {"id": "jeongcheogi-08", "cert": "jeongcheogi", "subject": "db", "q": "트랜잭션의 특성 중 '논리적 작업 단위가 모두 수행되거나 전혀 수행되지 않아야 한다'는 성질은?", "opts": ["일관성(Consistency)", "원자성(Atomicity)", "격리성(Isolation)", "지속성(Durability)"], "a": 1, "exp": "원자성은 트랜잭션의 연산이 데이터베이스에 모두 반영되거나 모두 취소되어야 하는 All or Nothing 특성입니다.", "tip": "일관성은 작업 전후 상태가 일관되어야 함, 격리성은 동시 실행 트랜잭션이 서로 간섭하지 않음, 지속성은 완료된 결과가 영구 반영됨입니다.", "tag": "데이터베이스 구축 — SQL 활용 (트랜잭션)"}, {"id": "jeongcheogi-09", "cert": "jeongcheogi", "subject": "db", "q": "외래 키 값은 NULL이거나 참조하는 테이블의 기본 키 값과 같아야 한다는 무결성 제약은?", "opts": ["개체 무결성", "참조 무결성", "도메인 무결성", "사용자 정의 무결성"], "a": 1, "exp": "참조 무결성은 외래 키가 참조하는 릴레이션의 기본 키 값과 일치하거나 NULL이어야 한다는 제약입니다.", "tip": "개체 무결성은 기본 키가 NULL이나 중복값을 가질 수 없다는 제약, 도메인 무결성은 속성 값이 정해진 도메인에 속해야 한다는 제약입니다.", "tag": "데이터베이스 구축 — 물리 데이터베이스 모델링 (무결성)"}, {"id": "jeongcheogi-10", "cert": "jeongcheogi", "subject": "db", "q": "데이터베이스 인덱스(Index)에 대한 설명으로 옳지 않은 것은?", "opts": ["검색(SELECT) 속도를 향상시키는 데 도움이 된다.", "인덱스가 많아질수록 INSERT·UPDATE·DELETE 작업의 속도가 빨라진다.", "자주 조회되는 컬럼이나 조인 조건 컬럼에 생성하면 효과적이다.", "인덱스는 추가적인 저장 공간을 필요로 한다."], "a": 1, "exp": "인덱스가 많아지면 데이터 변경 시 인덱스도 함께 갱신해야 하므로 INSERT·UPDATE·DELETE 성능은 오히려 느려집니다.", "tip": "인덱스는 조회는 빠르게 하지만 저장 공간을 더 쓰고 갱신 비용이 듭니다.", "tag": "데이터베이스 구축 — 고급 SQL 작성 (인덱스)"}, {"id": "jeongcheogi-11", "cert": "jeongcheogi", "subject": "pl", "q": "CPU를 할당받은 프로세스가 정해진 시간(Time Quantum)을 초과하면 준비 상태로 돌아가고 다음 프로세스가 실행되는 스케줄링 기법은?", "opts": ["FIFO", "SJF", "라운드 로빈(Round Robin)", "HRN"], "a": 2, "exp": "라운드 로빈은 시간 할당량(Time Quantum)만큼 실행한 뒤 준비 큐의 맨 뒤로 보내는 선점형 스케줄링 기법입니다.", "tip": "FIFO는 먼저 들어온 순서대로 실행하는 비선점 스케줄링, SJF는 실행 시간이 짧은 작업 우선, HRN은 응답률 우선입니다.", "tag": "프로그래밍 언어 활용 — 운영체제 기초 활용 (프로세스 스케줄링)"}, {"id": "jeongcheogi-12", "cert": "jeongcheogi", "subject": "pl", "q": "페이지 교체 알고리즘 중 '가장 오랫동안 사용되지 않은 페이지를 교체'하는 기법은?", "opts": ["LRU", "FIFO", "LFU", "OPT"], "a": 0, "exp": "LRU(Least Recently Used)는 최근에 가장 오랫동안 사용되지 않은 페이지를 교체하는 알고리즘입니다.", "tip": "FIFO는 가장 먼저 들어온 페이지, LFU는 사용 횟수가 가장 적은 페이지, OPT는 앞으로 가장 오랫동안 사용되지 않을 페이지를 교체합니다.", "tag": "프로그래밍 언어 활용 — 운영체제 기초 활용 (가상 메모리)"}, {"id": "jeongcheogi-13", "cert": "jeongcheogi", "subject": "pl", "q": "OSI 7계층 중 전송 계층(Transport Layer)에 해당하는 프로토콜로 옳은 것은?", "opts": ["IP", "ICMP", "TCP", "ARP"], "a": 2, "exp": "전송 계층에는 TCP와 UDP가 있습니다. TCP는 연결형·신뢰성 있는 전송, UDP는 비연결형 전송을 제공합니다.", "tip": "IP·ICMP·ARP는 네트워크 계층(3계층)에 해당합니다.", "tag": "프로그래밍 언어 활용 — 네트워크 기초 활용 (OSI 7계층)"}, {"id": "jeongcheogi-14", "cert": "jeongcheogi", "subject": "pl", "q": "C 언어에서 문자열 \"KOREA\"를 저장하기 위해 char 배열에 필요한 최소 크기(바이트)는?", "opts": ["6", "5", "7", "12"], "a": 0, "exp": "문자열 \"KOREA\"는 5개 문자와 문자열의 끝을 표시하는 널 문자('\\0') 1개가 필요해 총 6바이트입니다.", "tip": "문자열 길이만 세고 널 문자를 빼면 오답(5)이 됩니다.", "tag": "프로그래밍 언어 활용 — 프로그래밍 언어 활용 (데이터 타입)"}, {"id": "jeongcheogi-15", "cert": "jeongcheogi", "subject": "pl", "q": "IPv6 주소의 길이(비트)로 옳은 것은?", "opts": ["32비트", "64비트", "128비트", "256비트"], "a": 2, "exp": "IPv4 주소는 32비트이고, IPv6 주소는 128비트입니다.", "tip": "IPv6는 IPv4의 주소 고갈 문제를 해결하기 위해 128비트 주소 체계를 사용합니다.", "tag": "프로그래밍 언어 활용 — 네트워크 기초 활용 (IP 주소)"}, {"id": "jeongcheogi-16", "cert": "jeongcheogi", "subject": "is", "q": "익스트림 프로그래밍(XP)의 실천 방법으로 옳지 않은 것은?", "opts": ["페어 프로그래밍(Pair Programming)", "테스트 주도 개발(Test Driven Development)", "지속적 통합(Continuous Integration)", "문서 중심의 방대한 설계 문서 작성"], "a": 3, "exp": "XP는 문서보다 코드와 의사소통을 중시하며, 짧은 반복 개발·페어 프로그래밍·TDD·지속적 통합·리팩토링 등을 실천합니다.", "tip": "XP의 가치는 의사소통, 단순성, 피드백, 용기, 존중입니다.", "tag": "정보시스템 구축관리 — 소프트웨어 개발 방법론 (XP)"}, {"id": "jeongcheogi-17", "cert": "jeongcheogi", "subject": "is", "q": "웹 페이지에 악성 스크립트를 삽입하여 다른 사용자의 웹 브라우저에서 실행되게 하는 공격은?", "opts": ["SQL 인젝션", "크로스 사이트 스크립팅(XSS)", "사이트 간 요청 위조(CSRF)", "스니핑"], "a": 1, "exp": "XSS(Cross Site Scripting)는 게시판·댓글 등에 악성 스크립트를 넣어 다른 사용자의 브라우저에서 실행되도록 하는 공격입니다.", "tip": "SQL 인젝션은 입력값으로 비정상 SQL을 실행, CSRF는 사용자의 권한을 이용해 의도치 않은 요청을 보내게 합니다.", "tag": "정보시스템 구축관리 — 소프트웨어 개발 보안 구축"}, {"id": "jeongcheogi-18", "cert": "jeongcheogi", "subject": "is", "q": "다음 중 비대칭키(공개키) 암호 알고리즘에 해당하는 것은?", "opts": ["DES", "AES", "SEED", "RSA"], "a": 3, "exp": "RSA는 공개키와 개인키를 한 쌍으로 사용하는 비대칭키 암호 알고리즘입니다.", "tip": "DES, AES, SEED는 같은 키로 암호화와 복호화를 하는 대칭키(비밀키) 알고리즘입니다.", "tag": "정보시스템 구축관리 — 소프트웨어 개발 보안 구축 (암호 알고리즘)"}, {"id": "jeongcheogi-19", "cert": "jeongcheogi", "subject": "is", "q": "OSI 7계층 중 네트워크 계층(3계층)에서 동작하며, 패킷의 목적지까지 경로를 결정하는 장비는?", "opts": ["라우터", "리피터", "스위치", "브리지"], "a": 0, "exp": "라우터는 3계층(네트워크 계층)에서 IP 주소를 기반으로 최적의 경로를 결정해 패킷을 전달하는 장비입니다.", "tip": "리피터(1계층), 스위치·브리지(2계층)는 MAC 주소를 기반으로 동작합니다.", "tag": "정보시스템 구축관리 — IT 프로젝트 정보시스템 구축 관리 (네트워크 장비)"}, {"id": "jeongcheogi-20", "cert": "jeongcheogi", "subject": "is", "q": "사용자의 역할(Role)에 따라 접근 권한을 부여하는 접근 통제 모델은?", "opts": ["강제적 접근 통제(MAC)", "임의적 접근 통제(DAC)", "역할 기반 접근 통제(RBAC)", "규칙 기반 접근 통제(Rule-based)"], "a": 2, "exp": "RBAC(Role Based Access Control)은 조직 내 역할을 기준으로 권한을 부여·관리하는 접근 통제 모델입니다.", "tip": "MAC는 보안 등급(레이블) 기준, DAC는 데이터 소유자 판단 기준의 접근 통제입니다.", "tag": "정보시스템 구축관리 — 시스템 보안 구축 (접근통제 모델)"}];
+  var QB = {};
+  QUESTIONS.forEach(function (q) { QB[q.id] = q; });
+
+  var CERT_ORDER = ['comhwal', 'hanneung', 'sqld', 'jeongcheogi'];
+
+  var CERTS = {
+    comhwal: {
+      id: 'comhwal', name: '컴퓨터활용능력', short: '컴활', grade: '1·2급 필기',
+      agency: '대한상공회의소', color: '#1a63b8', emblem: 'assets/cert_comhwal.png',
+      subjects: [
+        { id: 'cs', name: '컴퓨터 일반' },
+        { id: 'ss', name: '스프레드시트 일반' },
+        { id: 'db', name: '데이터베이스 일반' }
+      ],
+      scoring: 'avg60_each40', minutes: 20,
+      passShort: '과목당 40점↑ · 평균 60점↑',
+      cardMeta: '3과목 · 과목당 40점↑ · 평균 60점↑',
+      basis: '2027~2029 출제기준 반영 · AI 기초 · Windows 11',
+      info: [
+        ['시험 방식', '1급 3과목 60문항·60분 / 2급 2과목 40문항·40분 (객관식 4지)'],
+        ['과목', '컴퓨터 일반 · 스프레드시트 일반 · 데이터베이스 일반(1급)'],
+        ['합격 기준', '과목당 40점 이상 + 평균 60점 이상'],
+        ['출제기준', '2027~2029 개정 — 컴퓨터 일반에 AI 기초 신설, Windows 11 기준'],
+        ['모의고사', '20문항 축약(7·7·6문항) · 20분']
+      ],
+      resultNote: '합격 기준: 과목당 40점 이상 + 평균 60점 이상 (1급 3과목 기준의 20문항 축약형 · 2급은 데이터베이스 일반 제외)'
+    },
+    hanneung: {
+      id: 'hanneung', name: '한국사능력검정시험', short: '한능검', grade: '심화',
+      agency: '국사편찬위원회', color: '#9a4410', emblem: 'assets/cert_hanneung.png',
+      subjects: [
+        { id: 'pre', name: '전근대사' },
+        { id: 'mod', name: '근현대사' }
+      ],
+      scoring: 'hanneung', minutes: 32,
+      passShort: '1급 80↑ · 2급 70↑ · 3급 60↑',
+      cardMeta: '50문항·80분 · 5지 · 1~3점 차등 배점',
+      basis: '심화 50문항 · 80분 · 100점(1~3점 차등)',
+      info: [
+        ['시험 방식', '심화 50문항(5지 택1) · 80분 · 100점(문항별 1~3점 차등)'],
+        ['과목', '한국사 — 전근대사 · 근현대사'],
+        ['합격 기준', '1급 80점↑ / 2급 70점↑ / 3급 60점↑ (60점 미만 미인증)'],
+        ['출제기준', '심화 과정 — 시대 흐름 · 자료 해석 · 쟁점 파악'],
+        ['모의고사', '20문항 축약(전근대 10·근현대 10, 3·2·1점 배점) · 32분']
+      ],
+      resultNote: '등급 기준: 1급 80점↑ · 2급 70점↑ · 3급 60점↑ (3점 4문항·2점 12문항·1점 4문항 배점을 100점으로 환산)'
+    },
+    sqld: {
+      id: 'sqld', name: 'SQLD', short: 'SQLD', grade: 'SQL 개발자',
+      agency: '한국데이터산업진흥원', color: '#0a6b54', emblem: 'assets/cert_sqld.png',
+      subjects: [
+        { id: 'model', name: '데이터 모델링의 이해', max: 20 },
+        { id: 'sql', name: 'SQL 기본 및 활용', max: 80 }
+      ],
+      scoring: 'sqld', minutes: 36,
+      passShort: '총점 60↑ · 과목별 40%↑',
+      cardMeta: '2과목 50문항·90분 · 모델링 20 : SQL 80',
+      basis: '2024년 개편 출제범위 반영',
+      info: [
+        ['시험 방식', '필기 50문항(4지) · 90분 · 100점(문항당 2점)'],
+        ['과목', '데이터 모델링의 이해 10문항·20점 / SQL 기본 및 활용 40문항·80점'],
+        ['합격 기준', '총점 60점 이상 + 과목별 40% 이상(미만 시 과락)'],
+        ['출제범위', '2024년 개편 — 옵티마이저·절차형 SQL 제외, SELECT·윈도우·Top N·PIVOT·정규표현식 포함'],
+        ['모의고사', '20문항 축약(모델링 4·SQL 16, 문항당 5점) · 36분']
+      ],
+      resultNote: '합격 기준: 총점 60점 이상 + 과목별 40% 이상 (모델링 4문항·20점 : SQL 16문항·80점 축약)'
+    },
+    jeongcheogi: {
+      id: 'jeongcheogi', name: '정보처리기사', short: '정처기', grade: '필기',
+      agency: '한국산업인력공단(Q-Net)', color: '#4c34b8', emblem: 'assets/cert_jeongcheogi.png',
+      subjects: [
+        { id: 'sw', name: '소프트웨어 개발' },
+        { id: 'db', name: '데이터베이스 구축' },
+        { id: 'pl', name: '프로그래밍 언어 활용' },
+        { id: 'is', name: '정보시스템 구축관리' }
+      ],
+      scoring: 'avg60_each40', minutes: 30,
+      passShort: '과목당 40점↑ · 평균 60점↑',
+      cardMeta: '2027 개정 4과목 80문항·120분',
+      basis: '2027 개정 출제기준(4과목·80문항·120분) 반영',
+      info: [
+        ['시험 방식', '2027 개정 — 4과목 80문항(4지) · 120분'],
+        ['과목', '소프트웨어 개발 · 데이터베이스 구축 · 프로그래밍 언어 활용 · 정보시스템 구축관리'],
+        ['합격 기준', '과목당 40점 이상 + 전 과목 평균 60점 이상'],
+        ['출제기준', '2027.1.1~2029.12.31 개정 기준(소프트웨어 설계 → 소프트웨어 개발 통합)'],
+        ['모의고사', '20문항 축약(과목별 5문항) · 30분']
+      ],
+      resultNote: '합격 기준: 과목당 40점 이상 + 평균 60점 이상 (2027 개정 4과목 80문항을 20문항으로 축약)'
+    }
+  };
+
+  var MODE_LABEL = {
+    practice: '연습 모드', mock: '실전 모의고사', wrong: '오답 복습',
+    fav: '즐겨찾기 복습', quick: '오늘의 퀴즈', single: '문제 다시 보기'
+  };
+
+  /* ===================== 2. 유틸 ===================== */
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function todayStr() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function fmtDate(ts) { var d = new Date(ts); return (d.getMonth() + 1) + '월 ' + d.getDate() + '일'; }
+  function fmtDateTime(ts) {
+    var d = new Date(ts);
+    return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate());
+  }
+  function fmtTime(sec) {
+    sec = Math.max(0, Math.floor(sec || 0));
+    return pad2(Math.floor(sec / 60)) + ':' + pad2(sec % 60);
+  }
+  function fmtScore(n) { return Number.isInteger(n) ? String(n) : String(Math.round(n * 10) / 10); }
+  function subjectName(q) {
+    var c = CERTS[q.cert];
+    var s = c.subjects.filter(function (x) { return x.id === q.subject; })[0];
+    return s ? s.name : '';
+  }
+  function subjectNameById(certId, sid) {
+    var c = CERTS[certId];
+    var s = c.subjects.filter(function (x) { return x.id === sid; })[0];
+    return s ? s.name : '';
+  }
+  function hashStr(s) {
+    var h = 2166136261;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function seededRandom(seed) {
+    var x = seed >>> 0;
+    return function () {
+      x ^= x << 13; x >>>= 0; x ^= x >> 17; x ^= x << 5; x >>>= 0;
+      return x / 4294967296;
+    };
+  }
+
+  /* ===================== 3. 저장소 (localStorage · 개별 키 cbt.*) ===================== */
+  var KEY = {
+    muted: 'cbt.muted.v1',
+    quick: 'cbt.quick.v1',
+    dday: function (c) { return 'cbt.dday.' + c + '.v1'; },
+    best: function (c) { return 'cbt.best.' + c + '.v1'; },
+    hist: function (c) { return 'cbt.hist.' + c + '.v1'; },
+    prac: function (c) { return 'cbt.prac.' + c + '.v1'; },
+    mock: function (c) { return 'cbt.mock.' + c + '.v1'; },
+    wrong: function (q) { return 'cbt.wrong.' + q + '.v1'; },
+    fav: function (q) { return 'cbt.fav.' + q + '.v1'; }
+  };
+  var store = {
+    get: function (k, d) {
+      try { var v = localStorage.getItem(k); return v === null ? (d === undefined ? null : d) : v; }
+      catch (e) { return d === undefined ? null : d; }
+    },
+    set: function (k, v) { try { localStorage.setItem(k, String(v)); return true; } catch (e) { return false; } },
+    del: function (k) { try { localStorage.removeItem(k); } catch (e) {} },
+    json: function (k, d) {
+      var v = this.get(k, null);
+      if (v === null) return d;
+      try { return JSON.parse(v); } catch (e) { return d; }
+    },
+    keys: function (prefix) {
+      var out = [];
+      try {
+        for (var i = 0; i < localStorage.length; i++) {
+          var k = localStorage.key(i);
+          if (k && k.indexOf(prefix) === 0) out.push(k);
+        }
+      } catch (e) {}
+      return out.sort();
+    }
+  };
+
+  function sliceQid(key, prefix) {
+    var s = key.slice(prefix.length);
+    if (s.slice(-3) === '.v1') s = s.slice(0, -3);
+    return s;
+  }
+  function getWrongIds(certId) {
+    var prefix = 'cbt.wrong.';
+    return store.keys(prefix).map(function (k) {
+      var info = store.json(k, {});
+      return { qid: sliceQid(k, prefix), at: info.at || 0, n: info.n || 1 };
+    }).filter(function (x) { return !!QB[x.qid] && (!certId || QB[x.qid].cert === certId); })
+      .sort(function (a, b) { return b.at - a.at; })
+      .map(function (x) { return x.qid; });
+  }
+  function getFavIds(certId) {
+    var prefix = 'cbt.fav.';
+    return store.keys(prefix).map(function (k) { return sliceQid(k, prefix); })
+      .filter(function (qid) { return !!QB[qid] && (!certId || QB[qid].cert === certId); });
+  }
+  function isFav(qid) { return store.get(KEY.fav(qid), null) === '1'; }
+  function isWrong(qid) { return store.get(KEY.wrong(qid), null) !== null; }
+  function recordWrong(qid) {
+    var cur = store.json(KEY.wrong(qid), null);
+    var n = (cur && cur.n ? cur.n : 0) + 1;
+    store.set(KEY.wrong(qid), JSON.stringify({ n: n, at: Date.now() }));
+  }
+  function updatePrac(certId, ok) {
+    if (!certId) return;
+    var p = store.json(KEY.prac(certId), { right: 0, total: 0 });
+    p.total = (p.total || 0) + 1;
+    if (ok) p.right = (p.right || 0) + 1;
+    p.updatedAt = Date.now();
+    store.set(KEY.prac(certId), JSON.stringify(p));
+  }
+
+  /* ===================== 4. 사운드 (Web Audio 합성 + AudioContext 가드) ===================== */
+  var Sound = (function () {
+    var ctx = null;
+    var muted = store.get(KEY.muted, '0') === '1';
+    function getCtx() {
+      if (muted) return null;
+      var C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return null;
+      if (!ctx) { try { ctx = new C(); } catch (e) { return null; } }
+      if (ctx.state === 'suspended') { try { ctx.resume(); } catch (e) {} }
+      return ctx;
+    }
+    function tone(freq, start, dur, type, vol, endFreq) {
+      var c = getCtx(); if (!c) return;
+      try {
+        var t0 = c.currentTime + start;
+        var o = c.createOscillator(); var g = c.createGain();
+        o.type = type || 'sine';
+        o.frequency.setValueAtTime(freq, t0);
+        if (endFreq) o.frequency.exponentialRampToValueAtTime(endFreq, t0 + dur);
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(vol || 0.07, t0 + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        o.connect(g); g.connect(c.destination);
+        o.start(t0); o.stop(t0 + dur + 0.04);
+      } catch (e) {}
+    }
+    return {
+      isMuted: function () { return muted; },
+      setMuted: function (m) { muted = !!m; store.set(KEY.muted, muted ? '1' : '0'); },
+      tap: function () { tone(520, 0, 0.055, 'triangle', 0.05); },
+      correct: function () { tone(660, 0, 0.11, 'sine', 0.08); tone(880, 0.09, 0.17, 'sine', 0.08); },
+      wrong: function () { tone(210, 0, 0.15, 'sawtooth', 0.045, 150); tone(160, 0.13, 0.19, 'sawtooth', 0.04, 120); },
+      submit: function () { [523, 659, 784, 1047].forEach(function (f, i) { tone(f, i * 0.09, 0.2, 'triangle', 0.065); }); },
+      tick: function () { tone(1150, 0, 0.035, 'square', 0.022); },
+      stamp: function () { tone(130, 0, 0.22, 'sine', 0.13, 60); },
+      bookmark: function () { tone(780, 0, 0.07, 'triangle', 0.05); tone(1040, 0.06, 0.1, 'triangle', 0.05); }
+    };
+  })();
+
+  /* ===================== 5. 계산 ===================== */
+  function calcDday(certId) {
+    var s = store.get(KEY.dday(certId), null);
+    if (!s) return null;
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+    if (!m) return null;
+    var target = new Date(+m[1], +m[2] - 1, +m[3]);
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var diff = Math.round((target - today) / 86400000);
+    return { date: s, diff: diff };
+  }
+  function ddayLabel(d) {
+    if (!d) return '';
+    if (d.diff === 0) return 'D-Day';
+    if (d.diff > 0) return 'D-' + d.diff;
+    return 'D+' + Math.abs(d.diff);
+  }
+  function predictPass(certId) {
+    var best = store.json(KEY.best(certId), null);
+    var prac = store.json(KEY.prac(certId), { right: 0, total: 0 });
+    var hist = store.json(KEY.hist(certId), []);
+    var last = hist.length ? hist[0] : null;
+    var hasPrac = prac && prac.total >= 3;
+    if (!best && !hasPrac) return null;
+    var blend;
+    if (best && hasPrac) blend = best.score * 0.7 + (prac.right / prac.total * 100) * 0.3;
+    else if (best) blend = best.score;
+    else blend = prac.right / prac.total * 100;
+    var p = 50 + (blend - 60) * 2.5;
+    if (last && !last.pass) p = Math.min(p, 45);
+    p = Math.round(Math.max(5, Math.min(95, p)));
+    return p;
+  }
+
+  function computeResult(certId, ids, picks, elapsedSec) {
+    var cert = CERTS[certId];
+    var qs = ids.map(function (id) { return QB[id]; });
+    var totalQ = qs.length;
+    var per = {};
+    cert.subjects.forEach(function (s) { per[s.id] = { correct: 0, total: 0, raw: 0, rawMax: 0 }; });
+    var correct = 0, unanswered = 0, wrongIds = [];
+    qs.forEach(function (q, i) {
+      var s = per[q.subject];
+      if (!s) return;
+      s.total += 1;
+      var pts = q.pts || 1;
+      s.rawMax += pts;
+      var p = picks[i];
+      if (p === null || p === undefined) { unanswered += 1; return; }
+      if (p === q.a) { correct += 1; s.correct += 1; s.raw += pts; }
+      else wrongIds.push(q.id);
+    });
+    var total, pass, grade, failReason = '', subjects, i, o, pct, bad;
+
+    if (cert.scoring === 'hanneung') {
+      var rawMax = 0, rawSum = 0;
+      cert.subjects.forEach(function (s) { rawMax += per[s.id].rawMax; rawSum += per[s.id].raw; });
+      total = Math.round(rawSum / rawMax * 1000) / 10;
+      grade = total >= 80 ? '1급' : total >= 70 ? '2급' : total >= 60 ? '3급' : '미인증';
+      pass = total >= 60;
+      if (!pass) failReason = '100점 환산 ' + fmtScore(total) + '점 — 3급 기준(60점) 미만';
+      subjects = cert.subjects.map(function (s) {
+        var x = per[s.id];
+        pct = x.rawMax ? x.raw / x.rawMax * 100 : 0;
+        return { id: s.id, name: s.name, correct: x.correct, total: x.total, score: Math.round(pct), pct: Math.round(pct * 10) / 10, pctInt: Math.round(pct), isFail: false };
+      });
+    } else if (cert.scoring === 'sqld') {
+      subjects = cert.subjects.map(function (s) {
+        var x = per[s.id];
+        var score = Math.round(x.correct / x.total * s.max);
+        pct = x.correct / x.total * 100;
+        return { id: s.id, name: s.name, correct: x.correct, total: x.total, score: score, max: s.max, pct: Math.round(pct * 10) / 10, pctInt: Math.round(pct), isFail: pct < 40 };
+      });
+      total = 0;
+      subjects.forEach(function (s) { total += s.score; });
+      bad = subjects.filter(function (s) { return s.isFail; }).map(function (s) { return s.name + ' ' + s.pctInt + '%'; });
+      pass = total >= 60 && bad.length === 0;
+      grade = pass ? '합격' : '불합격';
+      if (bad.length) failReason = '과락 — ' + bad.join(', ') + ' (과목별 40% 미만)';
+      else if (total < 60) failReason = '총점 ' + total + '점 — 합격 기준 60점 미만';
+    } else {
+      subjects = cert.subjects.map(function (s) {
+        var x = per[s.id];
+        pct = x.total ? x.correct / x.total * 100 : 0;
+        return { id: s.id, name: s.name, correct: x.correct, total: x.total, score: Math.round(pct), pct: Math.round(pct * 10) / 10, pctInt: Math.round(pct), isFail: pct < 40 };
+      });
+      var sum = 0;
+      subjects.forEach(function (s) { sum += s.pct; });
+      total = Math.round(sum / subjects.length);
+      bad = subjects.filter(function (s) { return s.isFail; }).map(function (s) { return s.name + ' ' + s.pctInt + '점'; });
+      pass = total >= 60 && bad.length === 0;
+      grade = pass ? '합격' : '불합격';
+      if (bad.length) failReason = '과락 — ' + bad.join(', ') + ' (과목별 40점 미만)';
+      else if (total < 60) failReason = '평균 ' + total + '점 — 합격 기준 60점 미만';
+    }
+    return {
+      certId: certId, total: total, pass: pass, grade: grade, correct: correct, totalQ: totalQ,
+      unanswered: unanswered, elapsedSec: elapsedSec || 0, subjects: subjects, wrongIds: wrongIds,
+      failReason: failReason, picks: picks.slice(), ids: ids.slice()
+    };
+  }
+
+  /* ===================== 6. 상태 ===================== */
+  var state = {
+    view: 'home',
+    cert: null,
+    wrongFilter: 'all',
+    favFilter: 'all',
+    quiz: null,
+    result: null,
+    sheet: null,
+    singleReturn: 'wrong',
+    cardURL: null
+  };
+  var IMG = {};
+  var toastTimer = null;
+
+  function toast(msg) {
+    var el = $('#toast'); if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2300);
+  }
+  function openSheet(html) {
+    state.sheet = html;
+    $('#sheet').innerHTML = html;
+    $('#sheetBackdrop').hidden = false;
+  }
+  function closeSheet() {
+    $('#sheetBackdrop').hidden = true;
+    $('#sheet').innerHTML = '';
+    state.sheet = null;
+    if (state.cardURL) {
+      try { URL.revokeObjectURL(state.cardURL); } catch (e) {}
+      state.cardURL = null;
+    }
+  }
+
+  /* ===================== 7. 렌더 — 공통 크롬 ===================== */
+  function updateMuteUI() {
+    var b = $('#btnMute'); if (!b) return;
+    var m = Sound.isMuted();
+    b.textContent = m ? '🔇' : '🔊';
+    b.setAttribute('aria-pressed', m ? 'true' : 'false');
+  }
+  function setChrome() {
+    var v = state.view;
+    var quizish = (v === 'quiz' || v === 'result');
+    $('#appbar').hidden = quizish;
+    $('#tabbar').hidden = !(v === 'home' || v === 'wrong' || v === 'fav');
+    if (v === 'home') {
+      $('#brandTitle').textContent = '4대 자격증 통합 CBT';
+      $('#brandSub').textContent = '공식 출제기준 기반 오리지널 예상문제';
+    } else if (v === 'cert' && CERTS[state.cert]) {
+      $('#brandTitle').textContent = CERTS[state.cert].name;
+      $('#brandSub').textContent = CERTS[state.cert].grade + ' · ' + CERTS[state.cert].agency;
+    } else if (v === 'wrong') {
+      $('#brandTitle').textContent = '오답노트';
+      $('#brandSub').textContent = '틀린 문제만 모아 다시 풀기';
+    } else if (v === 'fav') {
+      $('#brandTitle').textContent = '즐겨찾기';
+      $('#brandSub').textContent = '다시 보고 싶은 문제 모음';
+    }
+    $('#btnBack').hidden = (v !== 'cert');
+    ['home', 'wrong', 'fav'].forEach(function (t) {
+      var b = document.getElementById('tab-' + t);
+      if (b) b.classList.toggle('on', v === t);
+    });
+    updateMuteUI();
+  }
+
+  function render() {
+    ['Home', 'Cert', 'Quiz', 'Result', 'Wrong', 'Fav'].forEach(function (n) {
+      var el = document.getElementById('scr' + n);
+      if (el) el.hidden = true;
+    });
+    var v = state.view, el;
+    if (v === 'home') { el = $('#scrHome'); el.innerHTML = homeHTML(); el.hidden = false; }
+    else if (v === 'cert') { el = $('#scrCert'); el.innerHTML = certHTML(); el.hidden = false; }
+    else if (v === 'quiz') { el = $('#scrQuiz'); el.innerHTML = quizHTML(); el.hidden = false; }
+    else if (v === 'result') { el = $('#scrResult'); el.innerHTML = resultHTML(); el.hidden = false; }
+    else if (v === 'wrong') { el = $('#scrWrong'); el.innerHTML = wrongHTML(); el.hidden = false; }
+    else if (v === 'fav') { el = $('#scrFav'); el.innerHTML = favHTML(); el.hidden = false; }
+    setChrome();
+  }
+
+  /* ===================== 8. 홈 ===================== */
+  function homeHTML() {
+    var quick = store.json(KEY.quick, null);
+    var qDone = !!(quick && quick.date === todayStr() && quick.done);
+    var qTitle = qDone ? ('오늘의 퀵 퀴즈 완료 · ' + quick.correct + '/' + quick.total) : '오늘의 5문제 퀵 퀴즈';
+    var qSub = qDone ? '4개 종목에서 뽑은 오늘의 5문제' : '4개 종목에서 매일 5문제 · 약 2분';
+    var qGo = qDone ? '다시 풀기 ›' : '시작 ›';
+
+    var cards = CERT_ORDER.map(function (id) {
+      var c = CERTS[id];
+      var best = store.json(KEY.best(id), null);
+      var hist = store.json(KEY.hist(id), []);
+      var wrongN = getWrongIds(id).length;
+      var d = calcDday(id);
+      var pred = predictPass(id);
+      var pct = pred === null ? 0 : pred;
+      return '<button class="certcard" data-action="open-cert" data-cert="' + id + '" style="--cc:' + c.color + '">' +
+        '<div class="cc-top">' +
+          '<img class="cc-emblem" src="' + c.emblem + '" alt="" width="52" height="52">' +
+          '<div class="cc-titlewrap">' +
+            '<div class="cc-name">' + esc(c.name) + '<span class="cc-grade">' + esc(c.grade) + '</span></div>' +
+            '<div class="cc-meta">' + esc(c.cardMeta) + '</div>' +
+          '</div>' +
+          (d ? '<span class="cc-dday">' + ddayLabel(d) + '</span>' : '') +
+        '</div>' +
+        '<div class="cc-row2">' +
+          '<span>최고 <b>' + (best ? fmtScore(best.score) : '—') + '</b>' + (best ? '점' : '') + '</span>' +
+          '<span>응시 <b>' + hist.length + '</b>회</span>' +
+          '<span>오답 <b>' + wrongN + '</b>개</span>' +
+          '<span>즐겨찾기 <b>' + getFavIds(id).length + '</b></span>' +
+        '</div>' +
+        '<div class="cc-gauge">' +
+          '<span>예상 합격률</span>' +
+          '<span class="bar"><i style="width:' + pct + '%"></i></span>' +
+          '<b>' + (pred === null ? '—' : pred + '%') + '</b>' +
+        '</div>' +
+      '</button>';
+    }).join('');
+
+    return '<div class="wrap">' +
+      '<div class="hero">' +
+        '<p class="hero-kicker">2027 출제기준 반영 · 오리지널 예상문제 80선</p>' +
+        '<h1>4대 국민 자격증,<br>한 번에 끝내기</h1>' +
+        '<div class="hero-stats"><span><b>4</b>종목</span><span><b>80</b>문제</span><span><b>실전</b> 모의고사</span><span><b>0</b>원</span></div>' +
+      '</div>' +
+      '<button class="quickcard" data-action="quick-start">' +
+        '<span class="quick-ico" aria-hidden="true">' + (qDone ? '✅' : '🎯') + '</span>' +
+        '<span class="quick-body">' +
+          '<span class="quick-title" style="display:block">' + qTitle + '</span>' +
+          '<span class="quick-sub" style="display:block">' + qSub + '</span>' +
+        '</span>' +
+        '<span class="quick-go">' + qGo + '</span>' +
+      '</button>' +
+      '<h2 class="sec-title">4대 자격증 <span>문제은행 80문제 · 실전 모의고사</span></h2>' +
+      '<div class="cert-list">' + cards + '</div>' +
+      '<p class="disclaimer">본 앱의 문제는 공식 출제기준과 시험 범위를 바탕으로 자체 제작한 <b>오리지널 예상문제</b>이며 실제 기출문제가 아닙니다. 합격을 보장하지 않으며, 시험 일정·과목·합격 기준은 주관처 공고를 확인하세요.<br>비공식 학습 도구 · 학습 기록은 이 기기에만 저장됩니다 · 외부 요청 0건</p>' +
+    '</div>';
+  }
+
+  /* ===================== 9. 종목 상세 ===================== */
+  function certHTML() {
+    var c = CERTS[state.cert];
+    if (!c) return '';
+    var best = store.json(KEY.best(c.id), null);
+    var hist = store.json(KEY.hist(c.id), []);
+    var wrongN = getWrongIds(c.id).length;
+    var favN = getFavIds(c.id).length;
+    var d = calcDday(c.id);
+    var prac = store.json(KEY.prac(c.id), { right: 0, total: 0 });
+    var avg = null;
+    if (hist.length) {
+      var sum = 0; hist.forEach(function (h) { sum += h.score; });
+      avg = Math.round(sum / hist.length);
+    }
+    var rows = c.info.map(function (kv) {
+      return '<div class="irow"><dt>' + esc(kv[0]) + '</dt><dd>' + esc(kv[1]) + '</dd></div>';
+    }).join('');
+    var histRows = hist.slice(0, 4).map(function (h) {
+      return '<p class="hrow"><span>' + fmtDate(h.at) + ' · 실전 모의고사</span><span><b>' + fmtScore(h.score) + '점</b> <span class="pbadge ' + (h.pass ? 'ok' : 'no') + '">' + esc(h.grade) + '</span></span></p>';
+    }).join('');
+    var ddayBlock;
+    if (d) {
+      var msg = d.diff > 0 ? ('시험까지 ' + d.diff + '일 남았어요.') : d.diff === 0 ? '오늘이 시험 날이에요. 차분히!' : ('시험이 ' + Math.abs(d.diff) + '일 지났어요. 새 날짜를 설정할 수 있어요.');
+      ddayBlock = '<div class="dday-show"><b class="dday-big">' + ddayLabel(d) + '</b><span>' + d.date.replace(/-/g, '.') + ' 시험</span></div>' +
+        '<p class="muted" style="margin-bottom:10px">' + msg + '</p>';
+    } else {
+      ddayBlock = '<p class="muted" style="margin-bottom:10px">시험 날짜를 넣으면 홈 카드에 D-Day가 표시돼요.</p>';
+    }
+    var pracPct = prac.total ? Math.round(prac.right / prac.total * 100) + '%' : '—';
+    return '<div class="wrap">' +
+      '<div class="detail-head">' +
+        '<img class="emblem-lg" src="' + c.emblem + '" alt="" width="68" height="68">' +
+        '<div style="min-width:0">' +
+          '<div class="dname">' + esc(c.name) + ' <span style="font-size:14px;color:var(--ink2);font-weight:700">' + esc(c.grade) + '</span></div>' +
+          '<div class="dsub">' + esc(c.agency) + '</div>' +
+          '<span class="basis-chip">' + esc(c.basis) + '</span>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="card"><h3>시험 정보</h3>' + rows + '</div>' +
+
+      '<div class="card">' +
+        '<h3>시험 D-Day <span class="h3sub">직접 설정</span></h3>' +
+        ddayBlock +
+        '<div class="dday-row">' +
+          '<input type="date" id="ddayInput" aria-label="시험 날짜 선택" value="' + (d ? d.date : '') + '">' +
+          '<button class="btn sm primary" data-action="dday-save" data-cert="' + c.id + '">저장</button>' +
+          (d ? '<button class="btn sm" data-action="dday-clear" data-cert="' + c.id + '">해제</button>' : '') +
+        '</div>' +
+      '</div>' +
+
+      '<div class="card">' +
+        '<h3>내 기록 <span class="h3sub">오답 ' + wrongN + ' · 즐겨찾기 ' + favN + '</span></h3>' +
+        '<div class="rgrid">' +
+          '<div class="rcell"><b>' + (best ? fmtScore(best.score) : '—') + '</b><span>최고점</span></div>' +
+          '<div class="rcell"><b>' + (avg === null ? '—' : avg) + '</b><span>평균(모의)</span></div>' +
+          '<div class="rcell"><b>' + hist.length + '</b><span>응시</span></div>' +
+          '<div class="rcell"><b>' + pracPct + '</b><span>연습 정답률</span></div>' +
+        '</div>' +
+        (histRows ? '<div class="hlist">' + histRows + '</div>' : '') +
+      '</div>' +
+
+      '<div class="actions">' +
+        '<button class="btn primary col" data-action="practice-sheet" data-cert="' + c.id + '"><span>연습 모드</span><small>문제마다 즉시 해설 · 범위 선택</small></button>' +
+        '<button class="btn col" data-action="mock-start" data-cert="' + c.id + '"><span>실전 모의고사</span><small>20문항 · ' + c.minutes + '분 타이머 · 제출 후 과목별 과락 판정</small></button>' +
+        '<div class="a2">' +
+          '<button class="btn sm" data-action="wrong-review-cert" data-cert="' + c.id + '"' + (wrongN ? '' : ' disabled') + '>오답만 다시 풀기 (' + wrongN + ')</button>' +
+          '<button class="btn sm" data-action="fav-review-cert" data-cert="' + c.id + '"' + (favN ? '' : ' disabled') + '>즐겨찾기 문제 (' + favN + ')</button>' +
+        '</div>' +
+      '</div>' +
+      '<p class="disclaimer">' + esc(c.resultNote) + '</p>' +
+    '</div>';
+  }
+
+  /* ===================== 10. 오답노트 / 즐겨찾기 ===================== */
+  function filterChips(kind, allIds, filter, actName) {
+    var chips = [['all', '전체', allIds.length]].concat(CERT_ORDER.map(function (cid) {
+      return [cid, CERTS[cid].short, allIds.filter(function (qid) { return QB[qid].cert === cid; }).length];
+    }));
+    return chips.map(function (c) {
+      return '<button class="chip' + (filter === c[0] ? ' on' : '') + '" data-action="' + actName + '" data-f="' + c[0] + '">' + esc(c[1]) + ' <b>' + c[2] + '</b></button>';
+    }).join('');
+  }
+
+  function wrongHTML() {
+    var all = getWrongIds(null);
+    var filter = state.wrongFilter;
+    var items = filter === 'all' ? all : all.filter(function (qid) { return QB[qid].cert === filter; });
+    var rows = items.map(function (qid) {
+      var q = QB[qid]; var c = CERTS[q.cert];
+      var w = store.json(KEY.wrong(qid), { n: 1 });
+      return '<div class="wrow">' +
+        '<button class="wmain" data-action="open-wrong-item" data-qid="' + qid + '">' +
+          '<div class="wmeta"><span class="cdot" style="background:' + c.color + '"></span>' + esc(c.short) + ' · ' + esc(subjectName(q)) + '<span class="wcnt">' + (w.n || 1) + '회 틀림</span></div>' +
+          '<div class="wsnip">' + esc(q.q) + '</div>' +
+        '</button>' +
+        '<button class="btn sm" data-action="remove-wrong" data-qid="' + qid + '" aria-label="완벽 숙지로 제거">✓ 숙지</button>' +
+      '</div>';
+    }).join('');
+    return '<div class="list-head"><h2>틀린 문제 다시 보기</h2><p>틀린 문제는 자동으로 모여요. 문제를 눌러 다시 보고, 완벽히 알면 ‘숙지’로 지울 수 있어요.</p></div>' +
+      '<div class="chips">' + filterChips('wrong', all, filter, 'wrong-filter') + '</div>' +
+      '<div class="list-bar"><button class="btn primary block" data-action="wrong-review-filtered" data-f="' + filter + '"' + (items.length ? '' : ' disabled') + '>오답만 다시 풀기 · ' + items.length + '문제</button></div>' +
+      '<div class="list-body">' + (items.length ? rows :
+        '<div class="empty"><span class="eico">🎉</span>아직 틀린 문제가 없어요.<br>연습 모드나 실전 모의고사를 풀면<br>틀린 문제가 자동으로 모여요.</div>') + '</div>';
+  }
+
+  function favHTML() {
+    var all = getFavIds(null);
+    var filter = state.favFilter;
+    var items = filter === 'all' ? all : all.filter(function (qid) { return QB[qid].cert === filter; });
+    var rows = items.map(function (qid) {
+      var q = QB[qid]; var c = CERTS[q.cert];
+      return '<div class="wrow">' +
+        '<button class="wmain" data-action="open-fav-item" data-qid="' + qid + '">' +
+          '<div class="wmeta"><span class="cdot" style="background:' + c.color + '"></span>' + esc(c.short) + ' · ' + esc(subjectName(q)) + '<span class="wcnt" style="color:var(--gold);background:var(--gold-soft)">★ 즐겨찾기</span></div>' +
+          '<div class="wsnip">' + esc(q.q) + '</div>' +
+        '</button>' +
+        '<button class="btn sm" data-action="remove-fav" data-qid="' + qid + '" aria-label="즐겨찾기 해제">★ 해제</button>' +
+      '</div>';
+    }).join('');
+    return '<div class="list-head"><h2>즐겨찾기한 문제</h2><p>문제 풀이 화면의 ☆를 누르면 여기에 모여요.</p></div>' +
+      '<div class="chips">' + filterChips('fav', all, filter, 'fav-filter') + '</div>' +
+      '<div class="list-bar"><button class="btn primary block" data-action="fav-review-filtered" data-f="' + filter + '"' + (items.length ? '' : ' disabled') + '>즐겨찾기 문제 풀기 · ' + items.length + '문제</button></div>' +
+      '<div class="list-body">' + (items.length ? rows :
+        '<div class="empty"><span class="eico">☆</span>아직 즐겨찾기한 문제가 없어요.<br>문제를 풀다가 ☆ 버튼을 누르면<br>여기에 모여요.</div>') + '</div>';
+  }
+
+  /* ===================== 11. 문제 풀이 화면 ===================== */
+  function timerClass(rem) {
+    if (rem === null || rem === undefined) return 'timer';
+    if (rem <= 60) return 'timer danger';
+    if (rem <= 300) return 'timer warn';
+    return 'timer';
+  }
+
+  function quizHTML() {
+    var qz = state.quiz; if (!qz) return '';
+    var q = QB[qz.ids[qz.idx]];
+    var cert = CERTS[q.cert];
+    var total = qz.ids.length;
+    var picked = qz.picks[q.id];
+    var hasPick = picked !== undefined && picked !== null;
+    var locked = !!qz.locked[q.id];
+    var isMock = qz.mode === 'mock';
+    var fav = isFav(q.id);
+
+    var barSub = qz.certId ? (CERTS[qz.certId].short + ' · ' + CERTS[qz.certId].grade) : '4개 종목 혼합';
+    var subjTxt = (qz.certId ? '' : cert.short + ' · ') + subjectName(q);
+
+    var opts = q.opts.map(function (o, i) {
+      var cls = 'opt';
+      var mark = '';
+      if (locked) {
+        if (i === q.a) { cls += ' correct'; mark = '<span class="mark" aria-hidden="true">✓</span>'; }
+        else if (i === picked) { cls += ' wrong'; mark = '<span class="mark" aria-hidden="true">✕</span>'; }
+        else { cls += ' other'; }
+      } else if (hasPick && picked === i) {
+        cls += ' sel';
+      }
+      return '<button class="' + cls + '" data-action="pick" data-i="' + i + '"' + (locked ? ' disabled' : '') + ' aria-pressed="' + (hasPick && picked === i ? 'true' : 'false') + '">' +
+        '<span class="num">' + (i + 1) + '</span>' +
+        '<span class="otxt">' + esc(o) + '</span>' + mark +
+      '</button>';
+    }).join('');
+
+    var fb = '';
+    if (locked) fb = feedbackHTML(q, picked, qz);
+
+    var answered = qz.ids.filter(function (id) { return qz.picks[id] !== undefined && qz.picks[id] !== null; }).length;
+    var foot;
+    if (isMock) {
+      foot = '<div class="qfoot">' +
+        '<button class="btn small" data-action="mock-prev"' + (qz.idx === 0 ? ' disabled' : '') + '>이전</button>' +
+        '<button class="btn small" data-action="open-nav">답안 ' + answered + '/' + total + '</button>' +
+        (qz.idx === total - 1
+          ? '<button class="btn primary" data-action="mock-submit-confirm">제출하기</button>'
+          : '<button class="btn primary" data-action="mock-next">다음 →</button>') +
+      '</div>';
+    } else if (locked) {
+      foot = '<div class="qfoot"><button class="btn primary" data-action="quiz-next">' + (qz.idx === total - 1 ? '결과 보기' : '다음 문제 →') + '</button></div>';
+    } else {
+      foot = '<div class="qfoot"><div class="foot-hint">보기를 누르면 바로 채점되고 해설이 열려요</div></div>';
+    }
+
+    return '<div class="quizbar">' +
+        '<button class="iconbtn" data-action="quiz-back" aria-label="뒤로">←</button>' +
+        '<div class="qbar-title"><b>' + esc(qz.label || MODE_LABEL[qz.mode]) + '</b><span>' + esc(barSub) + '</span></div>' +
+        (isMock ? '<div class="' + timerClass(qz.remaining) + '" id="timer" aria-label="남은 시간">' + fmtTime(qz.remaining) + '</div>' : '') +
+        '<button class="iconbtn' + (fav ? ' on' : '') + '" data-action="toggle-fav" data-qid="' + q.id + '" aria-label="즐겨찾기" aria-pressed="' + (fav ? 'true' : 'false') + '">' + (fav ? '★' : '☆') + '</button>' +
+      '</div>' +
+      '<div class="qprog"><span>' + (qz.idx + 1) + ' / ' + total + '</span><div class="bar"><i style="width:' + ((qz.idx + 1) / total * 100) + '%"></i></div></div>' +
+      '<div class="qwrap">' +
+        '<div class="qmeta">' +
+          '<span class="tag subj">' + esc(subjTxt) + '</span>' +
+          (q.pts ? '<span class="tag pts">' + q.pts + '점</span>' : '') +
+          '<span class="tag">' + esc(q.tag) + '</span>' +
+        '</div>' +
+        '<p class="qtext">' + esc(q.q) + '</p>' +
+        (q.code ? '<pre class="qcode">' + esc(q.code) + '</pre>' : '') +
+        '<div class="opts" role="radiogroup" aria-label="보기">' + opts + '</div>' +
+        fb +
+      '</div>' + foot;
+  }
+
+  function feedbackHTML(q, picked, qz) {
+    var ok = picked === q.a;
+    var showMaster = ok && (qz.mode === 'wrong' || (qz.mode === 'single' && qz.allowMaster)) && isWrong(q.id);
+    return '<div class="fb ' + (ok ? 'ok' : 'no') + '" id="fb">' +
+      '<div class="fb-head">' + (ok ? '✓ 정답입니다!' : '✕ 아쉬워요, 오답입니다') + '</div>' +
+      '<div class="fb-ans">정답 ' + (q.a + 1) + '번 · ' + esc(q.opts[q.a]) + '</div>' +
+      '<p class="fb-exp">' + esc(q.exp) + '</p>' +
+      '<div class="fb-tip"><b>오답 포인트</b> ' + esc(q.tip) + '</div>' +
+      (showMaster ? '<button class="btn sm block" data-action="mastered" data-qid="' + q.id + '" style="margin-top:10px">✓ 완벽 숙지 — 오답노트에서 제거</button>' : '') +
+    '</div>';
+  }
+
+  /* ===================== 12. 결과 화면 ===================== */
+  function resultHTML() {
+    var res = state.result;
+    if (!res) return '';
+    if (res.kind === 'mock') return mockResultHTML(res);
+    return summaryHTML(res);
+  }
+
+  function mockResultHTML(res) {
+    var cert = CERTS[res.certId];
+    var dateStr = fmtDateTime(res.at || Date.now());
+    var line, stampCls = res.pass ? 'stamp' : 'stamp fail';
+    if (cert.scoring === 'hanneung') {
+      line = res.pass ? (res.grade + ' 취득! 축하해요') : '3급 기준(60점)에 조금 못 미쳤어요';
+    } else {
+      line = res.pass ? '합격을 축하해요!' : '합격 기준에 못 미쳤어요 — 오답을 다시 풀어봐요';
+    }
+    var isH = cert.scoring === 'hanneung';
+    var subs = res.subjects.map(function (s) {
+      var scoreTxt = isH ? (s.pctInt + '%') : (s.score + '점');
+      return '<div class="sbar">' +
+        '<div class="sbar-top"><span class="sbar-name">' + esc(s.name) + '</span><span class="sbar-score">' + scoreTxt + (s.isFail ? ' <em class="failbadge">과락</em>' : '') + '</span></div>' +
+        '<div class="bar"><i class="' + (s.isFail ? 'bad' : '') + '" style="width:' + Math.max(0, Math.min(100, s.pct)) + '%"></i></div>' +
+        '<div class="sbar-sub">' + s.correct + ' / ' + s.total + '문항' + (isH ? '' : ' · ' + s.pctInt + '%') + '</div>' +
+      '</div>';
+    }).join('');
+    var missed = res.totalQ - res.correct;
+    return '<div class="res-top">' +
+        '<button class="iconbtn" data-action="result-close" aria-label="닫기">✕</button>' +
+        '<div class="res-title">모의고사 성적표</div>' +
+        '<div class="spacer"></div>' +
+      '</div>' +
+      '<div class="score-card" style="--cc:' + cert.color + '">' +
+        '<div class="res-cert"><img src="' + cert.emblem + '" alt="" width="44" height="44"><div><b>' + esc(cert.name) + ' ' + esc(cert.grade) + '</b><span>' + dateStr + ' · 실전 모의고사</span></div></div>' +
+        '<div class="score-row">' +
+          '<div class="score-big"><b>' + fmtScore(res.total) + '</b><span>점</span></div>' +
+          '<div class="' + stampCls + '" id="stamp">' + esc(res.grade) + '</div>' +
+        '</div>' +
+        '<div class="res-line">' + esc(line) + '</div>' +
+        (res.failReason ? '<div class="failnote">' + esc(res.failReason) + '</div>' : '') +
+        '<p class="crit">합격 기준 · ' + esc(cert.passShort) + ' (20문항 축약 모의고사 기준)</p>' +
+        '<div class="res-meta">' +
+          '<div><b>' + res.correct + '</b><span>맞힌 문항</span></div>' +
+          '<div><b>' + missed + '</b><span>틀림·미응답</span></div>' +
+          '<div><b>' + fmtTime(res.elapsedSec) + '</b><span>소요 시간</span></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="card" style="margin-left:16px;margin-right:16px">' +
+        '<h3>' + (isH ? '영역별 정답률' : '과목별 점수') + ' <span class="h3sub">' + (isH ? '전근대사 · 근현대사' : '과목별 40점(40%) 미만은 과락') + '</span></h3>' + subs +
+        '<p class="crit">' + esc(cert.resultNote) + '</p>' +
+      '</div>' +
+      '<div class="res-actions">' +
+        '<button class="btn primary block span2" data-action="save-card">모의고사 성적표 PNG 저장 · 1080×1350</button>' +
+        (res.wrongIds.length ? '<button class="btn" data-action="retry-wrong">오답 다시 풀기 (' + res.wrongIds.length + ')</button>' : '') +
+        '<button class="btn" data-action="retry-mock">새 모의고사</button>' +
+        '<button class="btn span2" data-action="result-close">종목 상세로 돌아가기</button>' +
+      '</div>';
+  }
+
+  function summaryHTML(res) {
+    var pct = res.total ? Math.round(res.correct / res.total * 100) : 0;
+    var title = res.kind === 'quick' ? '오늘의 퀴즈 결과' : res.kind === 'wrong' ? '오답 복습 결과' : res.kind === 'fav' ? '즐겨찾기 복습 결과' : '연습 결과';
+    var rows = res.ids.map(function (id) {
+      var q = QB[id]; var p = res.picks[id];
+      var ok = p !== undefined && p !== null && p === q.a;
+      return '<div class="sum-row"><span class="mk ' + (ok ? 'ok' : 'no') + '">' + (p === undefined || p === null ? '—' : ok ? '✓' : '✕') + '</span><span class="snip">' + esc(CERTS[q.cert].short) + ' · ' + esc(q.q) + '</span></div>';
+    }).join('');
+    return '<div class="res-top">' +
+        '<button class="iconbtn" data-action="result-close" aria-label="닫기">✕</button>' +
+        '<div class="res-title">' + title + '</div>' +
+        '<div class="spacer"></div>' +
+      '</div>' +
+      '<div class="sum-card">' +
+        '<div class="big">' + res.correct + '<span> / ' + res.total + '</span></div>' +
+        '<p>정답률 ' + pct + '%' + (res.kind === 'quick' ? ' · 오늘의 5문제를 모두 풀었어요' : '') + '</p>' +
+      '</div>' +
+      '<div class="card" style="margin-left:16px;margin-right:16px">' +
+        '<h3>문항별 결과</h3>' + rows +
+      '</div>' +
+      '<div class="res-actions">' +
+        (res.wrongIds && res.wrongIds.length ? '<button class="btn primary span2" data-action="retry-wrong">틀린 문제 다시 풀기 (' + res.wrongIds.length + ')</button>' : '') +
+        (res.kind === 'quick' ? '<button class="btn span2" data-action="quick-start">같은 문제 다시 풀기</button>' : '') +
+        '<button class="btn span2" data-action="result-close">돌아가기</button>' +
+      '</div>';
+  }
+
+  /* ===================== 13. 퀴즈 엔진 ===================== */
+  function startQuiz(opts) {
+    stopTimer();
+    var qz = {
+      mode: opts.mode,
+      certId: opts.certId || null,
+      ids: opts.ids.slice(),
+      idx: opts.idx || 0,
+      picks: Object.assign({}, opts.picks || {}),
+      locked: {},
+      remaining: opts.remaining !== undefined && opts.remaining !== null ? opts.remaining : null,
+      timer: null,
+      startedAt: Date.now(),
+      back: opts.back || { view: 'home' },
+      allowMaster: !!opts.allowMaster,
+      label: opts.label || MODE_LABEL[opts.mode] || '문제 풀이'
+    };
+    state.quiz = qz;
+    state.view = 'quiz';
+    render();
+    window.scrollTo(0, 0);
+    if (qz.mode === 'mock' && qz.remaining > 0) startTimer();
+    if (qz.mode === 'mock' && qz.remaining <= 0) {
+      setTimeout(function () { if (state.quiz === qz && state.view === 'quiz') submitMock(true); }, 60);
+    }
+  }
+
+  function startTimer() {
+    var qz = state.quiz;
+    if (!qz || qz.mode !== 'mock') return;
+    stopTimer();
+    qz.timer = setInterval(function () {
+      if (!state.quiz || state.quiz !== qz || state.view !== 'quiz') { stopTimer(); return; }
+      qz.remaining -= 1;
+      updateTimerUI();
+      if (qz.remaining <= 10 && qz.remaining > 0) Sound.tick();
+      if (qz.remaining <= 0) {
+        qz.remaining = 0;
+        stopTimer();
+        submitMock(true);
+      }
+    }, 1000);
+  }
+  function stopTimer() {
+    var qz = state.quiz;
+    if (qz && qz.timer) { clearInterval(qz.timer); qz.timer = null; }
+  }
+  function updateTimerUI() {
+    var qz = state.quiz; if (!qz) return;
+    var el = document.getElementById('timer'); if (!el) return;
+    el.textContent = fmtTime(Math.max(0, qz.remaining));
+    el.className = timerClass(qz.remaining);
+  }
+
+  function saveMock() {
+    var qz = state.quiz;
+    if (!qz || qz.mode !== 'mock' || !qz.certId) return;
+    store.set(KEY.mock(qz.certId), JSON.stringify({
+      ids: qz.ids, picks: qz.picks, idx: qz.idx, remaining: qz.remaining, savedAt: Date.now()
+    }));
+  }
+  function clearMock(certId) { store.del(KEY.mock(certId)); }
+
+  function shuffledIds(certId) {
+    var out = [];
+    CERTS[certId].subjects.forEach(function (s) {
+      var arr = QUESTIONS.filter(function (q) { return q.cert === certId && q.subject === s.id; }).map(function (q) { return q.id; });
+      for (var i = arr.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+      }
+      out = out.concat(arr);
+    });
+    return out;
+  }
+
+  function startMock(certId, saved) {
+    var c = CERTS[certId];
+    var ids = saved ? saved.ids : shuffledIds(certId);
+    var remaining;
+    if (saved) {
+      var elapsed = Math.floor((Date.now() - (saved.savedAt || Date.now())) / 1000);
+      remaining = Math.max(0, (saved.remaining || 0) - elapsed);
+    } else {
+      remaining = c.minutes * 60;
+    }
+    startQuiz({
+      mode: 'mock', certId: certId, ids: ids, remaining: remaining,
+      picks: saved ? saved.picks : {}, idx: saved ? (saved.idx || 0) : 0,
+      back: { view: 'cert', cert: certId }
+    });
+    if (saved && remaining > 0) toast('이어서 풀어요 · 남은 시간 ' + fmtTime(remaining));
+  }
+
+  function onMockStart(certId) {
+    var saved = store.json(KEY.mock(certId), null);
+    if (saved && saved.ids && saved.ids.length && saved.ids.every(function (id) { return !!QB[id]; })) {
+      var answered = saved.ids.filter(function (id) { return saved.picks && saved.picks[id] !== undefined && saved.picks[id] !== null; }).length;
+      var elapsed = Math.floor((Date.now() - (saved.savedAt || Date.now())) / 1000);
+      var rem = Math.max(0, (saved.remaining || 0) - elapsed);
+      openSheet('<h2>저장된 모의고사가 있어요</h2>' +
+        '<p>' + esc(CERTS[certId].name) + ' · ' + saved.ids.length + '문항 중 ' + answered + '문항 선택 · 남은 시간 ' + fmtTime(rem) + '<br>이어서 풀거나 새로 시작할 수 있어요.</p>' +
+        '<div class="sheet-actions row"><button class="btn" data-action="mock-restart" data-cert="' + certId + '">새로 시작</button>' +
+        '<button class="btn primary" data-action="mock-resume" data-cert="' + certId + '">이어서 풀기</button></div>');
+      return;
+    }
+    startMock(certId);
+  }
+
+  function leaveMock() {
+    var qz = state.quiz; if (!qz) return;
+    saveMock();
+    stopTimer();
+    state.quiz = null;
+    openCert(qz.certId);
+    toast('모의고사를 저장했어요 · 종목 화면에서 이어서 풀 수 있어요');
+  }
+
+  function submitMock(auto) {
+    var qz = state.quiz;
+    if (!qz || qz.mode !== 'mock') return;
+    stopTimer();
+    if (state.sheet) closeSheet();
+    var cert = CERTS[qz.certId];
+    var elapsedSec = Math.max(0, cert.minutes * 60 - Math.max(0, qz.remaining || 0));
+    var picksArr = qz.ids.map(function (id) {
+      var p = qz.picks[id];
+      return (p === undefined || p === null) ? null : p;
+    });
+    var res = computeResult(qz.certId, qz.ids, picksArr, elapsedSec);
+    res.kind = 'mock';
+    res.at = Date.now();
+    res.date = todayStr();
+
+    var prevBest = store.json(KEY.best(qz.certId), null);
+    if (!prevBest || res.total > prevBest.score) {
+      store.set(KEY.best(qz.certId), JSON.stringify({ score: res.total, grade: res.grade, pass: res.pass, at: res.at }));
+    }
+    var hist = store.json(KEY.hist(qz.certId), []);
+    if (!Array.isArray(hist)) hist = [];
+    hist.unshift({ at: res.at, score: res.total, pass: res.pass, grade: res.grade, correct: res.correct, total: res.totalQ });
+    store.set(KEY.hist(qz.certId), JSON.stringify(hist.slice(0, 10)));
+    res.wrongIds.forEach(function (id) { recordWrong(id); });
+    clearMock(qz.certId);
+
+    state.result = res;
+    state.quiz = null;
+    state.view = 'result';
+    window.scrollTo(0, 0);
+    render();
+    Sound.submit();
+    setTimeout(function () { Sound.stamp(); }, 420);
+    toast(auto ? '시간이 종료되어 자동 제출했어요' : '채점을 완료했어요');
+  }
+
+  function finishImmediate() {
+    var qz = state.quiz; if (!qz) return;
+    if (state.sheet) closeSheet();
+    var correct = 0, wrongIds = [];
+    qz.ids.forEach(function (id) {
+      var q = QB[id]; var p = qz.picks[id];
+      if (p !== undefined && p !== null) {
+        if (p === q.a) correct += 1; else wrongIds.push(id);
+      }
+    });
+    var total = qz.ids.length;
+
+    if (qz.mode === 'single') {
+      var back = state.singleReturn || 'wrong';
+      state.quiz = null;
+      state.view = back;
+      render();
+      window.scrollTo(0, 0);
+      return;
+    }
+    if (qz.mode === 'quick') {
+      store.set(KEY.quick, JSON.stringify({ date: todayStr(), done: true, correct: correct, total: total, ids: qz.ids.slice(), at: Date.now() }));
+    }
+    state.result = {
+      kind: qz.mode, certId: qz.certId, ids: qz.ids.slice(), picks: Object.assign({}, qz.picks),
+      correct: correct, total: total, wrongIds: wrongIds, elapsedSec: Math.round((Date.now() - qz.startedAt) / 1000),
+      back: qz.back, at: Date.now()
+    };
+    state.quiz = null;
+    state.view = 'result';
+    window.scrollTo(0, 0);
+    render();
+    Sound.submit();
+  }
+
+  function onPick(i) {
+    var qz = state.quiz; if (!qz) return;
+    var q = QB[qz.ids[qz.idx]];
+    if (!q) return;
+    if (qz.mode === 'mock') {
+      qz.picks[q.id] = i;
+      saveMock();
+      Sound.tap();
+      render();
+      return;
+    }
+    if (qz.locked[q.id]) return;
+    qz.picks[q.id] = i;
+    qz.locked[q.id] = true;
+    var ok = (i === q.a);
+    updatePrac(q.cert, ok);
+    if (!ok) recordWrong(q.id);
+    if (ok) Sound.correct(); else Sound.wrong();
+    render();
+    var fb = document.getElementById('fb');
+    if (fb && fb.scrollIntoView) {
+      setTimeout(function () { try { fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {} }, 50);
+    }
+  }
+
+  function quizNext() {
+    var qz = state.quiz; if (!qz) return;
+    if (qz.idx < qz.ids.length - 1) {
+      qz.idx += 1;
+      render();
+      window.scrollTo(0, 0);
+    } else {
+      finishImmediate();
+    }
+  }
+
+  function quizBack() {
+    var qz = state.quiz; if (!qz) return;
+    if (qz.mode === 'mock') {
+      openSheet('<h2>모의고사를 잠시 멈출까요?</h2>' +
+        '<p>지금까지 고른 답안과 남은 시간이 저장됩니다. 종목 화면에서 이어서 풀 수 있어요.</p>' +
+        '<div class="sheet-actions row"><button class="btn" data-action="sheet-close">계속 풀기</button>' +
+        '<button class="btn primary" data-action="mock-leave">저장하고 나가기</button></div>');
+    } else if (qz.mode === 'single') {
+      state.quiz = null;
+      state.view = state.singleReturn || 'wrong';
+      render();
+      window.scrollTo(0, 0);
+    } else {
+      openSheet('<h2>그만 풀까요?</h2>' +
+        '<p>지금까지 푼 문제의 정답·오답 기록은 이미 저장되었습니다.</p>' +
+        '<div class="sheet-actions row"><button class="btn" data-action="sheet-close">계속 풀기</button>' +
+        '<button class="btn primary" data-action="quiz-leave">나가기</button></div>');
+    }
+  }
+
+  function toggleFav(qid) {
+    var on = !isFav(qid);
+    if (on) store.set(KEY.fav(qid), '1'); else store.del(KEY.fav(qid));
+    Sound.bookmark();
+    render();
+    toast(on ? '즐겨찾기에 추가했어요' : '즐겨찾기에서 해제했어요');
+  }
+
+  function markMastered(qid) {
+    store.del(KEY.wrong(qid));
+    Sound.bookmark();
+    toast('완벽 숙지! 오답노트에서 제거했어요');
+    render();
+  }
+
+  /* ===================== 14. 시작 동작 ===================== */
+  function startPractice(certId, scope) {
+    var ids = QUESTIONS.filter(function (q) {
+      return q.cert === certId && (scope === 'all' || q.subject === scope);
+    }).map(function (q) { return q.id; });
+    if (!ids.length) { toast('문제가 없어요'); return; }
+    startQuiz({
+      mode: 'practice', certId: certId, ids: ids,
+      back: { view: 'cert', cert: certId },
+      label: scope === 'all' ? '연습 모드' : ('연습 · ' + subjectNameById(certId, scope))
+    });
+  }
+
+  function startReview(kind, certId, ids, back, allowMaster) {
+    if (!ids || !ids.length) { toast('복습할 문제가 없어요'); return; }
+    startQuiz({
+      mode: kind, certId: certId || null, ids: ids.slice(), back: back || { view: kind },
+      allowMaster: (kind === 'wrong') || !!allowMaster
+    });
+  }
+
+  function startSingle(qid, kind) {
+    var q = QB[qid]; if (!q) return;
+    state.singleReturn = kind;
+    startQuiz({
+      mode: 'single', certId: q.cert, ids: [qid], back: { view: kind },
+      allowMaster: kind === 'wrong',
+      label: MODE_LABEL.single
+    });
+  }
+
+  function quickIds() {
+    var rnd = seededRandom(hashStr('cert-cbt-' + todayStr()));
+    var picks = CERT_ORDER.map(function (cid) {
+      var pool = QUESTIONS.filter(function (q) { return q.cert === cid; });
+      return pool[Math.floor(rnd() * pool.length)].id;
+    });
+    var extraCert = CERT_ORDER[Math.floor(rnd() * CERT_ORDER.length)];
+    var extraPool = QUESTIONS.filter(function (q) { return q.cert === extraCert && picks.indexOf(q.id) < 0; });
+    var all = picks.concat([extraPool[Math.floor(rnd() * extraPool.length)].id]);
+    for (var i = all.length - 1; i > 0; i--) {
+      var j = Math.floor(rnd() * (i + 1));
+      var t = all[i]; all[i] = all[j]; all[j] = t;
+    }
+    return all;
+  }
+  function startQuick() {
+    var quick = store.json(KEY.quick, null);
+    var ids;
+    if (quick && quick.date === todayStr() && quick.ids && quick.ids.length === 5 && quick.ids.every(function (id) { return !!QB[id]; })) {
+      ids = quick.ids.slice();
+    } else {
+      ids = quickIds();
+    }
+    Sound.tap();
+    startQuiz({ mode: 'quick', certId: null, ids: ids, back: { view: 'home' }, label: MODE_LABEL.quick });
+  }
+
+  /* ===================== 15. 화면 이동 ===================== */
+  function goHome() {
+    stopTimer();
+    state.quiz = null;
+    state.result = null;
+    state.view = 'home';
+    render();
+    window.scrollTo(0, 0);
+  }
+  function openCert(id) {
+    if (!CERTS[id]) return;
+    stopTimer();
+    state.quiz = null;
+    state.cert = id;
+    state.view = 'cert';
+    render();
+    window.scrollTo(0, 0);
+  }
+  function openWrong() {
+    stopTimer();
+    state.quiz = null;
+    state.view = 'wrong';
+    render();
+    window.scrollTo(0, 0);
+  }
+  function openFav() {
+    stopTimer();
+    state.quiz = null;
+    state.view = 'fav';
+    render();
+    window.scrollTo(0, 0);
+  }
+  function goView(b) {
+    if (b && b.view === 'cert' && b.cert && CERTS[b.cert]) { openCert(b.cert); return; }
+    if (b && b.view === 'wrong') { openWrong(); return; }
+    if (b && b.view === 'fav') { openFav(); return; }
+    goHome();
+  }
+  function closeResult() {
+    var res = state.result;
+    if (!res) { goHome(); return; }
+    if (res.kind === 'mock') { openCert(res.certId); return; }
+    var b = res.back || { view: 'home' };
+    state.result = null;
+    goView(b);
+  }
+
+  /* ===================== 16. 시트들 ===================== */
+  function openPracticeSheet(certId) {
+    var c = CERTS[certId];
+    var btns = c.subjects.map(function (s) {
+      var n = QUESTIONS.filter(function (q) { return q.cert === certId && q.subject === s.id; }).length;
+      return '<button class="btn block" data-action="practice-start" data-cert="' + certId + '" data-scope="' + s.id + '">' + esc(s.name) + ' <small>' + n + '문제</small></button>';
+    }).join('');
+    openSheet('<h2>연습 모드 · 범위 선택</h2>' +
+      '<p>' + esc(c.name) + ' ' + esc(c.grade) + ' — 보기를 누르면 바로 채점되고 해설이 열려요.</p>' +
+      '<div class="sheet-actions">' +
+        '<button class="btn primary block" data-action="practice-start" data-cert="' + certId + '" data-scope="all">전체 20문제</button>' + btns +
+      '</div>');
+  }
+
+  function openNavSheet() {
+    var qz = state.quiz; if (!qz || qz.mode !== 'mock') return;
+    var cells = qz.ids.map(function (id, i) {
+      var p = qz.picks[id];
+      var done = p !== undefined && p !== null;
+      return '<button class="snum' + (done ? ' done' : '') + (i === qz.idx ? ' cur' : '') + '" data-action="nav-jump" data-i="' + i + '">' + (i + 1) + (isFav(id) ? '<span class="star">★</span>' : '') + '</button>';
+    }).join('');
+    var ans = qz.ids.filter(function (id) { return qz.picks[id] !== undefined && qz.picks[id] !== null; }).length;
+    openSheet('<h2>답안 카드</h2>' +
+      '<p>' + qz.ids.length + '문항 중 ' + ans + '문항 선택 · 번호를 누르면 그 문제로 이동합니다.</p>' +
+      '<div class="sheet-grid">' + cells + '</div>' +
+      '<div class="sheet-actions row" style="margin-top:16px"><button class="btn" data-action="sheet-close">계속 풀기</button>' +
+      '<button class="btn primary" data-action="mock-submit-confirm">제출하기</button></div>');
+  }
+
+  function openSubmitSheet() {
+    var qz = state.quiz; if (!qz || qz.mode !== 'mock') return;
+    var total = qz.ids.length;
+    var ans = qz.ids.filter(function (id) { return qz.picks[id] !== undefined && qz.picks[id] !== null; }).length;
+    var un = total - ans;
+    openSheet('<h2>모의고사를 제출할까요?</h2>' +
+      '<p>' + total + '문항 중 <b>' + ans + '문항</b>을 선택했어요. ' + (un ? ('아직 안 푼 문제가 ' + un + '문항 있어요.') : '모든 문제를 풀었어요.') +
+      '<br>제출하면 채점되고 답을 바꿀 수 없어요.</p>' +
+      '<div class="sheet-actions row"><button class="btn" data-action="sheet-close">계속 풀기</button>' +
+      '<button class="btn primary" data-action="mock-submit">제출하기</button></div>');
+  }
+
+  function openInfo() {
+    openSheet('<h2>앱 정보 · 학습 안내</h2>' +
+      '<p><b>4대 자격증 통합 CBT</b>는 컴퓨터활용능력(1·2급 필기), 한국사능력검정시험(심화), SQLD, 정보처리기사(필기)를 한 곳에서 연습하는 <b>비공식 학습 도구</b>입니다.</p>' +
+      '<p>수록된 80문제(종목당 20문제)는 대한상공회의소 · 국사편찬위원회 · 한국데이터산업진흥원 · 한국산업인력공단(Q-Net)이 공개한 <b>공식 출제기준과 시험 범위</b>를 바탕으로 직접 출제한 <b>오리지널 예상문제</b>이며 실제 기출문제가 아닙니다.</p>' +
+      '<p>· 모의고사는 실제 문항 수를 20문항으로 축약한 버전이며, 과목별 배점 비율과 합격·과락 규칙을 반영했습니다. 합격을 보장하지 않습니다.<br>' +
+      '· 시험 일정·과목·문항 수·합격 기준은 주관처의 최신 공고를 확인하세요.<br>' +
+      '· 학습 기록(최고점·오답노트·즐겨찾기·D-Day)은 이 기기의 localStorage(cbt.* 키)에만 저장됩니다.<br>' +
+      '· 광고·로그인·서버 없음, 외부 요청 0건, 지출 0원.</p>' +
+      '<p>예상 합격률은 최근 모의고사 점수(70%)와 연습 정답률(30%)을 합격선 60점과 비교해 환산한 <b>참고 지표</b>입니다.</p>' +
+      '<div class="sheet-actions"><button class="btn primary block" data-action="sheet-close">확인</button></div>');
+  }
+
+  function saveDday(certId) {
+    var inp = document.getElementById('ddayInput');
+    var v = inp ? inp.value : '';
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) { toast('날짜를 먼저 선택해 주세요'); return; }
+    store.set(KEY.dday(certId), v);
+    Sound.tap();
+    render();
+    toast('D-Day를 저장했어요 · ' + ddayLabel(calcDday(certId)));
+  }
+
+  /* ===================== 17. 성적표 PNG (1080×1350) ===================== */
+  function roundRect(g, x, y, w, h, r) {
+    g.beginPath();
+    g.moveTo(x + r, y);
+    g.arcTo(x + w, y, x + w, y + h, r);
+    g.arcTo(x + w, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r);
+    g.arcTo(x, y, x + w, y, r);
+    g.closePath();
+  }
+
+  function buildScorecard(res) {
+    var W = 1080, H = 1350;
+    var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    var g = cv.getContext('2d');
+    var cert = CERTS[res.certId];
+    var accent = res.pass ? '#0d7249' : '#ad231b';
+    var FF = '"Pretendard","Noto Sans KR","Apple SD Gothic Neo",sans-serif';
+    var FM = '"JetBrains Mono","Noto Sans Mono",monospace';
+
+    g.fillStyle = '#f6f2e7'; g.fillRect(0, 0, W, H);
+    g.strokeStyle = 'rgba(10,107,93,.07)'; g.lineWidth = 2;
+    for (var i = 0; i < 6; i++) { g.beginPath(); g.arc(1010, 1290, 70 + i * 48, 0, Math.PI * 2); g.stroke(); }
+
+    var grad = g.createLinearGradient(0, 0, W, 330);
+    grad.addColorStop(0, '#0a2233'); grad.addColorStop(0.55, '#0b3b3a'); grad.addColorStop(1, '#0a6b5d');
+    g.fillStyle = grad; g.fillRect(0, 0, W, 330);
+
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+    g.fillStyle = 'rgba(255,255,255,.80)'; g.font = '700 30px ' + FF;
+    g.fillText('4대 자격증 통합 CBT', 64, 88);
+    g.fillStyle = '#ffffff'; g.font = '800 66px ' + FF;
+    g.fillText('모의고사 성적표', 64, 176);
+    g.fillStyle = 'rgba(255,255,255,.80)'; g.font = '500 26px ' + FF;
+    g.fillText('공식 출제기준 기반 오리지널 예상문제 · 비공식 학습 도구', 64, 226);
+
+    var im = IMG[res.certId];
+    if (im && im.complete && im.naturalWidth > 0) {
+      try {
+        g.save(); roundRect(g, 860, 70, 156, 156, 36); g.clip(); g.drawImage(im, 860, 70, 156, 156); g.restore();
+        g.strokeStyle = 'rgba(255,255,255,.40)'; g.lineWidth = 3; roundRect(g, 860, 70, 156, 156, 36); g.stroke();
+      } catch (e) {}
+    }
+
+    roundRect(g, 56, 296, 968, 878, 42);
+    g.fillStyle = '#ffffff'; g.fill();
+    g.strokeStyle = '#e2dac6'; g.lineWidth = 3; g.stroke();
+    g.save(); roundRect(g, 56, 296, 968, 878, 42); g.clip();
+    g.fillStyle = cert.color; g.fillRect(56, 296, 968, 12);
+    g.restore();
+
+    g.fillStyle = '#15202b'; g.font = '800 46px ' + FF;
+    g.fillText(cert.name + ' ' + cert.grade, 100, 408);
+    var d = new Date(res.at || Date.now());
+    var dateStr = d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()) + ' · 실전 모의고사 · ' + cert.agency;
+    g.fillStyle = '#46586a'; g.font = '500 26px ' + FF;
+    g.fillText(dateStr, 100, 454);
+    g.strokeStyle = '#e6dfcd'; g.lineWidth = 2; g.setLineDash([10, 10]);
+    g.beginPath(); g.moveTo(100, 484); g.lineTo(980, 484); g.stroke(); g.setLineDash([]);
+
+    var scoreTxt = fmtScore(res.total);
+    g.fillStyle = '#15202b'; g.font = '900 160px ' + FF;
+    g.fillText(scoreTxt, 96, 686);
+    var sw = g.measureText(scoreTxt).width;
+    g.fillStyle = '#46586a'; g.font = '800 52px ' + FF;
+    g.fillText('점', 96 + sw + 14, 686);
+
+    g.fillStyle = '#46586a'; g.font = '600 27px ' + FF;
+    g.fillText('합격 기준 · ' + cert.passShort, 100, 742);
+
+    g.save();
+    g.translate(812, 632); g.rotate(-8 * Math.PI / 180);
+    var stampTxt = res.grade;
+    g.font = '900 76px ' + FF;
+    var tw = g.measureText(stampTxt).width;
+    var bw = tw + 76, bh = 128;
+    g.lineWidth = 9; g.strokeStyle = accent;
+    roundRect(g, -bw / 2, -bh / 2, bw, bh, 26); g.stroke();
+    g.fillStyle = accent; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(stampTxt, 0, 4);
+    g.restore();
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+
+    g.fillStyle = '#46586a'; g.font = '600 25px ' + FF;
+    g.fillText('맞힌 문항 ' + res.correct + ' / ' + res.totalQ + '   ·   소요 시간 ' + fmtTime(res.elapsedSec) + '   ·   미응답 ' + res.unanswered, 100, 792);
+
+    var y = 850;
+    res.subjects.forEach(function (s, idx) {
+      g.fillStyle = '#15202b'; g.font = '700 28px ' + FF;
+      g.fillText(s.name, 100, y);
+      g.textAlign = 'right';
+      g.fillStyle = s.isFail ? accent : '#15202b'; g.font = '800 28px ' + FF;
+      g.fillText(s.score + '점' + (s.isFail ? ' · 과락' : ''), 980, y);
+      g.textAlign = 'left';
+      roundRect(g, 100, y + 16, 880, 18, 9); g.fillStyle = '#ece5d4'; g.fill();
+      var w = Math.max(18, Math.min(880, 880 * Math.max(0, Math.min(100, s.pct)) / 100));
+      roundRect(g, 100, y + 16, w, 18, 9);
+      g.fillStyle = s.isFail ? accent : (idx === 0 ? cert.color : '#0a6b5d'); g.fill();
+      y += 78;
+    });
+
+    g.fillStyle = '#46586a'; g.font = '500 21px ' + FF;
+    g.fillText('본 성적표는 오리지널 예상문제 모의고사 결과이며 실제 기출·공식 성적이 아닙니다.', 64, 1240);
+    g.fillText('합격을 보장하지 않습니다. 시험 일정·과목·합격 기준은 주관처 공고를 확인하세요.', 64, 1274);
+    g.fillStyle = '#7b8a99'; g.font = '500 20px ' + FM;
+    g.textAlign = 'right'; g.fillText('CERT-CBT · ' + todayStr().replace(/-/g, ''), 1016, 1316); g.textAlign = 'left';
+    return cv;
+  }
+
+  function saveCard() {
+    var res = state.result;
+    if (!res || res.kind !== 'mock') return;
+    var cv;
+    try { cv = buildScorecard(res); } catch (e) { toast('성적표를 만들지 못했어요'); return; }
+    var fname = '모의고사-성적표-' + CERTS[res.certId].short + '-' + todayStr().replace(/-/g, '') + '.png';
+    var done = function (blob) {
+      if (!blob) { toast('성적표 생성에 실패했어요'); return; }
+      closeSheet();
+      if (state.cardURL) { try { URL.revokeObjectURL(state.cardURL); } catch (e) {} }
+      var url = URL.createObjectURL(blob);
+      state.cardURL = url;
+      var a = document.createElement('a');
+      a.href = url; a.download = fname;
+      document.body.appendChild(a);
+      try { a.click(); } catch (e) {}
+      a.remove();
+      window.__CBT.lastCard = { w: cv.width, h: cv.height, name: fname, size: blob.size };
+      openSheet('<h2>성적표 PNG 준비 완료</h2>' +
+        '<p>1080×1350 PNG를 저장했어요. 저장되지 않았다면 아래 이미지를 길게 눌러 저장하세요.</p>' +
+        '<img class="card-preview" src="' + url + '" alt="모의고사 성적표 미리보기">' +
+        '<div class="sheet-actions"><a class="btn primary block" href="' + url + '" download="' + fname + '">다시 저장</a>' +
+        '<button class="btn block" data-action="sheet-close">닫기</button></div>');
+    };
+    try {
+      if (cv.toBlob) cv.toBlob(done, 'image/png');
+      else { var dataUrl = cv.toDataURL('image/png'); done(dataURLtoBlob(dataUrl)); }
+    } catch (e) { toast('성적표 저장에 실패했어요'); }
+  }
+  function dataURLtoBlob(dataUrl) {
+    var parts = dataUrl.split(',');
+    var bin = atob(parts[1]);
+    var arr = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return new Blob([arr], { type: 'image/png' });
+  }
+
+  /* ===================== 18. 액션 ===================== */
+  function act(name, el) {
+    var ds = el.dataset;
+    switch (name) {
+      case 'tab':
+        if (ds.tab === 'wrong') openWrong();
+        else if (ds.tab === 'fav') openFav();
+        else goHome();
+        break;
+      case 'open-cert': Sound.tap(); openCert(ds.cert); break;
+      case 'cert-back': goHome(); break;
+      case 'quick-start': startQuick(); break;
+      case 'toggle-mute': {
+        var m = !Sound.isMuted();
+        Sound.setMuted(m);
+        updateMuteUI();
+        if (!m) Sound.tap();
+        toast(m ? '효과음을 껐어요' : '효과음을 켰어요');
+        break;
+      }
+      case 'open-info': openInfo(); break;
+      case 'sheet-close': closeSheet(); break;
+      case 'dday-save': saveDday(ds.cert); break;
+      case 'dday-clear': store.del(KEY.dday(ds.cert)); Sound.tap(); render(); toast('D-Day를 해제했어요'); break;
+      case 'practice-sheet': openPracticeSheet(ds.cert); break;
+      case 'practice-start': closeSheet(); startPractice(ds.cert, ds.scope); break;
+      case 'mock-start': onMockStart(ds.cert); break;
+      case 'mock-resume': {
+        var saved = store.json(KEY.mock(ds.cert), null);
+        closeSheet();
+        if (saved) startMock(ds.cert, saved); else startMock(ds.cert);
+        break;
+      }
+      case 'mock-restart': closeSheet(); clearMock(ds.cert); startMock(ds.cert); break;
+      case 'mock-leave': closeSheet(); leaveMock(); break;
+      case 'quiz-leave': {
+        var qzq = state.quiz;
+        closeSheet();
+        state.quiz = null;
+        goView(qzq ? qzq.back : { view: 'home' });
+        break;
+      }
+      case 'quiz-back': quizBack(); break;
+      case 'pick': onPick(Number(ds.i)); break;
+      case 'quiz-next': quizNext(); break;
+      case 'toggle-fav': toggleFav(ds.qid); break;
+      case 'mastered': markMastered(ds.qid); break;
+      case 'mock-prev': {
+        var qzp = state.quiz;
+        if (qzp && qzp.idx > 0) { qzp.idx -= 1; saveMock(); render(); window.scrollTo(0, 0); }
+        break;
+      }
+      case 'mock-next': {
+        var qzn = state.quiz;
+        if (qzn && qzn.idx < qzn.ids.length - 1) { qzn.idx += 1; saveMock(); render(); window.scrollTo(0, 0); }
+        break;
+      }
+      case 'open-nav': openNavSheet(); break;
+      case 'nav-jump': {
+        var qzj = state.quiz;
+        var ji = Number(ds.i);
+        if (qzj && ji >= 0 && ji < qzj.ids.length) {
+          qzj.idx = ji; saveMock(); closeSheet(); render(); window.scrollTo(0, 0);
+        }
+        break;
+      }
+      case 'mock-submit-confirm': openSubmitSheet(); break;
+      case 'mock-submit': closeSheet(); submitMock(false); break;
+      case 'save-card': saveCard(); break;
+      case 'retry-wrong': {
+        var res = state.result;
+        if (res && res.wrongIds && res.wrongIds.length) {
+          var back = res.certId ? { view: 'cert', cert: res.certId } : { view: 'home' };
+          startReview('wrong', res.certId || null, res.wrongIds, back);
+        }
+        break;
+      }
+      case 'retry-mock': {
+        var cid = state.result && state.result.certId;
+        if (cid) { clearMock(cid); startMock(cid); }
+        break;
+      }
+      case 'go-cert-detail': openCert((state.result && state.result.certId) || 'comhwal'); break;
+      case 'result-close': closeResult(); break;
+      case 'wrong-filter': state.wrongFilter = ds.f; render(); break;
+      case 'fav-filter': state.favFilter = ds.f; render(); break;
+      case 'wrong-review-filtered': {
+        var fw = ds.f === 'all' ? null : ds.f;
+        startReview('wrong', fw, getWrongIds(fw), { view: 'wrong' });
+        break;
+      }
+      case 'fav-review-filtered': {
+        var ff = ds.f === 'all' ? null : ds.f;
+        startReview('fav', ff, getFavIds(ff), { view: 'fav' });
+        break;
+      }
+      case 'wrong-review-cert':
+        startReview('wrong', ds.cert, getWrongIds(ds.cert), { view: 'cert', cert: ds.cert });
+        break;
+      case 'fav-review-cert':
+        startReview('fav', ds.cert, getFavIds(ds.cert), { view: 'cert', cert: ds.cert });
+        break;
+      case 'open-wrong-item': startSingle(ds.qid, 'wrong'); break;
+      case 'open-fav-item': startSingle(ds.qid, 'fav'); break;
+      case 'remove-wrong':
+        store.del(KEY.wrong(ds.qid)); Sound.bookmark(); toast('완벽 숙지! 오답노트에서 제거했어요'); render(); break;
+      case 'remove-fav':
+        store.del(KEY.fav(ds.qid)); Sound.tap(); toast('즐겨찾기에서 해제했어요'); render(); break;
+    }
+  }
+
+  /* ===================== 19. 초기화 ===================== */
+  function init() {
+    CERT_ORDER.forEach(function (id) {
+      var im = new Image();
+      im.src = CERTS[id].emblem;
+      IMG[id] = im;
+    });
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (t && t.id === 'sheetBackdrop') { closeSheet(); return; }
+      var el = t && t.closest ? t.closest('[data-action]') : null;
+      if (!el) return;
+      if (el.disabled) return;
+      act(el.dataset.action, el);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && state.sheet) closeSheet();
+    });
+    window.addEventListener('pagehide', saveMock);
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden') saveMock();
+    });
+    state.view = 'home';
+    render();
+  }
+
+  /* 테스트·검증용 훅 (읽기 전용) */
+  window.__CBT = {
+    QUESTIONS: QUESTIONS, QB: QB, CERTS: CERTS, CERT_ORDER: CERT_ORDER,
+    state: state, computeResult: computeResult, todayStr: todayStr,
+    getWrongIds: getWrongIds, getFavIds: getFavIds, predictPass: predictPass,
+    calcDday: calcDday, quickIds: quickIds, buildScorecard: buildScorecard,
+    lastCard: null
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
