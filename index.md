@@ -11,7 +11,21 @@ list_title: 글
 - **롤퀘스트 창업 도전기** — 설문으로 가설을 바꾸고, 작은 서비스를 만들고, 다시 검증하는 과정
 - **AI 활용 및 자동화** — 여러 AI에게 일을 나눠 맡기며 해 본 것과 실제로 부딪힌 문제
 - **나의 소개 및 커리어** — 설계·견적 현장에서 IT 창업까지의 기록
+- **사이트 운영 기록** — 애드센스 검토 대응, 개인정보처리방침·문의·사이트맵 등 사이트를 점검하고 고친 기록
 - [대표 포트폴리오 보기]({{ '/portfolio.html' | relative_url }}) · [카테고리별로 읽기]({{ '/categories.html' | relative_url }})
+
+## 실전 제작기 8편
+
+실제로 만들고 배포하고 검증한 기록만 모았습니다. 표·실측 수치·공식 링크를 함께 담았습니다.
+
+- [설문 뒤 롤퀘스트는 이렇게 바뀌었다: LCU 연동, Riot 포털 승인, 45.5 BXP 기준 통일까지](/posts/2026-12-31-rollquest-pivot-development/)
+- [OP.GG MCP를 분석해 RollQuest MCP를 만든 기록: stdio 도구 6개, vitest 66/66](/posts/2026-12-31-rollquest-mcp-stdio-server/)
+- [2027 실수령 급여표 미니앱을 만들며 확인한 4대보험 요율과 계산 검증 19건](/posts/2026-12-31-salary-2027-miniapp/)
+- [부모님 갤럭시 정리용 「엄마폰 정리 도우미」를 인터넷 권한 없이 만든 이유](/posts/2026-12-31-mom-phone-cleaner-android/)
+- [웹툰·웹소설 감상 관리 「이어봄」을 네 개 플랫폼에 올리며 부딪힌 제약들](/posts/2027-01-01-ieobom-multiplatform-release/)
+- [ChatGPT·Codex·Claude를 한 워크플로로 묶은 운영기: 역할표와 원장으로 중복을 줄인 방법](/posts/2027-01-01-multi-ai-workflow-operations/)
+- [도면·물량·견적을 대조하던 일을 IT 업무 자동화로 바꾼 이유와 남은 숙제](/posts/2027-01-01-field-experience-to-it-automation/)
+- [AdSense '가치가 별로 없는 콘텐츠' 반려를 받고 점검한 체크리스트](/posts/2027-01-01-adsense-low-value-content-checklist/)
 
 ## 무료로 만든 도구
 
