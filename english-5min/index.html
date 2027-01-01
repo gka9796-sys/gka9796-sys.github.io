@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<title>영어 하루 5분 — 상황별 회화·복습 잔디</title>
+
+<meta name="description" content="여행·카페·공항·직장·일상 상황별 영어 문장 50선을 카드 플립으로 외우고, 발음 듣기와 15주 학습 잔디로 복습하는 무료 영어 회화 앱. 기록은 기기에만 저장되고 광고·결제·외부 전송이 없어요.">
+<meta property="og:title" content="영어 하루 5분 — 상황별 회화·복습 잔디">
+<meta property="og:description" content="여행·카페·공항·직장·일상 영어 문장 50선 카드 플립, 발음 듣기, 15주 학습 잔디. 무료 · 광고 없음 · 기기에만 저장.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gka9796-sys.github.io/english-5min/">
+<meta property="og:image" content="https://gka9796-sys.github.io/english-5min/preview-640x360.png">
+<meta property="og:image:width" content="640">
+<meta property="og:image:height" content="360">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-512.png">
+
+<style>
+  :root {
+    color-scheme: light dark;
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F3F4F6;
+    --text: #111214;
+    --quiet: #6B7078;
+    --faint: #9AA0A8;
+    --key: #000000;
+    --on-key: #FFFFFF;
+    --focus: #111214;
+    --red: #B42318;
+    --red-bg: #FDE7E5;
+    --amber: #8A4B08;
+    --amber-bg: #FCEFD0;
+    --green: #15683A;
+    --green-bg: #DCF3E3;
+    --heat0: #EDEFF2;
+    --heat1: #CBEAD4;
+    --heat2: #7CCB97;
+    --heat3: #2F8F5B;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgb(255 255 255 / .07);
+      --text: #F4F5F7;
+      --quiet: #B6BAC4;
+      --faint: #7E8490;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --focus: #F4F5F7;
+      --red: #FFB0A8;
+      --red-bg: rgb(255 92 80 / .18);
+      --amber: #FFD27A;
+      --amber-bg: rgb(255 190 60 / .16);
+      --green: #7EE2A8;
+      --green-bg: rgb(70 210 130 / .15);
+      --heat0: rgb(255 255 255 / .08);
+      --heat1: #1E4D33;
+      --heat2: #2E8455;
+      --heat3: #6AD79A;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    font-size: 15px;
+    line-height: 1.45;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+  }
+  h1, h2, h3, p, ul, ol { margin: 0; }
+  button { font: inherit; color: inherit; border: 0; background: none; padding: 0; margin: 0; cursor: pointer; }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .glyph { width: 20px; height: 20px; flex: none; }
+
+  #app {
+    max-width: 580px;
+    margin: 0 auto;
+    padding: 14px 16px calc(28px + env(safe-area-inset-bottom));
+  }
+  .top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin: 2px 2px 12px; }
+  .top h1 { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
+  .top-sub { margin-top: 3px; font-size: 13px; color: var(--quiet); line-height: 1.3; }
+
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .main, .side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; align-content: start; }
+  .card { background: var(--card); border-radius: 20px; padding: 16px; min-width: 0; }
+  .sec-title { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; }
+
+  /* category chips */
+  .cat-wrap { min-width: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .cat-chips { flex-wrap: nowrap; overflow-x: auto; padding: 1px 1px 3px; margin: -1px -1px 0; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .cat-chips::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: none; min-height: 44px; padding: 0 14px; border-radius: 999px;
+    background: var(--card); color: var(--text); font-size: 13.5px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+    transition: transform 120ms ease-out, background-color 160ms ease-out, color 160ms ease-out;
+  }
+  .chip:active { transform: scale(.97); }
+  .chip[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+  .chip .cnt { font-size: 11px; font-weight: 700; opacity: .62; }
+
+  /* deck */
+  .deck { padding: 14px 16px 16px; }
+  .deck-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; margin-bottom: 10px; }
+  .deck-cat { font-size: 14px; font-weight: 800; letter-spacing: -0.01em; }
+  .deck-badge { display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border-radius: 999px; font-size: 12px; font-weight: 700; line-height: 1; white-space: nowrap; }
+  .deck-badge.known { background: var(--green-bg); color: var(--green); }
+  .deck-badge.review { background: var(--amber-bg); color: var(--amber); }
+  .deck-badge.new { background: var(--fill); color: var(--quiet); }
+
+  .flash { position: relative; display: block; width: 100%; height: 286px; perspective: 1200px; border-radius: 16px; text-align: center; }
+  .flash:active .flash-inner { transform: scale(.985); }
+  .flash.flipped:active .flash-inner { transform: rotateY(180deg) scale(.985); }
+  .flash-inner { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 280ms ease-out; }
+  .flash.flipped .flash-inner { transform: rotateY(180deg); }
+  .flash-face {
+    position: absolute; inset: 0; border-radius: 16px; background: var(--fill);
+    -webkit-backface-visibility: hidden; backface-visibility: hidden;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 10px; padding: 22px 18px; overflow: hidden;
+  }
+  .flash-back { transform: rotateY(180deg); }
+  .flash-label { font-size: 12px; font-weight: 700; color: var(--quiet); line-height: 1.2; }
+  .flash-en { font-size: 25px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.3; text-wrap: balance; color: var(--text); }
+  .flash-hint { display: inline-flex; align-items: center; gap: 5px; margin-top: 2px; font-size: 12px; font-weight: 600; color: var(--quiet); }
+  .flash-hint .glyph { width: 15px; height: 15px; }
+  .flash-ko { font-size: 21px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.38; text-wrap: balance; }
+  .flash-en-sub { font-size: 13px; font-weight: 600; color: var(--quiet); line-height: 1.4; }
+  .flash-tip { max-width: 100%; padding: 7px 11px; border-radius: 10px; background: var(--card); font-size: 12.5px; color: var(--quiet); line-height: 1.45; }
+
+  .deck-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
+  .speak-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 46px; padding: 0 16px; border-radius: 999px;
+    background: var(--fill); color: var(--text); font-size: 13.5px; font-weight: 700;
+    transition: transform 120ms ease-out;
+  }
+  .speak-btn:active { transform: scale(.97); }
+  .speak-btn.speaking { background: var(--key); color: var(--on-key); }
+  .deck-nav { display: flex; align-items: center; gap: 6px; }
+  .round-btn {
+    width: 44px; height: 44px; border-radius: 999px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--fill); color: var(--text); transition: transform 120ms ease-out;
+  }
+  .round-btn:active { transform: scale(.94); }
+  .deck-idx { min-width: 52px; text-align: center; font-size: 13px; font-weight: 700; color: var(--quiet); }
+
+  .rate-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+  .rate-btn {
+    min-height: 50px; border-radius: 14px; font-size: 15px; font-weight: 800; letter-spacing: -0.01em;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: transform 120ms ease-out, background-color 160ms ease-out;
+  }
+  .rate-btn:active { transform: scale(.97); }
+  .rate-btn.again { background: var(--fill); color: var(--text); }
+  .rate-btn.known { background: var(--key); color: var(--on-key); }
+  .deck-note { margin-top: 10px; text-align: center; font-size: 12.5px; color: var(--quiet); line-height: 1.4; }
+  .deck-note b { color: var(--text); font-weight: 700; }
+
+  /* stats */
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .stat { background: var(--fill); border-radius: 12px; padding: 11px 10px 10px; min-width: 0; }
+  .stat-label { font-size: 11.5px; font-weight: 600; color: var(--quiet); line-height: 1.3; }
+  .stat-value { margin-top: 4px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+  .stat-unit { font-size: 12px; font-weight: 600; color: var(--quiet); letter-spacing: 0; }
+  .goal-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
+  .goal-label { font-size: 12.5px; font-weight: 600; color: var(--quiet); white-space: nowrap; }
+  .goal-chips { display: flex; gap: 6px; }
+  .goal-chips .chip { background: var(--fill); padding: 0 12px; font-size: 13px; }
+  .goal-chips .chip[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+
+  /* heatmap */
+  .heat-card { padding: 16px 16px 14px; }
+  .heat-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .heat-sub { font-size: 12px; color: var(--quiet); }
+  .heat-months { display: grid; grid-template-columns: repeat(15, 16px); gap: 3px; height: 14px; margin-bottom: 4px; }
+  .heat-months span { font-size: 10.5px; font-weight: 600; color: var(--quiet); line-height: 14px; white-space: nowrap; }
+  .heat-grid { display: grid; grid-template-rows: repeat(7, 16px); grid-auto-flow: column; grid-auto-columns: 16px; gap: 3px; }
+  .hcell { display: block; width: 16px; height: 16px; border-radius: 4px; background: var(--heat0); }
+  .hcell.l1 { background: var(--heat1); }
+  .hcell.l2 { background: var(--heat2); }
+  .hcell.l3 { background: var(--heat3); }
+  .hcell.future { background: transparent; }
+  .heat-legend { display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin-top: 10px; font-size: 11px; color: var(--quiet); }
+  .heat-legend .hcell { width: 12px; height: 12px; border-radius: 3px; }
+  .heat-legend span { margin: 0 2px; }
+  .heat-foot { margin-top: 8px; font-size: 12.5px; color: var(--quiet); line-height: 1.4; }
+  .heat-foot b { color: var(--text); font-weight: 700; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); z-index: 40;
+    transform: translateX(-50%) translateY(12px);
+    background: var(--text); color: var(--ground);
+    padding: 11px 16px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    opacity: 0; pointer-events: none; max-width: calc(100vw - 32px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    transition: opacity 160ms ease-out, transform 160ms ease-out;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (min-width: 820px) {
+    #app { max-width: 900px; padding-top: 22px; }
+    .layout { grid-template-columns: minmax(0, 1fr) 332px; gap: 14px; align-items: start; }
+    .top { margin-bottom: 14px; }
+    .flash { height: 300px; }
+  }
+  @media (max-width: 359px) {
+    #app { padding-left: 12px; padding-right: 12px; }
+    .card { padding: 14px; }
+    .deck { padding-left: 12px; padding-right: 12px; }
+    .flash { height: 300px; }
+    .flash-en { font-size: 22px; }
+    .flash-ko { font-size: 19px; }
+    .stat-value { font-size: 21px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="glyph-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18.2 6.5a7.6 7.6 0 0 1 0 11"/></symbol>
+  <symbol id="glyph-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="glyph-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="glyph-repeat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5"/><path d="M20 4v4.5h-4.5"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.5"/><path d="M4 20v-4.5h4.5"/></symbol>
+</svg>
+
+<div id="app">
+  <header class="top">
+    <div>
+      <h1>영어 하루 5분</h1>
+      <p class="top-sub" id="topSub">오늘 0/5 문장 · 연속 0일</p>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div class="main">
+      <div class="cat-wrap" aria-label="상황 선택">
+        <div class="chips cat-chips" id="catChips" role="group" aria-label="상황별 회화 고르기">
+          <button type="button" class="chip" id="cat-travel" data-cat="travel" aria-pressed="true">여행 <span class="cnt" id="cc-travel">0/10</span></button>
+          <button type="button" class="chip" id="cat-cafe" data-cat="cafe" aria-pressed="false">카페 <span class="cnt" id="cc-cafe">0/10</span></button>
+          <button type="button" class="chip" id="cat-airport" data-cat="airport" aria-pressed="false">공항 <span class="cnt" id="cc-airport">0/10</span></button>
+          <button type="button" class="chip" id="cat-work" data-cat="work" aria-pressed="false">직장 <span class="cnt" id="cc-work">0/10</span></button>
+          <button type="button" class="chip" id="cat-daily" data-cat="daily" aria-pressed="false">일상 <span class="cnt" id="cc-daily">0/10</span></button>
+        </div>
+      </div>
+
+      <section class="card deck" aria-label="오늘의 회화 카드">
+        <div class="deck-meta">
+          <span class="deck-cat" id="deckCat">여행</span>
+          <span class="deck-badge new" id="deckBadge">새 문장</span>
+        </div>
+        <button type="button" class="flash" id="flashCard" aria-pressed="false" aria-label="카드를 눌러 뜻 보기">
+          <span class="flash-inner">
+            <span class="flash-face flash-front">
+              <span class="flash-label">영어 문장</span>
+              <span class="flash-en" id="flashEn"></span>
+              <span class="flash-hint"><svg class="glyph" aria-hidden="true"><use href="#glyph-repeat"></use></svg>카드를 눌러 뜻 보기</span>
+            </span>
+            <span class="flash-face flash-back">
+              <span class="flash-label">뜻</span>
+              <span class="flash-ko" id="flashKo"></span>
+              <span class="flash-en-sub" id="flashEnSub"></span>
+              <span class="flash-tip" id="flashTip"></span>
+            </span>
+          </span>
+        </button>
+        <div class="deck-actions">
+          <button type="button" class="speak-btn" id="speakBtn"><svg class="glyph" aria-hidden="true"><use href="#glyph-volume"></use></svg><span id="speakLabel">발음 듣기</span></button>
+          <div class="deck-nav">
+            <button type="button" class="round-btn" id="prevBtn" aria-label="이전 문장"><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg></button>
+            <span class="deck-idx" id="deckIdx">1 / 10</span>
+            <button type="button" class="round-btn" id="nextBtn" aria-label="다음 문장"><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></button>
+          </div>
+        </div>
+        <div class="rate-row">
+          <button type="button" class="rate-btn again" id="againBtn">다시 볼래요</button>
+          <button type="button" class="rate-btn known" id="knownBtn">외웠어요</button>
+        </div>
+        <p class="deck-note" id="deckNote">오늘 5문장을 외우면 목표 달성!</p>
+      </section>
+    </div>
+
+    <div class="side">
+      <section class="card stats-card" aria-label="학습 현황">
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-label">오늘 외운 문장</div>
+            <div class="stat-value"><span id="stToday">0</span><span class="stat-unit">/ <span id="stGoal">5</span></span></div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">연속 학습</div>
+            <div class="stat-value"><span id="stStreak">0</span><span class="stat-unit">일</span></div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">외운 문장</div>
+            <div class="stat-value"><span id="stKnown">0</span><span class="stat-unit">/ 50</span></div>
+          </div>
+        </div>
+        <div class="goal-row">
+          <span class="goal-label" id="goalLabel">하루 목표</span>
+          <div class="goal-chips" id="goalChips" role="group" aria-labelledby="goalLabel">
+            <button type="button" class="chip" data-goal="3" aria-pressed="false">3문장</button>
+            <button type="button" class="chip" data-goal="5" aria-pressed="true">5문장</button>
+            <button type="button" class="chip" data-goal="10" aria-pressed="false">10문장</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card heat-card" aria-labelledby="heatTitle">
+        <div class="heat-head">
+          <h2 class="sec-title" id="heatTitle">학습 잔디</h2>
+          <span class="heat-sub">최근 15주</span>
+        </div>
+        <div class="heat-months" id="heatMonths" aria-hidden="true"></div>
+        <div class="heat-grid" id="heatGrid" role="img" aria-label="최근 15주 동안의 날짜별 학습 기록"></div>
+        <div class="heat-legend" aria-hidden="true">
+          <span>적음</span><i class="hcell l0"></i><i class="hcell l1"></i><i class="hcell l2"></i><i class="hcell l3"></i><span>많음</span>
+        </div>
+        <p class="heat-foot" id="heatFoot"></p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var LS = window.localStorage;
+  var CARD_PREFIX = 'eng.card.';
+  var DAY_PREFIX = 'eng.day.';
+  var GOAL_KEY = 'eng.goal.v1';
+  var WD = ['일', '월', '화', '수', '목', '금', '토'];
+
+  var CATS = [
+    { id: 'travel', name: '여행' },
+    { id: 'cafe', name: '카페' },
+    { id: 'airport', name: '공항' },
+    { id: 'work', name: '직장' },
+    { id: 'daily', name: '일상' }
+  ];
+
+  var PHRASES = [
+    { id: 't1', cat: 'travel', en: 'Where is the ticket machine?', ko: '표 발매기는 어디에 있나요?', tip: 'Where is ~? 로 장소를 물어요.' },
+    { id: 't2', cat: 'travel', en: 'Could you take a picture of us?', ko: '저희 사진 좀 찍어 주시겠어요?', tip: 'Could you ~? 는 정중한 부탁 표현이에요.' },
+    { id: 't3', cat: 'travel', en: 'How much is this?', ko: '이거 얼마예요?', tip: '' },
+    { id: 't4', cat: 'travel', en: 'Is there a pharmacy nearby?', ko: '근처에 약국이 있나요?', tip: 'Is there ~ nearby? 로 주변 시설을 물어요.' },
+    { id: 't5', cat: 'travel', en: 'We\u2019d like a table for two.', ko: '두 명 자리 부탁드려요.', tip: 'We\u2019d like ~ 는 \u2018~을 원해요\u2019의 공손한 표현이에요.' },
+    { id: 't6', cat: 'travel', en: 'Do you have a map of the city?', ko: '시내 지도 있나요?', tip: '' },
+    { id: 't7', cat: 'travel', en: 'I think I\u2019m lost.', ko: '길을 잃은 것 같아요.', tip: 'I think ~ 로 생각을 부드럽게 말해요.' },
+    { id: 't8', cat: 'travel', en: 'Can I get a receipt?', ko: '영수증 받을 수 있을까요?', tip: '' },
+    { id: 't9', cat: 'travel', en: 'What time does it close?', ko: '몇 시에 문을 닫아요?', tip: '' },
+    { id: 't10', cat: 'travel', en: 'Is it within walking distance?', ko: '걸어갈 수 있는 거리인가요?', tip: '' },
+
+    { id: 'c1', cat: 'cafe', en: 'Can I get an iced Americano, please?', ko: '아이스 아메리카노 한 잔 주세요.', tip: 'Can I get ~, please? 는 주문할 때 가장 많이 쓰는 문장이에요.' },
+    { id: 'c2', cat: 'cafe', en: 'For here or to go?', ko: '매장에서 드시나요, 포장인가요?', tip: '점원이 묻는 말이에요. \u2018For here, please.\u2019 또는 \u2018To go, please.\u2019로 답해요.' },
+    { id: 'c3', cat: 'cafe', en: 'Could I get that with oat milk?', ko: '귀리 우유로 바꿔 주실 수 있나요?', tip: 'with ~ 를 붙이면 원하는 옵션을 말할 수 있어요.' },
+    { id: 'c4', cat: 'cafe', en: 'Less sweet, please.', ko: '덜 달게 해 주세요.', tip: '' },
+    { id: 'c5', cat: 'cafe', en: 'What\u2019s your most popular drink?', ko: '가장 인기 있는 음료가 뭐예요?', tip: '' },
+    { id: 'c6', cat: 'cafe', en: 'Can I have a large size?', ko: '라지 사이즈로 주세요.', tip: '' },
+    { id: 'c7', cat: 'cafe', en: 'No ice, please.', ko: '얼음은 빼 주세요.', tip: '' },
+    { id: 'c8', cat: 'cafe', en: 'Could I get a refill?', ko: '리필 받을 수 있나요?', tip: '' },
+    { id: 'c9', cat: 'cafe', en: 'Is this seat taken?', ko: '이 자리 주인 있나요?', tip: '' },
+    { id: 'c10', cat: 'cafe', en: 'Can I pay by card?', ko: '카드로 결제할 수 있나요?', tip: 'by card / in cash 로 결제 수단을 말해요.' },
+
+    { id: 'a1', cat: 'airport', en: 'Where is the check-in counter?', ko: '체크인 카운터가 어디에 있나요?', tip: '' },
+    { id: 'a2', cat: 'airport', en: 'I\u2019d like a window seat, please.', ko: '창가 좌석으로 주세요.', tip: 'I\u2019d like ~ 는 \u2018~로 주세요\u2019의 정중한 표현이에요.' },
+    { id: 'a3', cat: 'airport', en: 'How many bags can I check?', ko: '짐은 몇 개까지 부칠 수 있나요?', tip: '' },
+    { id: 'a4', cat: 'airport', en: 'Is the flight on time?', ko: '비행기가 제시간에 출발하나요?', tip: '' },
+    { id: 'a5', cat: 'airport', en: 'Where is the gate for this flight?', ko: '이 항공편 탑승구가 어디예요?', tip: '' },
+    { id: 'a6', cat: 'airport', en: 'I have a connecting flight.', ko: '환승 항공편이 있어요.', tip: '' },
+    { id: 'a7', cat: 'airport', en: 'My luggage hasn\u2019t arrived.', ko: '제 짐이 아직 안 나왔어요.', tip: '' },
+    { id: 'a8', cat: 'airport', en: 'Do I need to go through security again?', ko: '보안 검색을 다시 받아야 하나요?', tip: '' },
+    { id: 'a9', cat: 'airport', en: 'Could I have an aisle seat?', ko: '통로 쪽 좌석으로 주실 수 있나요?', tip: 'aisle 는 \u2018아일\u2019로 읽어요. window seat의 반대말이에요.' },
+    { id: 'a10', cat: 'airport', en: 'How long is the layover?', ko: '환승 대기 시간이 얼마나 되나요?', tip: '' },
+
+    { id: 'w1', cat: 'work', en: 'Could you send me the file by email?', ko: '그 파일 이메일로 보내 주실 수 있나요?', tip: '' },
+    { id: 'w2', cat: 'work', en: 'Let\u2019s schedule a meeting for Friday.', ko: '금요일로 회의 일정을 잡아요.', tip: 'Let\u2019s + 동사원형으로 제안해요.' },
+    { id: 'w3', cat: 'work', en: 'I\u2019ll get back to you by tomorrow.', ko: '내일까지 다시 연락드릴게요.', tip: 'get back to ~ 는 \u2018다시 연락하다\u2019라는 뜻이에요.' },
+    { id: 'w4', cat: 'work', en: 'Sorry, I\u2019m running a little late.', ko: '죄송하지만 조금 늦을 것 같아요.', tip: '' },
+    { id: 'w5', cat: 'work', en: 'Could you walk me through it?', ko: '조금 더 자세히 설명해 주실 수 있나요?', tip: 'walk someone through ~ 는 \u2018차근차근 설명하다\u2019예요.' },
+    { id: 'w6', cat: 'work', en: 'I\u2019m working on it right now.', ko: '지금 작업하고 있습니다.', tip: '' },
+    { id: 'w7', cat: 'work', en: 'Can we move the deadline?', ko: '마감일을 조정할 수 있을까요?', tip: '' },
+    { id: 'w8', cat: 'work', en: 'I have a question about the report.', ko: '보고서 관련해서 질문이 있어요.', tip: '' },
+    { id: 'w9', cat: 'work', en: 'Thanks for your quick reply.', ko: '빠른 회신 감사합니다.', tip: '' },
+    { id: 'w10', cat: 'work', en: 'Let me summarize the key points.', ko: '핵심 사항을 정리해 드릴게요.', tip: '' },
+
+    { id: 'd1', cat: 'daily', en: 'Nice to meet you. I\u2019m Mina.', ko: '만나서 반가워요. 저는 미나예요.', tip: '' },
+    { id: 'd2', cat: 'daily', en: 'How have you been?', ko: '그동안 어떻게 지내셨어요?', tip: '' },
+    { id: 'd3', cat: 'daily', en: 'Could you say that again, please?', ko: '다시 한번 말씀해 주시겠어요?', tip: '' },
+    { id: 'd4', cat: 'daily', en: 'I\u2019m not sure I follow.', ko: '잘 이해가 안 돼요.', tip: '상대 말이 이해되지 않을 때 부드럽게 되물을 수 있어요.' },
+    { id: 'd5', cat: 'daily', en: 'That sounds great.', ko: '정말 좋네요.', tip: '' },
+    { id: 'd6', cat: 'daily', en: 'Let me think about it.', ko: '생각 좀 해 볼게요.', tip: '' },
+    { id: 'd7', cat: 'daily', en: 'Can I borrow your charger?', ko: '충전기 좀 빌릴 수 있을까요?', tip: '' },
+    { id: 'd8', cat: 'daily', en: 'I\u2019ll text you later.', ko: '이따가 문자할게요.', tip: '' },
+    { id: 'd9', cat: 'daily', en: 'What do you do for fun?', ko: '취미가 뭐예요?', tip: '' },
+    { id: 'd10', cat: 'daily', en: 'Take care!', ko: '조심히 들어가요!', tip: '' }
+  ];
+
+  var byId = {};
+  PHRASES.forEach(function (p) { byId[p.id] = p; });
+
+  function catName(id) {
+    for (var i = 0; i < CATS.length; i++) if (CATS[i].id === id) return CATS[i].name;
+    return id;
+  }
+  function catPhrases(catId) {
+    return PHRASES.filter(function (p) { return p.cat === catId; });
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function ymd(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function todayDate() { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function todayStr() { return ymd(todayDate()); }
+  function addDays(d, n) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x; }
+
+  function getCard(id) {
+    try {
+      var v = LS.getItem(CARD_PREFIX + id);
+      return v === 'known' || v === 'review' ? v : null;
+    } catch (e) { return null; }
+  }
+  function getDay(dateStr) {
+    try {
+      var v = JSON.parse(LS.getItem(DAY_PREFIX + dateStr) || 'null');
+      if (!v || typeof v !== 'object') return { k: [], r: [] };
+      return { k: Array.isArray(v.k) ? v.k : [], r: Array.isArray(v.r) ? v.r : [] };
+    } catch (e) { return { k: [], r: [] }; }
+  }
+  function setDay(dateStr, val) {
+    if (!val.k.length && !val.r.length) LS.removeItem(DAY_PREFIX + dateStr);
+    else LS.setItem(DAY_PREFIX + dateStr, JSON.stringify({ k: val.k, r: val.r }));
+  }
+  function dayCount(dateStr) {
+    return getDay(dateStr).k.filter(function (id) { return !!byId[id]; }).length;
+  }
+  function getGoal() {
+    var g = parseInt(LS.getItem(GOAL_KEY), 10);
+    return (g === 3 || g === 5 || g === 10) ? g : 5;
+  }
+  function knownCount() {
+    return PHRASES.filter(function (p) { return getCard(p.id) === 'known'; }).length;
+  }
+  function streak() {
+    var d = todayDate();
+    if (dayCount(ymd(d)) === 0) d = addDays(d, -1);
+    var n = 0;
+    while (dayCount(ymd(d)) > 0 && n < 366) { n++; d = addDays(d, -1); }
+    return n;
+  }
+
+  function loadSession() {
+    try {
+      var c = window.sessionStorage.getItem('eng.cat.v1');
+      if (c && CATS.some(function (x) { return x.id === c; })) return c;
+    } catch (e) {}
+    return 'travel';
+  }
+  function saveSession() {
+    try { window.sessionStorage.setItem('eng.cat.v1', state.cat); } catch (e) {}
+  }
+
+  var state = { cat: loadSession(), pos: 0, flipped: false };
+
+  function firstUnmasteredPos(catId) {
+    var list = catPhrases(catId);
+    for (var i = 0; i < list.length; i++) if (getCard(list[i].id) !== 'known') return i;
+    return 0;
+  }
+
+  function toast(msg) {
+    var el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.classList.remove('show'); }, 2100);
+  }
+
+  /* ---------- speech ---------- */
+  function pickVoice() {
+    try {
+      var vs = window.speechSynthesis.getVoices() || [];
+      for (var i = 0; i < vs.length; i++) if (/^en[-_]US/i.test(vs[i].lang)) return vs[i];
+      for (var j = 0; j < vs.length; j++) if (/^en/i.test(vs[j].lang)) return vs[j];
+    } catch (e) {}
+    return null;
+  }
+  var speakTimer = null;
+  function speakCurrent() {
+    var list = catPhrases(state.cat);
+    var p = list[state.pos % list.length];
+    if (!p) return;
+    var synth = window.speechSynthesis;
+    var Utter = window.SpeechSynthesisUtterance;
+    if (!synth || typeof Utter !== 'function') {
+      toast('이 브라우저에서는 발음 듣기를 쓸 수 없어요');
+      return;
+    }
+    try {
+      synth.cancel();
+      var u = new Utter(p.en);
+      u.lang = 'en-US';
+      u.rate = 0.92;
+      u.pitch = 1;
+      var v = pickVoice();
+      if (v) u.voice = v;
+      synth.speak(u);
+      var btn = document.getElementById('speakBtn');
+      var lab = document.getElementById('speakLabel');
+      btn.classList.add('speaking');
+      lab.textContent = '재생 중';
+      clearTimeout(speakTimer);
+      speakTimer = setTimeout(function () {
+        btn.classList.remove('speaking');
+        lab.textContent = '발음 듣기';
+      }, 1400);
+    } catch (e) {
+      toast('발음 재생을 시작하지 못했어요');
+    }
+  }
+
+  /* ---------- render ---------- */
+  function renderCats() {
+    CATS.forEach(function (c) {
+      var btn = document.getElementById('cat-' + c.id);
+      if (btn) btn.setAttribute('aria-pressed', state.cat === c.id ? 'true' : 'false');
+      var list = catPhrases(c.id);
+      var k = list.filter(function (p) { return getCard(p.id) === 'known'; }).length;
+      var cc = document.getElementById('cc-' + c.id);
+      if (cc) cc.textContent = k + '/' + list.length;
+    });
+  }
+
+  function renderDeck() {
+    var list = catPhrases(state.cat);
+    if (state.pos < 0) state.pos = list.length - 1;
+    if (state.pos >= list.length) state.pos = 0;
+    var p = list[state.pos];
+    var status = getCard(p.id);
+    var badge = document.getElementById('deckBadge');
+    badge.className = 'deck-badge ' + (status || 'new');
+    badge.textContent = status === 'known' ? '외운 문장' : (status === 'review' ? '다시 볼래요' : '새 문장');
+    document.getElementById('deckCat').textContent = catName(state.cat);
+    document.getElementById('deckIdx').textContent = (state.pos + 1) + ' / ' + list.length;
+    document.getElementById('flashEn').textContent = p.en;
+    document.getElementById('flashKo').textContent = p.ko;
+    document.getElementById('flashEnSub').textContent = p.en;
+    var tip = document.getElementById('flashTip');
+    if (p.tip) { tip.textContent = p.tip; tip.hidden = false; } else { tip.hidden = true; }
+    var card = document.getElementById('flashCard');
+    card.classList.toggle('flipped', !!state.flipped);
+    card.setAttribute('aria-pressed', state.flipped ? 'true' : 'false');
+  }
+
+  function renderStats() {
+    var goal = getGoal();
+    var today = dayCount(todayStr());
+    var st = streak();
+    document.getElementById('stToday').textContent = String(today);
+    document.getElementById('stGoal').textContent = String(goal);
+    document.getElementById('stStreak').textContent = String(st);
+    document.getElementById('stKnown').textContent = String(knownCount());
+    document.getElementById('topSub').textContent = '오늘 ' + today + '/' + goal + ' 문장 · 연속 ' + st + '일';
+    Array.prototype.forEach.call(document.querySelectorAll('#goalChips .chip'), function (b) {
+      b.setAttribute('aria-pressed', Number(b.getAttribute('data-goal')) === goal ? 'true' : 'false');
+    });
+    var note = document.getElementById('deckNote');
+    if (today >= goal) note.innerHTML = '오늘 목표 <b>' + goal + '문장</b>을 채웠어요. 내일도 이어서 볼까요?';
+    else note.innerHTML = '오늘 <b>' + (goal - today) + '문장</b> 더 외우면 목표 달성!';
+  }
+
+  function renderHeat() {
+    var today = todayDate();
+    var dow = today.getDay();
+    var WEEKS = 15;
+    var start = addDays(today, -dow - (WEEKS - 1) * 7);
+    var grid = document.getElementById('heatGrid');
+    var months = document.getElementById('heatMonths');
+    var html = '', mhtml = '';
+    var lastLabelCol = -10;
+    for (var w = 0; w < WEEKS; w++) {
+      var colStart = addDays(start, w * 7);
+      var label = '';
+      for (var k = 0; k < 7; k++) {
+        var dd = addDays(colStart, k);
+        if (dd.getDate() === 1) label = (dd.getMonth() + 1) + '월';
+      }
+      if (w === 0) label = (colStart.getMonth() + 1) + '월';
+      if (label && w - lastLabelCol >= 3) { mhtml += '<span style="grid-column:' + (w + 1) + '">' + label + '</span>'; lastLabelCol = w; }
+    }
+    for (var ww = 0; ww < WEEKS; ww++) {
+      for (var r = 0; r < 7; r++) {
+        var d = addDays(start, ww * 7 + r);
+        var ds = ymd(d);
+        var label = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + WD[d.getDay()] + '요일';
+        if (d.getTime() > today.getTime()) {
+          html += '<span class="hcell future" aria-label="' + label + '"></span>';
+        } else {
+          var n = dayCount(ds);
+          var lv = n === 0 ? 0 : (n <= 2 ? 1 : (n <= 4 ? 2 : 3));
+          html += '<span class="hcell l' + lv + '" aria-label="' + label + ', ' + n + '문장"></span>';
+        }
+      }
+    }
+    grid.innerHTML = html;
+    months.innerHTML = mhtml;
+
+    var weekStart = addDays(today, -dow);
+    var thisWeek = 0, lastWeek = 0;
+    for (var i = 0; i < 7; i++) {
+      thisWeek += dayCount(ymd(addDays(weekStart, i)));
+      lastWeek += dayCount(ymd(addDays(weekStart, i - 7)));
+    }
+    document.getElementById('heatFoot').innerHTML = '이번 주 <b>' + thisWeek + '문장</b> · 지난주 <b>' + lastWeek + '문장</b> · 연속 <b>' + streak() + '일</b>';
+  }
+
+  function renderAll() {
+    renderCats();
+    renderDeck();
+    renderStats();
+    renderHeat();
+  }
+
+  /* ---------- actions ---------- */
+  function markKnown() {
+    var list = catPhrases(state.cat);
+    var p = list[state.pos];
+    if (!p) return;
+    LS.setItem(CARD_PREFIX + p.id, 'known');
+    var today = todayStr();
+    var day = getDay(today);
+    day.k = day.k.filter(function (x) { return x !== p.id; });
+    day.k.push(p.id);
+    day.r = day.r.filter(function (x) { return x !== p.id; });
+    setDay(today, day);
+    var goal = getGoal();
+    var now = dayCount(today);
+    state.pos = (state.pos + 1) % list.length;
+    state.flipped = false;
+    renderAll();
+    toast(now >= goal ? '외웠어요! 오늘 목표 ' + goal + '문장 달성' : '외웠어요 · 오늘 ' + now + '/' + goal);
+  }
+  function markReview() {
+    var list = catPhrases(state.cat);
+    var p = list[state.pos];
+    if (!p) return;
+    LS.setItem(CARD_PREFIX + p.id, 'review');
+    var today = todayStr();
+    var day = getDay(today);
+    day.k = day.k.filter(function (x) { return x !== p.id; });
+    day.r = day.r.filter(function (x) { return x !== p.id; });
+    day.r.push(p.id);
+    setDay(today, day);
+    state.pos = (state.pos + 1) % list.length;
+    state.flipped = false;
+    renderAll();
+    toast('다음에 다시 볼래요');
+  }
+  function move(delta) {
+    var list = catPhrases(state.cat);
+    state.pos = (state.pos + delta + list.length) % list.length;
+    state.flipped = false;
+    renderDeck();
+  }
+  function pickCat(catId) {
+    state.cat = catId;
+    state.pos = firstUnmasteredPos(catId);
+    state.flipped = false;
+    saveSession();
+    renderAll();
+  }
+
+  document.getElementById('catChips').addEventListener('click', function (e) {
+    var b = e.target.closest('.chip[data-cat]');
+    if (b) pickCat(b.getAttribute('data-cat'));
+  });
+  document.getElementById('flashCard').addEventListener('click', function () {
+    state.flipped = !state.flipped;
+    renderDeck();
+  });
+  document.getElementById('speakBtn').addEventListener('click', speakCurrent);
+  document.getElementById('prevBtn').addEventListener('click', function () { move(-1); });
+  document.getElementById('nextBtn').addEventListener('click', function () { move(1); });
+  document.getElementById('knownBtn').addEventListener('click', markKnown);
+  document.getElementById('againBtn').addEventListener('click', markReview);
+  document.getElementById('goalChips').addEventListener('click', function (e) {
+    var b = e.target.closest('.chip[data-goal]');
+    if (!b) return;
+    var g = Number(b.getAttribute('data-goal'));
+    if (g !== 3 && g !== 5 && g !== 10) return;
+    LS.setItem(GOAL_KEY, String(g));
+    renderStats();
+    toast('하루 목표를 ' + g + '문장으로 정했어요');
+  });
+
+  /* ---------- init ---------- */
+  state.pos = firstUnmasteredPos(state.cat);
+  if (window.speechSynthesis && typeof window.speechSynthesis.getVoices === 'function') {
+    try { window.speechSynthesis.getVoices(); } catch (e) {}
+  }
+  renderAll();
+})();
+</script>
+</body>
+</html>

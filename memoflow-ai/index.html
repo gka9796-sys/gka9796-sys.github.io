@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<title>MemoFlow AI — 음성 메모·장기 기억</title>
+
+<meta name="description" content="음성 메모와 강의·회의 기록을 규칙 엔진으로 요약하고 할 일·지시 초안·일정·아이디어를 정리하며, 오래된 기억까지 검색하는 무료 메모 앱. 기록은 기기에만 저장되고 광고·결제·외부 전송이 없어요.">
+<meta property="og:title" content="MemoFlow AI — 음성 메모·장기 기억">
+<meta property="og:description" content="음성 메모를 요약·할 일·지시 초안으로 정리하고 장기 기억까지 검색. 무료 · 광고 없음 · 기기에만 저장.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gka9796-sys.github.io/memoflow-ai/">
+<meta property="og:image" content="https://gka9796-sys.github.io/memoflow-ai/preview-640x360.png">
+<meta property="og:image:width" content="640">
+<meta property="og:image:height" content="360">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-512.png">
+<meta name="theme-color" content="#F4F5F7">
+
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <b>MemoFlow AI</b>
+      <span>음성 메모·요약·장기 기억 검색</span>
+    </div>
+    <span class="pill" id="privacyPill"><i class="dot"></i>외부 전송 차단</span>
+  </header>
+
+  <main id="view" class="view"></main>
+</div>
+
+<nav class="tabbar" role="tablist" aria-label="주요 화면">
+  <button class="tab" type="button" role="tab" data-tab="home" aria-selected="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-home"></use></svg><span>홈</span></button>
+  <button class="tab" type="button" role="tab" data-tab="new" aria-selected="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg><span>새 메모</span></button>
+  <button class="tab" type="button" role="tab" data-tab="records" aria-selected="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-list"></use></svg><span>기록</span></button>
+  <button class="tab" type="button" role="tab" data-tab="tasks" aria-selected="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-check-circle"></use></svg><span>할 일</span></button>
+  <button class="tab" type="button" role="tab" data-tab="search" aria-selected="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg><span>검색</span></button>
+  <button class="tab" type="button" role="tab" data-tab="report" aria-selected="false"><svg class="glyph" aria-hidden="true"><use href="#glyph-chart-bar"></use></svg><span>리포트</span></button>
+</nav>
+
+<div id="live" class="sr-only" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

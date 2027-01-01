@@ -1,0 +1,1227 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<title>여행 체크리스트 — 일정·예산·준비물 수첩</title>
+
+<meta name="description" content="여행 준비물 체크리스트, 일차별 일정 타임라인, 예산과 지출의 원화 자동 합산까지 한 수첩에 정리하는 무료 여행 준비 앱. 기록은 기기에만 저장되고 광고·결제·외부 전송이 없어요.">
+<meta property="og:title" content="여행 체크리스트 — 일정·예산·준비물 수첩">
+<meta property="og:description" content="여행 준비물 체크부터 일차별 일정, 예산·지출 원화 합산까지 한 수첩에. 무료 · 광고 없음 · 기기에만 저장.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gka9796-sys.github.io/travel-kit/">
+<meta property="og:image" content="https://gka9796-sys.github.io/travel-kit/preview-640x360.png">
+<meta property="og:image:width" content="640">
+<meta property="og:image:height" content="360">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-512.png">
+
+<style>
+  :root {
+    color-scheme: light dark;
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F3F4F6;
+    --text: #111214;
+    --quiet: #6B7078;
+    --faint: #9AA0A8;
+    --key: #000000;
+    --on-key: #FFFFFF;
+    --focus: #111214;
+    --red: #B42318;
+    --red-bg: #FDE7E5;
+    --amber: #8A4B08;
+    --amber-bg: #FCEFD0;
+    --green: #15683A;
+    --green-bg: #DCF3E3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgb(255 255 255 / .07);
+      --text: #F4F5F7;
+      --quiet: #B6BAC4;
+      --faint: #7E8490;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --focus: #F4F5F7;
+      --red: #FFB0A8;
+      --red-bg: rgb(255 92 80 / .18);
+      --amber: #FFD27A;
+      --amber-bg: rgb(255 190 60 / .16);
+      --green: #7EE2A8;
+      --green-bg: rgb(70 210 130 / .15);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    font-size: 15px;
+    line-height: 1.45;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+  }
+  h1, h2, h3, p, ul, ol { margin: 0; }
+  button { font: inherit; color: inherit; border: 0; background: none; padding: 0; margin: 0; cursor: pointer; }
+  input, select { font: inherit; color: inherit; }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .glyph { width: 20px; height: 20px; flex: none; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+  #app {
+    max-width: 580px;
+    margin: 0 auto;
+    padding: 14px 16px calc(28px + env(safe-area-inset-bottom));
+  }
+  .top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin: 2px 2px 12px; }
+  .top h1 { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
+  .top-sub { margin-top: 3px; font-size: 13px; color: var(--quiet); line-height: 1.3; }
+  .trip-btn {
+    flex: none; display: inline-flex; align-items: center; gap: 3px;
+    min-height: 44px; max-width: 168px; padding: 0 10px 0 14px; border-radius: 999px;
+    background: var(--card); color: var(--text); font-size: 13.5px; font-weight: 700; white-space: nowrap;
+    transition: transform 120ms ease-out;
+  }
+  .trip-btn:active { transform: scale(.97); }
+  .trip-btn span { overflow: hidden; text-overflow: ellipsis; }
+  .trip-btn .glyph { width: 17px; height: 17px; color: var(--quiet); }
+
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .side, .main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; align-content: start; }
+  .card { background: var(--card); border-radius: 20px; padding: 16px; min-width: 0; }
+  .sec-title { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; }
+  .panel-sub { margin-top: 3px; font-size: 12.5px; color: var(--quiet); line-height: 1.4; }
+  .empty { padding: 24px 10px 18px; text-align: center; color: var(--quiet); font-size: 14px; line-height: 1.55; }
+  .empty b { display: block; color: var(--text); font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+
+  .key-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    min-height: 44px; padding: 0 16px; border-radius: 999px;
+    background: var(--key); color: var(--on-key); font-size: 14px; font-weight: 700;
+    white-space: nowrap; transition: transform 120ms ease-out;
+  }
+  .key-btn:active { transform: scale(.97); }
+  .key-btn.wide { width: 100%; min-height: 50px; font-size: 15px; border-radius: 14px; margin-top: 16px; }
+  .add-btn { flex: none; width: 48px; height: 48px; min-height: 48px; padding: 0; border-radius: 12px; }
+  .ghost-btn {
+    min-height: 44px; padding: 0 14px; border-radius: 999px; background: var(--fill); color: var(--text);
+    font-size: 13px; font-weight: 700; transition: transform 120ms ease-out;
+  }
+  .ghost-btn:active { transform: scale(.97); }
+  .ghost-btn.small { font-size: 12.5px; padding: 0 12px; flex: none; }
+  .ghost-wide { width: 100%; min-height: 48px; border-radius: 14px; background: var(--fill); color: var(--text); font-size: 14px; font-weight: 700; margin-top: 2px; transition: transform 120ms ease-out; }
+  .ghost-wide:active { transform: scale(.98); }
+
+  /* onboarding */
+  .onboard { padding: 18px 16px 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .onb-sub { font-size: 13px; color: var(--quiet); line-height: 1.45; margin-bottom: 2px; }
+  .preset { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-height: 66px; padding: 12px 14px; border-radius: 14px; background: var(--fill); color: var(--text); text-align: left; transition: transform 120ms ease-out; }
+  .preset:active { transform: scale(.98); }
+  .preset-name { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+  .preset-desc { font-size: 12.5px; color: var(--quiet); line-height: 1.4; }
+
+  /* hero */
+  .hero-name { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; }
+  .hero-num { margin-top: 4px; font-size: 36px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.08; }
+  .hero-num.done { font-size: 27px; line-height: 1.25; color: var(--quiet); }
+  .hero-sub { margin-top: 4px; font-size: 13px; color: var(--quiet); line-height: 1.4; }
+  .hero-meters { margin-top: 14px; display: grid; gap: 11px; }
+  .meter-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+  .meter-label { font-size: 12.5px; font-weight: 600; color: var(--quiet); }
+  .meter-val { font-size: 12.5px; font-weight: 700; }
+  .hero-note { margin-top: 12px; font-size: 12.5px; color: var(--quiet); line-height: 1.45; }
+  .hero-note b { color: var(--text); font-weight: 700; }
+  .bar { height: 8px; border-radius: 999px; background: var(--fill); overflow: hidden; }
+  .bar i { display: block; height: 100%; border-radius: 999px; background: var(--key); width: 0; transition: width 240ms ease-out; }
+  .bar.big { height: 10px; margin-top: 12px; }
+  .bar.over i { background: var(--red); }
+
+  /* tabs */
+  .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 999px; background: var(--card); }
+  .tab {
+    min-height: 44px; border-radius: 999px; padding: 0 4px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    font-size: 13.5px; font-weight: 700; color: var(--quiet); white-space: nowrap;
+    transition: transform 120ms ease-out, background-color 160ms ease-out, color 160ms ease-out;
+  }
+  .tab:active { transform: scale(.97); }
+  .tab[aria-selected="true"] { background: var(--key); color: var(--on-key); }
+  .tab .cnt { font-size: 11px; font-weight: 700; opacity: .7; }
+
+  /* chips */
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    flex: none; min-height: 44px; padding: 0 13px; border-radius: 999px;
+    background: var(--fill); color: var(--text); font-size: 13px; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+    transition: transform 120ms ease-out, background-color 160ms ease-out, color 160ms ease-out;
+  }
+  .chip:active { transform: scale(.97); }
+  .chip[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+  .chip .cnt { font-size: 11px; opacity: .65; }
+  .filter-chips { margin-top: 12px; }
+
+  /* select */
+  .select-wrap { position: relative; flex: none; }
+  .select-wrap select {
+    appearance: none; -webkit-appearance: none; width: 100%; min-height: 48px; padding: 0 32px 0 12px;
+    border: 0; border-radius: 12px; background: var(--fill); color: var(--text);
+    font-size: 14px; font-weight: 600; line-height: 1.2;
+  }
+  .select-wrap select:focus { outline: none; box-shadow: 0 0 0 2px var(--key); }
+  .sel-chev { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--quiet); pointer-events: none; }
+
+  .text-input {
+    display: block; width: 100%; min-height: 48px; padding: 0 14px;
+    background: var(--fill); border: 0; border-radius: 12px;
+    color: var(--text); font-size: 16px; line-height: 1.4;
+    appearance: none; -webkit-appearance: none;
+  }
+  .text-input::placeholder { color: var(--quiet); opacity: 1; }
+  .text-input:focus { outline: none; box-shadow: 0 0 0 2px var(--key); }
+  .add-row { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+  .add-row .text-input { flex: 1; min-width: 0; }
+  .add-row .select-wrap { width: 102px; }
+
+  /* checkbox rows */
+  .group-label { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 14px 2px 2px; font-size: 12.5px; font-weight: 700; color: var(--quiet); line-height: 1.3; }
+  .group-label:first-child { margin-top: 4px; }
+  .group-label .cnt { font-weight: 600; }
+  .check-row { display: flex; align-items: center; gap: 4px; min-height: 52px; }
+  .check-toggle { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 52px; text-align: left; }
+  .box { flex: none; width: 24px; height: 24px; border-radius: 8px; border: 1.5px solid var(--quiet); display: inline-flex; align-items: center; justify-content: center; color: transparent; transition: background-color 140ms ease-out, border-color 140ms ease-out, color 140ms ease-out; }
+  .box .glyph { width: 16px; height: 16px; }
+  .check-name { flex: 1; min-width: 0; font-size: 15px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .check-row.done .box { background: var(--key); border-color: var(--key); color: var(--on-key); }
+  .check-row.done .check-name, .check-row.done .plan-text { color: var(--quiet); text-decoration: line-through; }
+  .icon-btn {
+    flex: none; width: 44px; height: 44px; border-radius: 999px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--fill); color: var(--quiet); transition: transform 120ms ease-out;
+  }
+  .icon-btn:active { transform: scale(.94); }
+  .icon-btn.plain { background: transparent; color: var(--text); }
+
+  /* plan */
+  .day-chips { flex-wrap: nowrap; overflow-x: auto; margin: 12px -1px 0; padding: 1px 1px 3px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .day-chips::-webkit-scrollbar { display: none; }
+  .plan-head { margin-top: 14px; }
+  .plan-row { display: flex; align-items: center; gap: 4px; min-height: 52px; }
+  .plan-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 52px; text-align: left; }
+  .plan-time { flex: none; width: 42px; font-size: 13px; font-weight: 700; color: var(--quiet); }
+  .plan-text { flex: 1; min-width: 0; font-size: 15px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .time-input { flex: none !important; width: 118px; padding: 0 8px 0 10px; font-size: 14px !important; font-weight: 600; }
+
+  /* budget */
+  .bud-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .bud-head > div { min-width: 0; }
+  .bud-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+  .bud-stat { background: var(--fill); border-radius: 12px; padding: 11px 10px; min-width: 0; }
+  .stat-label { font-size: 11.5px; font-weight: 600; color: var(--quiet); line-height: 1.3; }
+  .bud-stat b { display: block; margin-top: 4px; font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; white-space: nowrap; }
+  .bud-stat b.neg { color: var(--red); }
+  .exp-form { margin-top: 4px; }
+  .add-row2 { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+  .add-row2 .select-wrap { flex: 1; min-width: 0; }
+  .add-row2 .key-btn { flex: none; min-height: 48px; border-radius: 12px; }
+  .amt-input { flex: none !important; width: 104px; text-align: right; }
+  .exp-list { margin-top: 4px; }
+  .exp-row { display: flex; align-items: center; gap: 6px; min-height: 56px; }
+  .exp-main { flex: 1; min-width: 0; }
+  .exp-name { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .exp-meta { margin-top: 2px; font-size: 12px; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .exp-amt { flex: none; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; }
+
+  /* sheets */
+  .overlay { position: fixed; inset: 0; z-index: 50; background: rgb(0 0 0 / .42); display: flex; align-items: flex-end; justify-content: center; }
+  .sheet {
+    width: 100%; max-width: 500px; max-height: 90vh; overflow: auto;
+    background: var(--card); border-radius: 24px 24px 0 0;
+    padding: 14px 16px calc(18px + env(safe-area-inset-bottom));
+    box-shadow: 0 8px 28px rgb(0 0 0 / .14);
+  }
+  .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; }
+  .sheet-head h2 { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
+  .trip-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 6px 0 10px; }
+  .trip-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 60px; padding: 10px 14px; border-radius: 14px; background: var(--fill); color: var(--text); text-align: left; transition: transform 120ms ease-out, background-color 160ms ease-out; }
+  .trip-item:active { transform: scale(.98); }
+  .trip-item[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+  .ti-main { min-width: 0; }
+  .ti-name { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ti-sub { margin-top: 2px; font-size: 12px; color: var(--quiet); line-height: 1.35; }
+  .trip-item[aria-pressed="true"] .ti-sub { color: var(--on-key); opacity: .75; }
+  .ti-dday { flex: none; font-size: 12px; font-weight: 800; padding: 4px 8px; border-radius: 999px; background: var(--card); color: var(--text); white-space: nowrap; }
+  .trip-item[aria-pressed="true"] .ti-dday { background: var(--card); color: var(--text); }
+  .field-label { display: block; margin: 12px 2px 6px; font-size: 12px; font-weight: 600; color: var(--quiet); }
+  .date2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .date2 .field-label { margin-top: 10px; }
+  .form-err { margin: 10px 2px 0; font-size: 13px; font-weight: 600; color: var(--red); }
+  .danger-btn { width: 100%; min-height: 46px; margin-top: 10px; border-radius: 12px; background: var(--fill); color: var(--red); font-size: 13px; font-weight: 700; transition: transform 120ms ease-out; }
+  .danger-btn:active { transform: scale(.98); }
+  .danger-btn.armed { background: var(--red-bg); }
+  .new-trip-form { margin-top: 2px; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); z-index: 40;
+    transform: translateX(-50%) translateY(12px);
+    background: var(--text); color: var(--ground);
+    padding: 11px 16px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    opacity: 0; pointer-events: none; max-width: calc(100vw - 32px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    transition: opacity 160ms ease-out, transform 160ms ease-out;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (min-width: 820px) {
+    #app { max-width: 920px; padding-top: 22px; }
+    .layout { grid-template-columns: 300px minmax(0, 1fr); gap: 14px; align-items: start; }
+    .top { margin-bottom: 14px; }
+    .overlay { align-items: center; padding: 24px; }
+    .sheet { border-radius: 24px; }
+  }
+  @media (max-width: 359px) {
+    #app { padding-left: 12px; padding-right: 12px; }
+    .card { padding: 14px; }
+    .tab { font-size: 12.5px; }
+    .add-row .select-wrap { width: 88px; }
+    .time-input { width: 108px; }
+    .amt-input { width: 88px; }
+    .bud-stat b { font-size: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="glyph-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="glyph-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.3 4.3L19 7"/></symbol>
+  <symbol id="glyph-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="glyph-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+</svg>
+
+<div id="app">
+  <header class="top">
+    <div>
+      <h1>여행 체크리스트</h1>
+      <p class="top-sub" id="topSub">일정·예산·준비물 수첩</p>
+    </div>
+    <button type="button" class="trip-btn" id="tripBtn" aria-label="여행 선택" hidden><span id="tripBtnName">여행</span><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></button>
+  </header>
+
+  <section class="card onboard" id="onboard" aria-labelledby="onbTitle">
+    <h2 class="sec-title" id="onbTitle">어떤 여행을 준비하나요?</h2>
+    <p class="onb-sub">예시 여행으로 바로 시작해 보거나, 새 여행을 직접 만들어 보세요. 오늘 날짜 기준으로 출발일이 잡혀요.</p>
+    <button type="button" class="preset" id="preset-osaka" data-preset="osaka">
+      <span class="preset-name">오사카 3박4일</span>
+      <span class="preset-desc">준비물 25개 · 4일 일정 · 엔화 예산 80만 원</span>
+    </button>
+    <button type="button" class="preset" id="preset-jeju" data-preset="jeju">
+      <span class="preset-name">제주 2박3일</span>
+      <span class="preset-desc">준비물 22개 · 3일 일정 · 원화 예산 45만 원</span>
+    </button>
+    <button type="button" class="ghost-wide" id="newTripBtn">빈 여행 직접 만들기</button>
+  </section>
+
+  <div class="layout" id="appLayout" hidden>
+    <aside class="side">
+      <section class="card hero" aria-label="여행 요약">
+        <p class="hero-name" id="heroName"></p>
+        <p class="hero-num" id="heroNum">D-0</p>
+        <p class="hero-sub" id="heroSub"></p>
+        <div class="hero-meters">
+          <div class="meter">
+            <div class="meter-top"><span class="meter-label">준비물</span><span class="meter-val" id="valPack">0 / 0</span></div>
+            <div class="bar" id="barPackWrap"><i id="barPack"></i></div>
+          </div>
+          <div class="meter">
+            <div class="meter-top"><span class="meter-label">예산 사용</span><span class="meter-val" id="valBudget">0%</span></div>
+            <div class="bar" id="barBudgetWrap"><i id="barBudget"></i></div>
+          </div>
+        </div>
+        <p class="hero-note" id="heroNote"></p>
+      </section>
+    </aside>
+
+    <div class="main">
+      <nav class="tabs" role="tablist" aria-label="화면 선택">
+        <button type="button" class="tab" id="tab-pack" data-tab="pack" role="tab" aria-selected="true" aria-controls="panel-pack">준비물 <span class="cnt" id="cntPack">0/0</span></button>
+        <button type="button" class="tab" id="tab-plan" data-tab="plan" role="tab" aria-selected="false" aria-controls="panel-plan">일정 <span class="cnt" id="cntPlan">0</span></button>
+        <button type="button" class="tab" id="tab-budget" data-tab="budget" role="tab" aria-selected="false" aria-controls="panel-budget">예산</button>
+      </nav>
+
+      <section id="panel-pack" role="tabpanel" aria-labelledby="tab-pack">
+        <div class="card">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
+            <div style="min-width:0">
+              <h2 class="sec-title">짐 싸기 체크리스트</h2>
+              <p class="panel-sub" id="packSub"></p>
+            </div>
+            <span class="meter-val" id="packPct" style="font-size:15px;font-weight:800">0%</span>
+          </div>
+          <div class="bar big" id="packBarWrap"><i id="packBar"></i></div>
+          <form id="packForm" class="add-row" novalidate>
+            <label class="sr-only" for="packInput">준비물 이름</label>
+            <input class="text-input" id="packInput" type="text" maxlength="20" placeholder="준비물 추가" autocomplete="off" enterkeyhint="done">
+            <div class="select-wrap">
+              <label class="sr-only" for="packCat">준비물 분류</label>
+              <select id="packCat"></select>
+              <svg class="glyph sel-chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+            </div>
+            <button type="submit" class="key-btn add-btn" aria-label="준비물 추가"><svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg></button>
+          </form>
+          <div class="chips filter-chips" id="packFilter" role="group" aria-label="준비물 분류 필터"></div>
+          <div id="packList" class="check-groups"></div>
+          <div class="empty" id="packEmpty" hidden><b>아직 준비물이 없어요</b>위에서 첫 준비물을 더해 보세요.</div>
+        </div>
+      </section>
+
+      <section id="panel-plan" role="tabpanel" aria-labelledby="tab-plan" hidden>
+        <div class="card">
+          <h2 class="sec-title">일차별 일정</h2>
+          <div class="chips day-chips" id="dayChips" role="group" aria-label="일차 선택"></div>
+          <form id="planForm" class="add-row" novalidate>
+            <label class="sr-only" for="planTime">시간</label>
+            <input class="text-input time-input" id="planTime" type="time" value="09:00">
+            <label class="sr-only" for="planText">일정 내용</label>
+            <input class="text-input" id="planText" type="text" maxlength="30" placeholder="일정 내용" autocomplete="off" enterkeyhint="done">
+            <button type="submit" class="key-btn add-btn" aria-label="일정 추가"><svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg></button>
+          </form>
+          <p class="panel-sub plan-head" id="planHead"></p>
+          <div id="planList" class="plan-list"></div>
+          <div class="empty" id="planEmpty" hidden><b>이 날 일정이 없어요</b>위에서 시간과 내용을 더해 보세요.</div>
+        </div>
+      </section>
+
+      <section id="panel-budget" role="tabpanel" aria-labelledby="tab-budget" hidden>
+        <div class="card">
+          <div class="bud-head">
+            <div>
+              <h2 class="sec-title">예산과 지출</h2>
+              <p class="panel-sub" id="budSub"></p>
+            </div>
+            <button type="button" class="ghost-btn small" id="editBudgetBtn">예산·환율 수정</button>
+          </div>
+          <div class="bar big" id="budBarWrap"><i id="budBar"></i></div>
+          <div class="bud-stats">
+            <div class="bud-stat"><span class="stat-label">쓴 돈</span><b id="spentKr">0원</b></div>
+            <div class="bud-stat"><span class="stat-label">남은 예산</span><b id="leftKr">0원</b></div>
+            <div class="bud-stat"><span class="stat-label" id="spentLocalLabel">현지 지출</span><b id="spentLocal">0</b></div>
+          </div>
+          <form id="expForm" class="exp-form" novalidate>
+            <div class="add-row">
+              <label class="sr-only" for="expName">지출 내역</label>
+              <input class="text-input" id="expName" type="text" maxlength="24" placeholder="지출 내역 (예: 점심 라멘)" autocomplete="off">
+              <label class="sr-only" for="expAmt">금액</label>
+              <input class="text-input amt-input" id="expAmt" type="number" inputmode="decimal" min="1" step="1" placeholder="금액">
+            </div>
+            <div class="add-row2">
+              <div class="select-wrap">
+                <label class="sr-only" for="expCat">지출 분류</label>
+                <select id="expCat"></select>
+                <svg class="glyph sel-chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+              </div>
+              <button type="submit" class="key-btn">지출 추가</button>
+            </div>
+          </form>
+          <div id="expList" class="exp-list"></div>
+          <div class="empty" id="expEmpty" hidden><b>아직 지출 기록이 없어요</b>위에서 지출을 더하면 예산 사용률이 계산돼요.</div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="tripSheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="tripSheetTitle">
+    <div class="sheet-head">
+      <h2 id="tripSheetTitle">여행 선택</h2>
+      <button type="button" class="icon-btn plain" data-close="tripSheet" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
+    </div>
+    <div class="trip-list" id="tripList"></div>
+    <button type="button" class="ghost-wide" id="newTripToggle">+ 새 여행 만들기</button>
+    <form id="newTripForm" class="new-trip-form" novalidate hidden>
+      <label class="field-label" for="ntName">여행 이름</label>
+      <input class="text-input" id="ntName" type="text" maxlength="20" placeholder="예: 부산 2박3일" autocomplete="off">
+      <div class="date2">
+        <div><label class="field-label" for="ntStart">출발일</label><input class="text-input" id="ntStart" type="date"></div>
+        <div><label class="field-label" for="ntEnd">도착일</label><input class="text-input" id="ntEnd" type="date"></div>
+      </div>
+      <div class="date2">
+        <div>
+          <label class="field-label" for="ntCur">현지 통화</label>
+          <div class="select-wrap"><select id="ntCur"></select><svg class="glyph sel-chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></div>
+        </div>
+        <div><label class="field-label" for="ntBudget">예산 (원)</label><input class="text-input" id="ntBudget" type="number" inputmode="numeric" min="0" step="10000" value="500000"></div>
+      </div>
+      <p class="form-err" id="ntErr" hidden></p>
+      <button type="submit" class="key-btn wide">여행 만들기</button>
+    </form>
+    <button type="button" class="danger-btn" id="deleteTripBtn">현재 여행 삭제</button>
+  </div>
+</div>
+
+<div class="overlay" id="budgetSheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="budgetSheetTitle">
+    <div class="sheet-head">
+      <h2 id="budgetSheetTitle">예산·환율 수정</h2>
+      <button type="button" class="icon-btn plain" data-close="budgetSheet" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
+    </div>
+    <form id="budgetForm" novalidate>
+      <label class="field-label" for="bsBudget">예산 (원)</label>
+      <input class="text-input" id="bsBudget" type="number" inputmode="numeric" min="0" step="10000">
+      <div id="bsRateWrap">
+        <label class="field-label" for="bsRate" id="bsRateLabel">환율</label>
+        <input class="text-input" id="bsRate" type="number" inputmode="decimal" min="0" step="0.01">
+      </div>
+      <p class="form-err" id="bsErr" hidden></p>
+      <button type="submit" class="key-btn wide">저장</button>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var LS = window.localStorage;
+  var TRIP_P = 'travel.trip.';
+  var BUDGET_P = 'travel.budget.';
+  var PACK_P = 'travel.pack.';
+  var PLAN_P = 'travel.plan.';
+  var EXP_P = 'travel.exp.';
+  var SESSION_KEY = 'travel.active.v1';
+  var WD = ['일', '월', '화', '수', '목', '금', '토'];
+
+  var PACK_CATS = [
+    { id: 'doc', n: '서류' }, { id: 'cloth', n: '의류' }, { id: 'toilet', n: '세면' },
+    { id: 'tech', n: '전자기기' }, { id: 'med', n: '상비약' }, { id: 'etc', n: '기타' }
+  ];
+  var EXP_CATS = [
+    { id: 'food', n: '식비' }, { id: 'transit', n: '교통' }, { id: 'stay', n: '숙박' },
+    { id: 'shop', n: '쇼핑' }, { id: 'ticket', n: '입장료' }, { id: 'etc', n: '기타' }
+  ];
+  var CURS = {
+    JPY: { sym: '¥', unit: '엔', rate: 9.3 },
+    USD: { sym: '$', unit: '달러', rate: 1380 },
+    CNY: { sym: '¥', unit: '위안', rate: 190 },
+    EUR: { sym: '€', unit: '유로', rate: 1450 },
+    KRW: { sym: '₩', unit: '원', rate: 1 }
+  };
+
+  var PRESETS = {
+    osaka: {
+      name: '오사카 3박4일', nights: 3, offset: 14, cur: 'JPY', rate: 9.3, budget: 800000,
+      pack: [
+        ['여권', 'doc'], ['여권 사본', 'doc'], ['항공권 전자티켓', 'doc'], ['숙소 예약 확인서', 'doc'], ['여행자 보험 증서', 'doc'], ['엔화 현금', 'doc'],
+        ['속옷 4벌', 'cloth'], ['양말 4켤레', 'cloth'], ['겉옷', 'cloth'], ['편한 신발', 'cloth'], ['잠옷', 'cloth'],
+        ['칫솔·치약', 'toilet'], ['세안제', 'toilet'], ['자외선 차단제', 'toilet'], ['면도기', 'toilet'],
+        ['보조배터리', 'tech'], ['휴대폰 충전기', 'tech'], ['돼지코 변환 어댑터', 'tech'], ['이어폰', 'tech'],
+        ['소화제', 'med'], ['진통제', 'med'], ['밴드', 'med'],
+        ['우산', 'etc'], ['에코백', 'etc'], ['물병', 'etc']
+      ],
+      plan: [
+        [1, '09:00', '공항 출발'], [1, '12:30', '간사이 공항 도착'], [1, '15:00', '숙소 체크인'], [1, '18:00', '도톤보리 산책'],
+        [2, '09:00', '오사카성 관람'], [2, '13:00', '구로몬 시장 점심'], [2, '17:00', '우메다 전망대'],
+        [3, '10:00', '신사이바시 쇼핑'], [3, '14:00', '카페에서 휴식'], [3, '19:00', '난바 먹자골목'],
+        [4, '10:00', '체크아웃'], [4, '12:00', '공항으로 이동'], [4, '15:00', '출국']
+      ]
+    },
+    jeju: {
+      name: '제주 2박3일', nights: 2, offset: 30, cur: 'KRW', rate: 1, budget: 450000,
+      pack: [
+        ['신분증', 'doc'], ['운전면허증', 'doc'], ['항공권 전자티켓', 'doc'], ['숙소 예약 확인서', 'doc'], ['렌터카 예약 확인서', 'doc'],
+        ['속옷 3벌', 'cloth'], ['양말 3켤레', 'cloth'], ['겉옷', 'cloth'], ['편한 신발', 'cloth'], ['잠옷', 'cloth'],
+        ['칫솔·치약', 'toilet'], ['세안제', 'toilet'], ['자외선 차단제', 'toilet'],
+        ['보조배터리', 'tech'], ['휴대폰 충전기', 'tech'], ['차량 충전 케이블', 'tech'],
+        ['멀미약', 'med'], ['소화제', 'med'], ['밴드', 'med'],
+        ['우산', 'etc'], ['에코백', 'etc'], ['물병', 'etc']
+      ],
+      plan: [
+        [1, '10:00', '제주공항 도착'], [1, '11:30', '렌터카 수령'], [1, '14:00', '협재해수욕장'], [1, '18:00', '애월 저녁'],
+        [2, '08:30', '성산일출봉'], [2, '12:30', '흑돼지 점심'], [2, '15:00', '카페거리'],
+        [3, '10:00', '동문시장'], [3, '13:00', '공항 이동'], [3, '15:00', '출국']
+      ]
+    }
+  };
+
+  /* ---------- helpers ---------- */
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function uid(p) { return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function ymd(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function todayDate() { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function todayStr() { return ymd(todayDate()); }
+  function parseYmd(s) {
+    var p = String(s || '').split('-');
+    if (p.length !== 3) return null;
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function addDays(d, n) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x; }
+  function diffDays(aStr, bStr) {
+    var a = parseYmd(aStr), b = parseYmd(bStr);
+    if (!a || !b) return 0;
+    return Math.round((b.getTime() - a.getTime()) / 86400000);
+  }
+  function fmt(n) { return Math.round(Number(n) || 0).toLocaleString('ko-KR'); }
+  function fmtDate(s) {
+    var d = parseYmd(s);
+    if (!d) return s || '';
+    var nowY = todayDate().getFullYear();
+    if (d.getFullYear() !== nowY) return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+  }
+  function catName(list, id) {
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i].n;
+    return list[list.length - 1].n;
+  }
+  function curOf(code) { return CURS[code] || CURS.KRW; }
+  function moneyLocal(amount, cur) {
+    var c = curOf(cur);
+    if (cur === 'KRW') return fmt(amount) + '원';
+    return c.sym + fmt(amount);
+  }
+
+  function entries(prefix) {
+    var out = [];
+    for (var i = 0; i < LS.length; i++) {
+      var k = LS.key(i);
+      if (!k || k.indexOf(prefix) !== 0) continue;
+      try {
+        var v = JSON.parse(LS.getItem(k));
+        if (v && typeof v === 'object') out.push({ id: k.slice(prefix.length), v: v });
+      } catch (e) {}
+    }
+    return out;
+  }
+
+  /* ---------- data access ---------- */
+  function loadTrips() {
+    return entries(TRIP_P).map(function (e) {
+      var v = e.v;
+      return {
+        id: e.id, n: String(v.n || '여행'), s: v.s, e: v.e,
+        cur: CURS[v.cur] ? v.cur : 'KRW', rate: Number(v.rate) > 0 ? Number(v.rate) : curOf(v.cur).rate,
+        preset: v.preset || 'custom'
+      };
+    }).filter(function (t) { return parseYmd(t.s) && parseYmd(t.e); });
+  }
+  function getTrip(tid) {
+    var trips = loadTrips();
+    for (var i = 0; i < trips.length; i++) if (trips[i].id === tid) return trips[i];
+    return null;
+  }
+  function putTrip(t) {
+    LS.setItem(TRIP_P + t.id, JSON.stringify({ n: t.n, s: t.s, e: t.e, cur: t.cur, rate: t.rate, preset: t.preset || 'custom' }));
+  }
+  function getBudget(tid) {
+    try {
+      var v = JSON.parse(LS.getItem(BUDGET_P + tid) || 'null');
+      return v && Number.isFinite(Number(v.total)) ? Math.max(0, Math.round(Number(v.total))) : 0;
+    } catch (e) { return 0; }
+  }
+  function setBudget(tid, total) { LS.setItem(BUDGET_P + tid, JSON.stringify({ total: Math.max(0, Math.round(total)) })); }
+  function loadPack(tid) {
+    return entries(PACK_P + tid + '.').map(function (e) { return { id: e.id, n: String(e.v.n || ''), c: e.v.c || 'etc', k: e.v.k ? 1 : 0 }; });
+  }
+  function loadPlan(tid) {
+    return entries(PLAN_P + tid + '.').map(function (e) {
+      return { id: e.id, day: Number(e.v.day) || 1, t: String(e.v.t || '09:00'), n: String(e.v.n || ''), k: e.v.k ? 1 : 0 };
+    }).sort(function (a, b) { return a.day - b.day || (a.t < b.t ? -1 : a.t > b.t ? 1 : 0); });
+  }
+  function loadExp(tid) {
+    return entries(EXP_P + tid + '.').map(function (e) {
+      return { id: e.id, n: String(e.v.n || ''), a: Math.round(Number(e.v.a) || 0), c: e.v.c || 'etc' };
+    }).sort(function (a, b) { return a.id < b.id ? -1 : a.id > b.id ? 1 : 0; });
+  }
+
+  function tripDays(t) { return Math.max(1, diffDays(t.s, t.e) + 1); }
+  function tripNights(t) { return Math.max(0, diffDays(t.s, t.e)); }
+
+  function loadActive() {
+    var trips = loadTrips();
+    if (!trips.length) return null;
+    var saved = null;
+    try { saved = window.sessionStorage.getItem(SESSION_KEY); } catch (e) {}
+    for (var i = 0; i < trips.length; i++) if (trips[i].id === saved) return trips[i].id;
+    var today = todayStr(), upcoming = [], past = [];
+    trips.forEach(function (t) {
+      if (diffDays(today, t.s) >= 0) upcoming.push(t); else past.push(t);
+    });
+    if (upcoming.length) {
+      upcoming.sort(function (a, b) { return a.s < b.s ? -1 : a.s > b.s ? 1 : 0; });
+      return upcoming[0].id;
+    }
+    past.sort(function (a, b) { return a.e > b.e ? -1 : a.e < b.e ? 1 : 0; });
+    return past[0].id;
+  }
+  function setActive(tid) {
+    try { window.sessionStorage.setItem(SESSION_KEY, tid); } catch (e) {}
+  }
+
+  function ddayInfo(t) {
+    var st = diffDays(t.s, todayStr()); // >0 after start
+    if (st < 0) return { label: 'D-' + (-st), cls: '' };
+    if (st <= tripNights(t)) return { label: '여행 ' + (st + 1) + '일차', cls: '' };
+    return { label: '여행 완료', cls: 'done' };
+  }
+
+  function toast(msg) {
+    var el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.classList.remove('show'); }, 2100);
+  }
+
+  /* ---------- state ---------- */
+  var state = { tab: 'pack', packFilter: 'all', day: 1, activeId: loadActive() };
+
+  /* ---------- populate selects ---------- */
+  function fillSelect(sel, list, selected) {
+    sel.innerHTML = list.map(function (c) {
+      return '<option value="' + c.id + '"' + (c.id === selected ? ' selected' : '') + '>' + esc(c.n) + '</option>';
+    }).join('');
+  }
+  fillSelect(document.getElementById('packCat'), PACK_CATS, 'etc');
+  fillSelect(document.getElementById('expCat'), EXP_CATS, 'food');
+  fillSelect(document.getElementById('ntCur'), Object.keys(CURS).map(function (c) { return { id: c, n: c + ' (' + curOf(c).unit + ')' }; }), 'JPY');
+
+  /* ---------- render ---------- */
+  function renderHeader(trip) {
+    var has = !!trip;
+    document.getElementById('onboard').hidden = has;
+    document.getElementById('appLayout').hidden = !has;
+    document.getElementById('tripBtn').hidden = !has;
+    document.getElementById('topSub').textContent = '일정·예산·준비물 수첩';
+    if (!has) return;
+    document.getElementById('tripBtnName').textContent = trip.n;
+  }
+
+  function renderHero(trip) {
+    var pack = loadPack(trip.id), exp = loadExp(trip.id);
+    var budget = getBudget(trip.id);
+    var checked = pack.filter(function (p) { return p.k; }).length;
+    var packPct = pack.length ? Math.round(checked / pack.length * 100) : 0;
+    var spentLocal = exp.reduce(function (s, e) { return s + e.a; }, 0);
+    var spentKr = Math.round(spentLocal * trip.rate);
+    var usedPct = budget > 0 ? Math.round(spentKr / budget * 100) : 0;
+    var dd = ddayInfo(trip);
+    var heroNum = document.getElementById('heroNum');
+    heroNum.textContent = dd.label;
+    heroNum.className = 'hero-num' + (dd.cls ? ' ' + dd.cls : '');
+    document.getElementById('heroName').textContent = trip.n;
+    var days = tripDays(trip), nights = tripNights(trip);
+    document.getElementById('heroSub').textContent = fmtDate(trip.s) + ' – ' + fmtDate(trip.e) + ' · ' + (nights ? nights + '박 ' + days + '일' : '당일');
+    document.getElementById('valPack').textContent = checked + ' / ' + pack.length;
+    document.getElementById('barPack').style.width = packPct + '%';
+    document.getElementById('valBudget').textContent = usedPct + '%';
+    document.getElementById('barBudget').style.width = Math.min(100, usedPct) + '%';
+    document.getElementById('barBudgetWrap').classList.toggle('over', budget > 0 && spentKr > budget);
+    var note = document.getElementById('heroNote');
+    if (spentKr > budget && budget >= 0) {
+      note.innerHTML = '예산 <b>' + fmt(budget) + '원</b>을 <b>' + fmt(spentKr - budget) + '원</b> 넘었어요';
+    } else {
+      var left = budget - spentKr;
+      note.innerHTML = '예산 <b>' + fmt(budget) + '원</b> 중 <b>' + fmt(spentKr) + '원</b> 사용 · <b>' + fmt(left) + '원</b> 남음';
+    }
+    document.getElementById('cntPack').textContent = checked + '/' + pack.length;
+    document.getElementById('cntPlan').textContent = String(loadPlan(trip.id).length);
+  }
+
+  function renderPack(trip) {
+    var pack = loadPack(trip.id);
+    var total = pack.length;
+    var checked = pack.filter(function (p) { return p.k; }).length;
+    var pct = total ? Math.round(checked / total * 100) : 0;
+    document.getElementById('packSub').textContent = total ? (checked + '개 챙겼어요 · 남은 ' + (total - checked) + '개') : '준비물을 더해 보세요';
+    document.getElementById('packPct').textContent = pct + '%';
+    document.getElementById('packBar').style.width = pct + '%';
+    document.getElementById('packBarWrap').classList.toggle('over', false);
+
+    var counts = {};
+    PACK_CATS.forEach(function (c) { counts[c.id] = 0; });
+    pack.forEach(function (p) { if (counts[p.c] !== undefined) counts[p.c]++; });
+    var fhtml = '<button type="button" class="chip" id="pf-all" data-pcat="all" aria-pressed="' + (state.packFilter === 'all' ? 'true' : 'false') + '">전체 <span class="cnt">' + total + '</span></button>';
+    PACK_CATS.forEach(function (c) {
+      fhtml += '<button type="button" class="chip" id="pf-' + c.id + '" data-pcat="' + c.id + '" aria-pressed="' + (state.packFilter === c.id ? 'true' : 'false') + '">' + esc(c.n) + ' <span class="cnt">' + counts[c.id] + '</span></button>';
+    });
+    document.getElementById('packFilter').innerHTML = fhtml;
+
+    var listEl = document.getElementById('packList');
+    var emptyEl = document.getElementById('packEmpty');
+    if (!total) {
+      listEl.innerHTML = '';
+      emptyEl.hidden = false;
+      emptyEl.innerHTML = '<b>아직 준비물이 없어요</b>위에서 첫 준비물을 더해 보세요.';
+      return;
+    }
+    var cats = state.packFilter === 'all' ? PACK_CATS : PACK_CATS.filter(function (c) { return c.id === state.packFilter; });
+    var html = '', shown = 0;
+    cats.forEach(function (c) {
+      var items = pack.filter(function (p) { return p.c === c.id; }).sort(function (a, b) { return a.k - b.k || (a.n < b.n ? -1 : a.n > b.n ? 1 : 0); });
+      if (!items.length) return;
+      shown += items.length;
+      var done = items.filter(function (p) { return p.k; }).length;
+      if (state.packFilter === 'all') html += '<div class="group-label"><span>' + esc(c.n) + '</span><span class="cnt">' + done + '/' + items.length + '</span></div>';
+      items.forEach(function (p) {
+        html += '<div class="check-row' + (p.k ? ' done' : '') + '" data-id="' + esc(p.id) + '">' +
+          '<button type="button" class="check-toggle" data-act="ptoggle" data-id="' + esc(p.id) + '" aria-pressed="' + (p.k ? 'true' : 'false') + '" aria-label="' + esc(p.n) + (p.k ? ' 체크 해제' : ' 체크') + '">' +
+            '<span class="box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>' +
+            '<span class="check-name">' + esc(p.n) + '</span>' +
+          '</button>' +
+          '<button type="button" class="icon-btn" data-act="pdel" data-id="' + esc(p.id) + '" aria-label="' + esc(p.n) + ' 삭제"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>' +
+        '</div>';
+      });
+    });
+    listEl.innerHTML = html;
+    emptyEl.hidden = shown > 0;
+    if (!shown) emptyEl.innerHTML = '<b>이 분류에는 준비물이 없어요</b>다른 분류를 골라 보거나 위에서 추가해 보세요.';
+  }
+
+  function renderPlan(trip) {
+    var days = tripDays(trip);
+    if (state.day < 1 || state.day > days) state.day = 1;
+    var chips = '';
+    for (var d = 1; d <= days; d++) {
+      chips += '<button type="button" class="chip" id="day-' + d + '" data-day="' + d + '" aria-pressed="' + (state.day === d ? 'true' : 'false') + '">' + d + '일차</button>';
+    }
+    document.getElementById('dayChips').innerHTML = chips;
+
+    var plans = loadPlan(trip.id);
+    var dayDate = ymd(addDays(parseYmd(trip.s), state.day - 1));
+    var dd = parseYmd(dayDate);
+    var items = plans.filter(function (q) { return q.day === state.day; });
+    document.getElementById('planHead').textContent = state.day + '일차 · ' + fmtDate(dayDate) + ' (' + WD[dd.getDay()] + ') · ' + items.length + '개 일정';
+
+    var listEl = document.getElementById('planList');
+    var emptyEl = document.getElementById('planEmpty');
+    if (!items.length) {
+      listEl.innerHTML = '';
+      emptyEl.hidden = false;
+      return;
+    }
+    emptyEl.hidden = true;
+    listEl.innerHTML = items.map(function (q) {
+      return '<div class="plan-row' + (q.k ? ' done' : '') + '" data-id="' + esc(q.id) + '">' +
+        '<button type="button" class="check-toggle plan-main" data-act="qtoggle" data-id="' + esc(q.id) + '" aria-pressed="' + (q.k ? 'true' : 'false') + '" aria-label="' + esc(q.n) + (q.k ? ' 체크 해제' : ' 체크') + '">' +
+          '<span class="box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>' +
+          '<span class="plan-time">' + esc(q.t) + '</span>' +
+          '<span class="plan-text">' + esc(q.n) + '</span>' +
+        '</button>' +
+        '<button type="button" class="icon-btn" data-act="qdel" data-id="' + esc(q.id) + '" aria-label="' + esc(q.n) + ' 삭제"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>' +
+      '</div>';
+    }).join('');
+  }
+
+  function renderBudget(trip) {
+    var budget = getBudget(trip.id);
+    var exp = loadExp(trip.id);
+    var spentLocal = exp.reduce(function (s, e) { return s + e.a; }, 0);
+    var spentKr = Math.round(spentLocal * trip.rate);
+    var left = budget - spentKr;
+    var pct = budget > 0 ? Math.round(spentKr / budget * 100) : 0;
+    document.getElementById('budSub').textContent = trip.cur === 'KRW'
+      ? ('원화 여행 · 지출 ' + exp.length + '건')
+      : ('환율 1 ' + trip.cur + ' = ' + trip.rate + '원 · 지출 ' + exp.length + '건');
+    document.getElementById('budBar').style.width = Math.min(100, pct) + '%';
+    document.getElementById('budBarWrap').classList.toggle('over', budget > 0 && spentKr > budget);
+    document.getElementById('spentKr').textContent = fmt(spentKr) + '원';
+    var leftEl = document.getElementById('leftKr');
+    leftEl.textContent = (left < 0 ? '-' : '') + fmt(Math.abs(left)) + '원';
+    leftEl.classList.toggle('neg', left < 0);
+    document.getElementById('spentLocalLabel').textContent = trip.cur === 'KRW' ? '원화 지출' : '현지 지출 (' + trip.cur + ')';
+    document.getElementById('spentLocal').textContent = moneyLocal(spentLocal, trip.cur);
+
+    var listEl = document.getElementById('expList');
+    var emptyEl = document.getElementById('expEmpty');
+    if (!exp.length) {
+      listEl.innerHTML = '';
+      emptyEl.hidden = false;
+      return;
+    }
+    emptyEl.hidden = true;
+    listEl.innerHTML = exp.map(function (x) {
+      var meta = catName(EXP_CATS, x.c) + (trip.cur === 'KRW' ? '' : ' · 약 ' + fmt(x.a * trip.rate) + '원');
+      return '<div class="exp-row" data-id="' + esc(x.id) + '">' +
+        '<div class="exp-main"><div class="exp-name">' + esc(x.n) + '</div><div class="exp-meta">' + esc(meta) + '</div></div>' +
+        '<span class="exp-amt">' + esc(moneyLocal(x.a, trip.cur)) + '</span>' +
+        '<button type="button" class="icon-btn" data-act="edel" data-id="' + esc(x.id) + '" aria-label="' + esc(x.n) + ' 삭제"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>' +
+      '</div>';
+    }).join('');
+  }
+
+  function setTab(name) {
+    state.tab = name;
+    ['pack', 'plan', 'budget'].forEach(function (t) {
+      var on = t === name;
+      document.getElementById('tab-' + t).setAttribute('aria-selected', on ? 'true' : 'false');
+      document.getElementById('panel-' + t).hidden = !on;
+    });
+  }
+
+  function render() {
+    var trip = state.activeId ? getTrip(state.activeId) : null;
+    if (!trip) {
+      state.activeId = loadActive();
+      trip = state.activeId ? getTrip(state.activeId) : null;
+    }
+    renderHeader(trip);
+    if (!trip) return;
+    setTab(state.tab);
+    renderHero(trip);
+    renderPack(trip);
+    renderPlan(trip);
+    renderBudget(trip);
+  }
+
+  function currentTrip() { return state.activeId ? getTrip(state.activeId) : null; }
+
+  /* ---------- create trips ---------- */
+  function addTrip(meta, packList, planList, expList, budgetTotal) {
+    var tid = uid('t_');
+    putTrip({ id: tid, n: meta.n, s: meta.s, e: meta.e, cur: meta.cur, rate: meta.rate, preset: meta.preset || 'custom' });
+    setBudget(tid, budgetTotal);
+    (packList || []).forEach(function (p) {
+      LS.setItem(PACK_P + tid + '.' + uid('p_'), JSON.stringify({ n: p.n, c: p.c, k: p.k ? 1 : 0 }));
+    });
+    (planList || []).forEach(function (q) {
+      LS.setItem(PLAN_P + tid + '.' + uid('q_'), JSON.stringify({ day: q.day, t: q.t, n: q.n, k: q.k ? 1 : 0 }));
+    });
+    (expList || []).forEach(function (x) {
+      LS.setItem(EXP_P + tid + '.' + uid('e_'), JSON.stringify({ n: x.n, a: x.a, c: x.c }));
+    });
+    setActive(tid);
+    state.activeId = tid;
+    state.day = 1;
+    state.packFilter = 'all';
+    return tid;
+  }
+
+  function createFromPreset(key) {
+    var p = PRESETS[key];
+    if (!p) return;
+    var start = addDays(todayDate(), p.offset);
+    var end = addDays(start, p.nights);
+    addTrip(
+      { n: p.name, s: ymd(start), e: ymd(end), cur: p.cur, rate: p.rate, preset: key },
+      p.pack.map(function (x) { return { n: x[0], c: x[1], k: 0 }; }),
+      p.plan.map(function (x) { return { day: x[0], t: x[1], n: x[2], k: 0 }; }),
+      [],
+      p.budget
+    );
+    render();
+    toast('“' + p.name + '” 여행을 만들었어요');
+  }
+
+  /* ---------- onboarding ---------- */
+  document.getElementById('preset-osaka').addEventListener('click', function () { createFromPreset('osaka'); });
+  document.getElementById('preset-jeju').addEventListener('click', function () { createFromPreset('jeju'); });
+  document.getElementById('newTripBtn').addEventListener('click', function () { openTripSheet(); openNewTripForm(); });
+
+  /* ---------- tabs ---------- */
+  document.querySelector('.tabs').addEventListener('click', function (e) {
+    var b = e.target.closest('.tab');
+    if (b) { setTab(b.getAttribute('data-tab')); }
+  });
+
+  /* ---------- pack ---------- */
+  document.getElementById('packForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var trip = currentTrip();
+    if (!trip) return;
+    var input = document.getElementById('packInput');
+    var name = input.value.trim().replace(/\s+/g, ' ');
+    if (!name) { input.focus(); toast('준비물 이름을 적어 주세요'); return; }
+    var cat = document.getElementById('packCat').value || 'etc';
+    LS.setItem(PACK_P + trip.id + '.' + uid('p_'), JSON.stringify({ n: name, c: cat, k: 0 }));
+    input.value = '';
+    state.packFilter = 'all';
+    render();
+    toast('“' + name + '” 준비물에 추가했어요');
+  });
+  document.getElementById('packFilter').addEventListener('click', function (e) {
+    var b = e.target.closest('.chip[data-pcat]');
+    if (!b) return;
+    state.packFilter = b.getAttribute('data-pcat');
+    var trip = currentTrip(); if (trip) renderPack(trip);
+  });
+  document.getElementById('packList').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-act]');
+    if (!b) return;
+    var trip = currentTrip(); if (!trip) return;
+    var id = b.getAttribute('data-id');
+    var key = PACK_P + trip.id + '.' + id;
+    var raw = LS.getItem(key); if (!raw) return;
+    var act = b.getAttribute('data-act');
+    if (act === 'ptoggle') {
+      var v = {}; try { v = JSON.parse(raw); } catch (err) { v = {}; }
+      var k = v.k ? 0 : 1;
+      LS.setItem(key, JSON.stringify({ n: String(v.n || ''), c: v.c || 'etc', k: k }));
+      render();
+      toast(k ? '“' + v.n + '” 챙겼어요' : '“' + v.n + '” 체크를 풀었어요');
+    } else if (act === 'pdel') {
+      LS.removeItem(key);
+      render();
+      toast('준비물에서 지웠어요');
+    }
+  });
+
+  /* ---------- plan ---------- */
+  document.getElementById('dayChips').addEventListener('click', function (e) {
+    var b = e.target.closest('.chip[data-day]');
+    if (!b) return;
+    state.day = Number(b.getAttribute('data-day'));
+    var trip = currentTrip(); if (trip) renderPlan(trip);
+  });
+  document.getElementById('planForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var trip = currentTrip(); if (!trip) return;
+    var textEl = document.getElementById('planText');
+    var text = textEl.value.trim().replace(/\s+/g, ' ');
+    var time = document.getElementById('planTime').value || '09:00';
+    if (!/^\d{2}:\d{2}$/.test(time)) time = '09:00';
+    if (!text) { textEl.focus(); toast('일정 내용을 적어 주세요'); return; }
+    LS.setItem(PLAN_P + trip.id + '.' + uid('q_'), JSON.stringify({ day: state.day, t: time, n: text, k: 0 }));
+    textEl.value = '';
+    render();
+    toast(state.day + '일차 일정에 추가했어요');
+  });
+  document.getElementById('planList').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-act]');
+    if (!b) return;
+    var trip = currentTrip(); if (!trip) return;
+    var id = b.getAttribute('data-id');
+    var key = PLAN_P + trip.id + '.' + id;
+    var raw = LS.getItem(key); if (!raw) return;
+    var act = b.getAttribute('data-act');
+    if (act === 'qtoggle') {
+      var v = {}; try { v = JSON.parse(raw); } catch (err) { v = {}; }
+      LS.setItem(key, JSON.stringify({ day: Number(v.day) || 1, t: String(v.t || '09:00'), n: String(v.n || ''), k: v.k ? 0 : 1 }));
+      render();
+    } else if (act === 'qdel') {
+      LS.removeItem(key);
+      render();
+      toast('일정에서 지웠어요');
+    }
+  });
+
+  /* ---------- budget ---------- */
+  document.getElementById('expForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var trip = currentTrip(); if (!trip) return;
+    var nameEl = document.getElementById('expName');
+    var amtEl = document.getElementById('expAmt');
+    var name = nameEl.value.trim().replace(/\s+/g, ' ');
+    var amt = Math.round(Number(amtEl.value));
+    if (!name) { nameEl.focus(); toast('지출 내역을 적어 주세요'); return; }
+    if (!isFinite(amt) || amt <= 0) { amtEl.focus(); toast('금액을 1 이상으로 적어 주세요'); return; }
+    var cat = document.getElementById('expCat').value || 'etc';
+    LS.setItem(EXP_P + trip.id + '.' + uid('e_'), JSON.stringify({ n: name, a: amt, c: cat }));
+    nameEl.value = ''; amtEl.value = '';
+    render();
+    toast('지출을 추가했어요');
+  });
+  document.getElementById('expList').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-act="edel"]');
+    if (!b) return;
+    var trip = currentTrip(); if (!trip) return;
+    LS.removeItem(EXP_P + trip.id + '.' + b.getAttribute('data-id'));
+    render();
+    toast('지출 기록을 지웠어요');
+  });
+
+  /* ---------- budget sheet ---------- */
+  var budgetSheet = document.getElementById('budgetSheet');
+  function openBudgetSheet() {
+    var trip = currentTrip(); if (!trip) return;
+    document.getElementById('bsBudget').value = String(getBudget(trip.id));
+    document.getElementById('bsRate').value = String(trip.rate);
+    var isKrw = trip.cur === 'KRW';
+    document.getElementById('bsRateWrap').hidden = isKrw;
+    document.getElementById('bsRateLabel').textContent = '환율 (1 ' + trip.cur + ' = 원)';
+    document.getElementById('bsErr').hidden = true;
+    budgetSheet.hidden = false;
+  }
+  document.getElementById('editBudgetBtn').addEventListener('click', openBudgetSheet);
+  document.getElementById('budgetForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var trip = currentTrip(); if (!trip) return;
+    var errEl = document.getElementById('bsErr');
+    var total = Math.round(Number(document.getElementById('bsBudget').value));
+    var rate = Number(document.getElementById('bsRate').value);
+    var msg = '';
+    if (!isFinite(total) || total < 0) msg = '예산을 0 이상의 숫자로 적어 주세요.';
+    else if (trip.cur !== 'KRW' && (!isFinite(rate) || rate <= 0)) msg = '환율을 0보다 큰 숫자로 적어 주세요.';
+    if (msg) { errEl.textContent = msg; errEl.hidden = false; return; }
+    setBudget(trip.id, total);
+    if (trip.cur !== 'KRW') { trip.rate = Math.round(rate * 100) / 100; putTrip(trip); }
+    budgetSheet.hidden = true;
+    render();
+    toast('예산을 저장했어요');
+  });
+
+  /* ---------- trip sheet ---------- */
+  var tripSheet = document.getElementById('tripSheet');
+  function renderTripList() {
+    var trips = loadTrips();
+    var today = todayStr();
+    document.getElementById('tripList').innerHTML = trips.map(function (t) {
+      var dd = ddayInfo(t);
+      var sub = fmtDate(t.s) + ' – ' + fmtDate(t.e) + ' · ' + (tripNights(t) + '박 ' + tripDays(t) + '일');
+      return '<button type="button" class="trip-item" data-tid="' + esc(t.id) + '" aria-pressed="' + (t.id === state.activeId ? 'true' : 'false') + '">' +
+        '<span class="ti-main"><span class="ti-name" style="display:block">' + esc(t.n) + '</span><span class="ti-sub" style="display:block">' + esc(sub) + '</span></span>' +
+        '<span class="ti-dday">' + esc(dd.label) + '</span>' +
+      '</button>';
+    }).join('');
+    var delBtn = document.getElementById('deleteTripBtn');
+    delBtn.hidden = !trips.length;
+    disarmDelete();
+  }
+  var deleteArm = { armed: 0, t: null };
+  function disarmDelete() {
+    var delBtn = document.getElementById('deleteTripBtn');
+    delBtn.classList.remove('armed');
+    delBtn.textContent = '현재 여행 삭제';
+    deleteArm.armed = 0;
+  }
+  function openTripSheet() {
+    renderTripList();
+    document.getElementById('newTripForm').hidden = true;
+    tripSheet.hidden = false;
+  }
+  function closeTripSheet() {
+    tripSheet.hidden = true;
+    disarmDelete();
+  }
+  function openNewTripForm() {
+    var f = document.getElementById('newTripForm');
+    f.hidden = false;
+    document.getElementById('ntErr').hidden = true;
+    document.getElementById('ntName').value = '';
+    var s = addDays(todayDate(), 7);
+    var e = addDays(s, 2);
+    document.getElementById('ntStart').value = ymd(s);
+    document.getElementById('ntEnd').value = ymd(e);
+    document.getElementById('ntBudget').value = '500000';
+    document.getElementById('ntCur').value = 'JPY';
+    setTimeout(function () { document.getElementById('ntName').focus(); }, 30);
+  }
+  document.getElementById('tripBtn').addEventListener('click', openTripSheet);
+  document.getElementById('newTripToggle').addEventListener('click', function () {
+    var f = document.getElementById('newTripForm');
+    if (f.hidden) openNewTripForm(); else f.hidden = true;
+  });
+  document.getElementById('tripList').addEventListener('click', function (e) {
+    var b = e.target.closest('.trip-item[data-tid]');
+    if (!b) return;
+    var tid = b.getAttribute('data-tid');
+    if (!getTrip(tid)) return;
+    state.activeId = tid;
+    state.day = 1;
+    state.packFilter = 'all';
+    setActive(tid);
+    closeTripSheet();
+    render();
+  });
+  document.getElementById('newTripForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var errEl = document.getElementById('ntErr');
+    var name = document.getElementById('ntName').value.trim().replace(/\s+/g, ' ');
+    var s = document.getElementById('ntStart').value;
+    var en = document.getElementById('ntEnd').value;
+    var cur = document.getElementById('ntCur').value;
+    var budget = Math.round(Number(document.getElementById('ntBudget').value));
+    var msg = '';
+    if (!name) msg = '여행 이름을 적어 주세요.';
+    else if (!parseYmd(s) || !parseYmd(en)) msg = '출발일과 도착일을 골라 주세요.';
+    else if (diffDays(s, en) < 0) msg = '도착일은 출발일과 같거나 그 뒤여야 해요.';
+    else if (diffDays(s, en) > 30) msg = '여행 기간은 31일 이내로 정해 주세요.';
+    else if (!CURS[cur]) msg = '현지 통화를 골라 주세요.';
+    else if (!isFinite(budget) || budget < 0) msg = '예산을 0 이상의 숫자로 적어 주세요.';
+    if (msg) { errEl.textContent = msg; errEl.hidden = false; return; }
+    errEl.hidden = true;
+    addTrip({ n: name, s: s, e: en, cur: cur, rate: curOf(cur).rate, preset: 'custom' }, [], [], [], budget);
+    closeTripSheet();
+    render();
+    toast('“' + name + '” 여행을 만들었어요');
+  });
+  document.getElementById('deleteTripBtn').addEventListener('click', function () {
+    var trip = currentTrip(); if (!trip) return;
+    var btn = this;
+    if (!deleteArm.armed) {
+      deleteArm.armed = 1;
+      btn.classList.add('armed');
+      btn.textContent = '한 번 더 누르면 이 여행을 삭제해요';
+      clearTimeout(deleteArm.t);
+      deleteArm.t = setTimeout(disarmDelete, 3500);
+      return;
+    }
+    clearTimeout(deleteArm.t);
+    var prefixes = [TRIP_P + trip.id, BUDGET_P + trip.id, PACK_P + trip.id + '.', PLAN_P + trip.id + '.', EXP_P + trip.id + '.'];
+    var del = [];
+    for (var i = 0; i < LS.length; i++) {
+      var k = LS.key(i);
+      if (!k) continue;
+      for (var j = 0; j < prefixes.length; j++) {
+        if (k === prefixes[j] || k.indexOf(prefixes[j]) === 0) { del.push(k); break; }
+      }
+    }
+    del.forEach(function (k) { LS.removeItem(k); });
+    try { window.sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
+    state.activeId = loadActive();
+    state.day = 1;
+    state.packFilter = 'all';
+    closeTripSheet();
+    render();
+    toast('여행을 삭제했어요');
+  });
+
+  /* ---------- overlay close ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-close]'), function (b) {
+    b.addEventListener('click', function () {
+      var id = b.getAttribute('data-close');
+      if (id === 'tripSheet') closeTripSheet();
+      if (id === 'budgetSheet') budgetSheet.hidden = true;
+    });
+  });
+  [tripSheet, budgetSheet].forEach(function (ov) {
+    ov.addEventListener('click', function (e) {
+      if (e.target !== ov) return;
+      if (ov === tripSheet) closeTripSheet(); else ov.hidden = true;
+    });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (!tripSheet.hidden) closeTripSheet();
+    if (!budgetSheet.hidden) budgetSheet.hidden = true;
+  });
+
+  /* ---------- init ---------- */
+  render();
+})();
+</script>
+</body>
+</html>
