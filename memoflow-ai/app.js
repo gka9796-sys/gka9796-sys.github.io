@@ -105,7 +105,7 @@ function srcTag(source) {
   return map[source] || source || '기록';
 }
 function ic(name) { return '<svg class="glyph" aria-hidden="true"><use href="#glyph-' + name + '"></use></svg>'; }
-function pic(modeId) { const m = modeOf(modeId); return '<img class="pic" src="_platform/pictures/' + m.pic + '.png" alt="" onerror="this.style.visibility=\'hidden\'">'; }
+function pic(modeId) { const m = modeOf(modeId); return '<img class="pic" src="platform/pictures/' + m.pic + '.png" alt="" onerror="this.style.visibility=\'hidden\'">'; }
 function statusLabel(code) {
   const map = { connected: '연결됨', permission_required: '권한 필요', device_not_connected: '미연결', plan_required: '유료 플랜 필요', not_connected: '미사용' };
   return map[code] || code;
@@ -430,7 +430,7 @@ function renderHome() {
 
   const modesHtml = MODES.map(m =>
     '<button class="mode" type="button" data-act="quickmode" data-mode="' + m.id + '">' +
-    '<img src="_platform/pictures/' + m.pic + '.png" alt="" onerror="this.style.visibility=\'hidden\'"><span>' + esc(m.short) + '</span></button>'
+    '<img src="platform/pictures/' + m.pic + '.png" alt="" onerror="this.style.visibility=\'hidden\'"><span>' + esc(m.short) + '</span></button>'
   ).join('');
 
   return `

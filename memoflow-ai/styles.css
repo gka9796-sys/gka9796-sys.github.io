@@ -67,7 +67,7 @@ a{color:inherit}
 }
 
 /* Backdrop card: the one loud surface on the page */
-.hero{background:#14181F url(_platform/backdrops/f3.jpg) center/cover;color:#fff;overflow:hidden}
+.hero{background:#14181F url(platform/backdrops/f3.jpg) center/cover;color:#fff;overflow:hidden}
 .hero-k{font-size:13px;font-weight:700;color:rgb(255 255 255/.78)}
 .hero-fig{font-size:clamp(26px,7.4vw,36px);font-weight:800;letter-spacing:-.02em;line-height:1.12;margin-top:4px}
 .hero-fig span{display:inline-block;font-size:.62em;font-weight:700;color:rgb(255 255 255/.84)}
