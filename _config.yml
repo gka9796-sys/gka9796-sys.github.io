@@ -8,4 +8,6 @@ header_pages:
   - portfolio.md
   - categories.md
   - about.md
-show_excerpts: false
+  - contact.md
+  - privacy.md
+show_excerpts: true

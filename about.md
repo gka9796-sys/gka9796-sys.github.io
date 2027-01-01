@@ -2,6 +2,7 @@
 layout: page
 title: 나의 소개
 permalink: /about.html
+description: "설계·견적 현장에서 IT 창업까지 — 함종식의 경력, 관심 직무, 일하는 방식 소개"
 ---
 
 ## 함종식
@@ -26,3 +27,8 @@ AI 솔루션 영업 · SaaS 영업 · IT 사업개발(BD) · 서비스 기획 ·
 - 판단과 구조 설계는 직접 하고, 자료 정리와 초안에는 AI를 활용합니다.
 
 GitHub: [gka9796-sys](https://github.com/gka9796-sys)
+
+## 문의
+
+- 이메일: [gka9796@gmail.com](mailto:gka9796@gmail.com)
+- [문의 페이지](/contact.html) · [개인정보처리방침](/privacy.html)

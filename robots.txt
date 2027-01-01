@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+Sitemap: https://gka9796-sys.github.io/sitemap.xml
 Sitemap: https://gka9796-sys.github.io/rollquest/sitemap.xml

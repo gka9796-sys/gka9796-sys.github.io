@@ -2,18 +2,20 @@
 layout: page
 title: 카테고리
 permalink: /categories.html
+description: 함종식의 AI 창업 성장기 글을 주제별로 모아 본 페이지
 ---
 
-{% assign names = "나의 소개 및 커리어,코드잇 IT창업가 7기,롤퀘스트 창업 도전기,AI 활용 및 자동화,멘토링 및 회고,포트폴리오" | split: "," %}
-{% for name in names %}
+글은 주제별로 아래 카테고리에 모여 있습니다.
+
+{% for cat in site.categories %}
+{% assign name = cat[0] %}
+{% assign list = cat[1] %}
 ## {{ name }}
-{% assign list = site.categories[name] %}
-{% if list %}
-{% for post in list %}- [{{ post.title }}]({{ post.url | relative_url }})
+
+{% for post in list %}- [{{ post.title }}]({{ post.url | relative_url }}) <small>({{ post.date | date: "%Y-%m-%d" }})</small>
 {% endfor %}
-{% elsif name == "포트폴리오" %}
-- [대표 포트폴리오]({{ '/portfolio.html' | relative_url }})
-{% else %}
-- 실제 기록을 검증한 뒤 올립니다.
-{% endif %}
+
 {% endfor %}
+## 포트폴리오
+
+- [대표 포트폴리오 — 롤퀘스트와 그 밖의 경험]({{ '/portfolio.html' | relative_url }})

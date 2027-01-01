@@ -2,6 +2,7 @@
 layout: page
 title: 포트폴리오
 permalink: /portfolio.html
+description: "롤퀘스트 창업 도전과 설계·견적 현장 경험을 정리한 대표 포트폴리오"
 ---
 
 ## 대표 프로젝트: 롤퀘스트
