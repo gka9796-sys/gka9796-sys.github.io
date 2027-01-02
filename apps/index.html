@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무료 미니앱 모음 — 직접 만든 미니앱 15종 | 함종식</title>
+<meta name="description" content="로그인·광고·결제 없이 브라우저에서 바로 쓰는 무료 미니앱 모음. MemoFlow AI, 냉장고 유통기한, 영어 하루 5분, 여행 체크리스트와 급여표·롤퀘스트·이어봄·찹쌀감자·개미 생존기·4대 자격증 CBT 등을 한곳에서.">
+<meta name="author" content="함종식">
+<link rel="canonical" href="https://gka9796-sys.github.io/apps/">
+<meta property="og:title" content="무료 미니앱 모음 — 직접 만든 미니앱 15종">
+<meta property="og:description" content="로그인·광고·결제 없이 브라우저에서 바로 쓰는 무료 미니앱 15종을 한곳에 모았습니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gka9796-sys.github.io/apps/">
+<style>
+  :root{--bg:#f6f7fb;--card:#ffffff;--ink:#1a1f36;--sub:#5a6280;--line:#e3e7f0;--brand:#3355ff;--brand-ink:#ffffff;--chip:#eef1fb;--new:#e8f7ee;--new-ink:#0a6b3d;}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.55;-webkit-text-size-adjust:100%}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:28px 18px 60px}
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px;flex-wrap:wrap}
+  .home{font-size:14px;color:var(--sub);text-decoration:none}
+  .home:hover{color:var(--ink);text-decoration:underline}
+  h1{font-size:30px;line-height:1.3;margin:0 0 8px;letter-spacing:-.02em}
+  .lead{color:var(--sub);font-size:15px;margin:0 0 4px;max-width:760px}
+  .meta{font-size:13px;color:var(--sub);margin-top:10px}
+  .tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:22px 0 8px}
+  .search{flex:1 1 260px;min-width:220px;position:relative}
+  .search input{width:100%;font-size:15px;padding:11px 14px 11px 38px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);outline:none}
+  .search input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(51,85,255,.12)}
+  .search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;opacity:.5}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+  .chip{border:1px solid var(--line);background:var(--card);color:var(--sub);font-size:13px;padding:7px 13px;border-radius:999px;cursor:pointer}
+  .chip:hover{border-color:#c9d1e6;color:var(--ink)}
+  .chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .count{font-size:13px;color:var(--sub);margin:12px 2px 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .12s ease, box-shadow .12s ease}
+  .card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(26,31,54,.08)}
+  .thumb{aspect-ratio:16/9;background:linear-gradient(135deg,#e9edff,#f2f5ff);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb .emoji{font-size:54px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.12))}
+  .badge{position:absolute;top:10px;left:10px;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--new);color:var(--new-ink)}
+  .badge.toss{background:#e8f1ff;color:#1d4ed8}
+  .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .name{display:flex;align-items:center;gap:7px;font-size:17px;font-weight:700;letter-spacing:-.01em}
+  .name img{width:22px;height:22px;border-radius:6px;object-fit:cover}
+  .tag{font-size:13.5px;color:var(--sub);flex:1}
+  .cat{font-size:11.5px;color:var(--sub);background:var(--chip);display:inline-block;padding:3px 8px;border-radius:999px;margin-right:6px}
+  .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+  .btn{display:inline-block;font-size:13.5px;font-weight:600;text-decoration:none;padding:8px 13px;border-radius:10px;border:1px solid var(--line);color:var(--ink);background:#fff}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+  .btn:hover{opacity:.9}
+  .empty{display:none;text-align:center;color:var(--sub);padding:40px 0}
+  footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--sub);display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
+  footer a{text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  @media (max-width:520px){h1{font-size:24px}.wrap{padding:20px 14px 48px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="home" href="../">← 함종식의 AI 창업 성장기</a>
+    <a class="home" href="../privacy.html">개인정보처리방침</a>
+  </header>
+  <h1>무료 미니앱 모음</h1>
+  <p class="lead">설계·견적 현장에서 일하다 IT 창업을 준비하며 직접 기획하고 만든 미니앱입니다. 모두 <strong>무료</strong>이고 <strong>로그인·광고·결제가 없으며</strong>, 입력한 기록은 <strong>기기에만 저장</strong>됩니다.</p>
+  <p class="meta">2027년 1월 2일 기준 · 신작 4종(MemoFlow AI · 냉장고 유통기한 · 영어 하루 5분 · 여행 체크리스트) 공개 · 총 <span id="total">15</span>종</p>
+
+  <div class="tools">
+    <label class="search" aria-label="미니앱 검색">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      <input id="q" type="search" placeholder="앱 이름이나 기능으로 검색 (예: 냉장고, 영어, 급여)" autocomplete="off">
+    </label>
+  </div>
+  <div class="chips" id="chips" role="tablist" aria-label="카테고리"></div>
+  <p class="count" id="count"></p>
+  <main class="grid" id="grid"></main>
+  <p class="empty" id="empty">검색 결과가 없습니다. 다른 단어로 찾아보세요.</p>
+
+  <footer>
+    <span>만든 사람: 함종식 · <a href="../about.html">소개</a> · <a href="../contact.html">문의</a></span>
+    <span><a href="../">홈</a> · <a href="../privacy.html">개인정보처리방침</a></span>
+  </footer>
+</div>
+<script id="apps-data" type="application/json">[{"slug": "memoflow-ai", "name": "MemoFlow AI", "tagline": "음성 메모·강의·회의 기록을 요약·할 일로 정리하고 오래된 기억까지 검색", "cat": "기록·메모", "emoji": "🎙️", "badge": "신규", "preview": "memoflow-ai/preview-640x360.png", "icon": "memoflow-ai/icon-512.png", "links": [["바로 열기", "https://gka9796-sys.github.io/memoflow-ai/"], ["와플", "https://memoflow-ai.waffleweb.co"]], "preview_img": "img/memoflow-ai-preview.jpg", "icon_img": "img/memoflow-ai-icon.png"}, {"slug": "fridge-note", "name": "냉장고 유통기한", "tagline": "재료 유통기한 D-Day 정리, 냉파 레시피 40가지, 장보기 목록까지 한곳에", "cat": "생활·요리", "emoji": "🧊", "badge": "신규", "preview": "fridge-note/preview-640x360.png", "icon": "fridge-note/icon-512.png", "links": [["바로 열기", "https://gka9796-sys.github.io/fridge-note/"], ["와플", "https://fridge-note.waffleweb.co"]], "preview_img": "img/fridge-note-preview.jpg", "icon_img": "img/fridge-note-icon.png"}, {"slug": "english-5min", "name": "영어 하루 5분", "tagline": "상황별 영어 회화 50문장 카드 플립, 발음 듣기, 15주 학습 잔디", "cat": "공부·자격증", "emoji": "📘", "badge": "신규", "preview": "english-5min/preview-640x360.png", "icon": "english-5min/icon-512.png", "links": [["바로 열기", "https://gka9796-sys.github.io/english-5min/"], ["와플", "https://english-5min.waffleweb.co"]], "preview_img": "img/english-5min-preview.jpg", "icon_img": "img/english-5min-icon.png"}, {"slug": "travel-kit", "name": "여행 체크리스트", "tagline": "준비물 체크리스트, 일차별 일정 타임라인, 예산·지출 원화 자동 합산", "cat": "여행", "emoji": "🧳", "badge": "신규", "preview": "travel-kit/preview-640x360.png", "icon": "travel-kit/icon-512.png", "links": [["바로 열기", "https://gka9796-sys.github.io/travel-kit/"], ["와플", "https://travel-kit.waffleweb.co"]], "preview_img": "img/travel-kit-preview.jpg", "icon_img": "img/travel-kit-icon.png"}, {"slug": "salary-2027", "name": "2027 실수령 급여표", "tagline": "2027년 최저임금·4대보험 요율을 반영한 연봉·월급별 실수령액 비교", "cat": "금융·계산", "emoji": "💵", "badge": "", "preview": null, "icon": null, "links": [["바로 열기", "https://gka9796-sys.github.io/salary-2027/"]], "preview_img": null, "icon_img": null}, {"slug": "rollquest", "name": "롤퀘스트 — 패스 미션 보드", "tagline": "롤 배틀패스 미션과 패스 진행을 한 화면에서 관리하는 비공식 팬 프로젝트", "cat": "게임", "emoji": "🎮", "badge": "앱인토스", "preview": null, "icon": null, "links": [["웹에서 열기", "https://gka9796-sys.github.io/rollquest/"], ["토스 앱인토스", "intoss://endbox-rollquest-pass"]], "preview_img": null, "icon_img": null}, {"slug": "potato-run", "name": "찹쌀감자: 칼퇴 대작전", "tagline": "18:00 퇴근 카드 단말기를 찍기 위한 2D 횡스크롤 점프 게임", "cat": "게임", "emoji": "🥔", "badge": "", "preview": "potato-run/assets/preview_640x360.png", "icon": "potato-run/assets/bot_icon_512.png", "links": [["바로 열기", "https://gka9796-sys.github.io/potato-run/"]], "preview_img": "img/potato-run-preview.jpg", "icon_img": "img/potato-run-icon.png"}, {"slug": "ant-survivor", "name": "개미 생존기", "tagline": "가상 시드 1,000만 원으로 30일을 버티는 레버리지 서바이벌 게임", "cat": "게임", "emoji": "📈", "badge": "", "preview": "ant-survivor/assets/preview_640x360.png", "icon": "ant-survivor/assets/bot_icon_512.png", "links": [["바로 열기", "https://gka9796-sys.github.io/ant-survivor/"]], "preview_img": "img/ant-survivor-preview.jpg", "icon_img": "img/ant-survivor-icon.png"}, {"slug": "cert-cbt", "name": "4대 자격증 통합 CBT", "tagline": "컴활·한능검·SQLD·정처기 오리지널 예상문제 80선과 실전 모의고사", "cat": "공부·자격증", "emoji": "🏆", "badge": "", "preview": "cert-cbt/assets/hero_bg.jpg", "icon": null, "links": [["바로 열기", "https://gka9796-sys.github.io/cert-cbt/"]], "preview_img": "img/cert-cbt-preview.jpg", "icon_img": null}, {"slug": "ieobom", "name": "이어봄", "tagline": "웹툰·웹소설 12개 플랫폼의 읽은 회차를 기록해 이어 볼 작품을 챙기는 감상 관리", "cat": "기록·메모", "emoji": "📚", "badge": "앱인토스", "preview": "ieobom/assets/preview_640x360.png", "icon": "ieobom/icons/icon-512.png", "links": [["바로 열기", "https://gka9796-sys.github.io/ieobom/"], ["토스 앱인토스", "intoss://endbox-ieobom"]], "preview_img": "img/ieobom-preview.jpg", "icon_img": "img/ieobom-icon.png"}, {"slug": "fixed-cost-cut", "name": "고정비 컷", "tagline": "해지할 구독을 체크해 월·연 절감액과 10년 후 금액을 계산", "cat": "금융·계산", "emoji": "✂️", "badge": "앱인토스", "preview": "fixed-cost-cut/assets/preview_640x360.png", "icon": "fixed-cost-cut/assets/bot_icon_512.png", "links": [["바로 열기", "https://gka9796-sys.github.io/fixed-cost-cut/"], ["토스 앱인토스", "intoss://endbox-fixed-cost-cut"]], "preview_img": "img/fixed-cost-cut-preview.jpg", "icon_img": "img/fixed-cost-cut-icon.png"}, {"slug": "compound", "name": "복리 쌓기", "tagline": "매달 적립할 때의 복리 성장과 목표 금액 도달 시점 계산", "cat": "금융·계산", "emoji": "📊", "badge": "", "preview": "compound/assets/preview_640x360.png", "icon": "compound/assets/bot_icon_512.png", "links": [["바로 열기", "https://gka9796-sys.github.io/compound/"]], "preview_img": "img/compound-preview.jpg", "icon_img": "img/compound-icon.png"}, {"slug": "yearend-tax-preview", "name": "연말정산 환급 미리보기", "tagline": "연말정산 예상 환급액을 미리 계산해 보는 토스 앱인토스 미니앱", "cat": "금융·계산", "emoji": "🧾", "badge": "앱인토스", "preview": null, "icon": null, "links": [["토스 앱인토스", "intoss://yearend-tax-previeendbox-yearend-tax"]], "preview_img": null, "icon_img": null}, {"slug": "one-turn-kingdom", "name": "한 턴 왕국", "tagline": "5×5 영지에서 짓고 모집하고 10턴의 침입을 막는 미니 영지 SLG", "cat": "게임", "emoji": "🏰", "badge": "", "preview": "one-turn-kingdom/assets/preview_640x360.png", "icon": "one-turn-kingdom/assets/bot_icon_512.png", "links": [["바로 열기", "https://gka9796-sys.github.io/one-turn-kingdom/"]], "preview_img": "img/one-turn-kingdom-preview.jpg", "icon_img": "img/one-turn-kingdom-icon.png"}, {"slug": "phone-tidy-guide", "name": "부모님·업무폰 10분 정리 가이드", "tagline": "큰 글씨 체크리스트로 따라 하는 휴대폰 정리 가이드", "cat": "생활·요리", "emoji": "📱", "badge": "", "preview": null, "icon": "phone-tidy-guide/icon.svg", "links": [["바로 열기", "https://gka9796-sys.github.io/phone-tidy-guide/"]], "preview_img": null, "icon_img": "img/phone-tidy-guide-icon.svg"}]</script>
+<script>
+(function(){
+  var APPS = JSON.parse(document.getElementById('apps-data').textContent);
+  var CATS = ["전체", "신규", "기록·메모", "생활·요리", "공부·자격증", "여행", "금융·계산", "게임"];
+  var state = {cat:'전체', q:''};
+  var grid = document.getElementById('grid');
+  var chips = document.getElementById('chips');
+  var esc = function(s){return String(s).replace(/[&<>"']/g, function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+  function filtered(){
+    var q = state.q.trim().toLowerCase();
+    return APPS.filter(function(a){
+      var catOk = state.cat==='전체' ? true : (state.cat==='신규' ? a.badge==='신규' : a.cat===state.cat);
+      var hay = (a.name+' '+a.tagline+' '+a.cat).toLowerCase();
+      return catOk && (!q || hay.indexOf(q)>=0);
+    });
+  }
+  function render(){
+    var list = filtered();
+    grid.innerHTML = list.map(function(a){
+      var thumb = a.preview_img ? '<img src="'+esc(a.preview_img)+'" alt="'+esc(a.name)+' 미리보기" loading="lazy" width="640" height="360">' : '<span class="emoji" aria-hidden="true">'+esc(a.emoji)+'</span>';
+      var badge = a.badge==='신규' ? '<span class="badge">NEW 신규</span>' : (a.badge ? '<span class="badge toss">토스 앱인토스</span>' : '');
+      var icon = a.icon_img ? '<img src="'+esc(a.icon_img)+'" alt="" width="22" height="22">' : '';
+      var links = a.links.map(function(l,i){
+        var cls = 'btn' + (i===0 ? ' primary' : '');
+        return '<a class="'+cls+'" href="'+esc(l[1])+'">'+esc(l[0])+' →</a>';
+      }).join('');
+      return '<article class="card" data-slug="'+esc(a.slug)+'">'
+        + '<div class="thumb">'+thumb+badge+'</div>'
+        + '<div class="body">'
+        + '<div class="name">'+icon+'<span>'+esc(a.name)+'</span></div>'
+        + '<div class="tag">'+esc(a.tagline)+'</div>'
+        + '<div><span class="cat">'+esc(a.cat)+'</span></div>'
+        + '<div class="links">'+links+'</div>'
+        + '</div></article>';
+    }).join('');
+    document.getElementById('empty').style.display = list.length ? 'none' : 'block';
+    document.getElementById('count').textContent = list.length + '개 앱';
+    document.getElementById('total').textContent = APPS.length;
+  }
+  function renderChips(){
+    chips.innerHTML = CATS.map(function(c){
+      return '<button class="chip'+(c===state.cat?' on':'')+'" data-cat="'+esc(c)+'" role="tab" aria-selected="'+(c===state.cat)+'">'+esc(c)+'</button>';
+    }).join('');
+  }
+  chips.addEventListener('click', function(e){
+    var b = e.target.closest('.chip'); if(!b) return;
+    state.cat = b.getAttribute('data-cat'); renderChips(); render();
+  });
+  document.getElementById('q').addEventListener('input', function(e){ state.q = e.target.value; render(); });
+  renderChips(); render();
+})();
+</script>
+</body>
+</html>
