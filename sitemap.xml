@@ -15,4 +15,7 @@ permalink: /sitemap.xml
     <loc>{{ p.url | absolute_url }}</loc>
   </url>
 {%- endunless %}{% endfor %}
+  <url>
+    <loc>https://gka9796-sys.github.io/x-ai-usecases/</loc>
+  </url>
 </urlset>
