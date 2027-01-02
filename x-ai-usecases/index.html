@@ -139,6 +139,7 @@ python3 brief_lint.py BRIEF.md --json</code></pre>
 <li><b>Codex 세션 감사 (맥북)</b><span>세션 파일 67개 · 97.5MB · 토큰 기록 65개 · 컴팩션 20회 · 컨텍스트 150K+ 6개(최대 449,654 토큰) · 5MB+ 4개 · 7일+ 방치 0개 · 최근 스냅샷 5시간 9.0% / 주간 9.0% (2027-01-02 14:44 KST, 읽기 전용)</span></li>
 <li><b>MemoFlow MCP 테스트</b><span>단위 + 실제 uvicorn 기동 + fastmcp 클라이언트(Streamable HTTP) E2E + 실제 메모 DB 스냅샷 스모크 = 12건 통과 (FastAPI 0.170.9 · fastmcp 4.2.12 · Python 3.12)</span></li>
 <li><b>위생 도구 테스트</b><span>세션 감사기·지시서 린터 8건 통과. 같은 도구를 맥북 Python 3.9.6에서도 실제 세션 감사·린트에 실행</span></li>
+<li><b>검증 흐름</b><span>Codex CLI 0.172.0이 코드 작성 → Antigravity 1.6.7이 독립 검증(1차 CONDITIONAL·지적 3건 → 수정 → 2차 PASS). Antigravity는 맥북에서 selfcheck 14/14·임시 DB 독립 재현·린트 7/7을 직접 실행해 확인</span></li>
 </ul>
 <div class="note">숫자는 한 대의 맥북·한 계정에서의 실측이며 기기·계정마다 다릅니다. MCP 서버 E2E 테스트는 격리된 리눅스 샌드박스에서 실행했고, 맥북에서는 오프라인 자체 점검(14/14)만 다시 확인했습니다.</div>
 
