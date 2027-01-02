@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="X(Twitter)에서 2027년 1월에 화제가 된 AI 활용사례를 모아 0원으로 직접 구현·검증한 기록. FastAPI 공식 MCP, Codex 세션 위생 감사, 에이전트 작업지시 브레이크 테스트, 공식 확인한 무료 도구·혜택.">
+<meta name="description" content="X(Twitter)·YouTube·TikTok·웹·숨은 채널(HN·GitHub·HF·arXiv)·Meta Muse에서 2027년 1월 AI 활용사례를 모아 0원으로 직접 구현·검증한 기록. 1차 적용(FastAPI 공식 MCP, Codex 세션 위생 감사, 지시서 브레이크 테스트)과 2차 발굴(숨은 방법 5개, 신규 도구 13개, 무료 추론 티어 실측).">
 <meta property="og:title" content="X에서 줍은 AI 활용사례 — 0원으로 직접 적용한 기록">
 <meta property="og:description" content="FastAPI 공식 MCP · Codex 세션 위생 · 작업지시 브레이크 테스트 · 공식 확인한 무료 도구와 혜택 (2027-01-02)">
 <meta property="og:type" content="article">
@@ -145,6 +145,41 @@ python3 brief_lint.py BRIEF.md --json</code></pre>
 
 <h2>6. 출처와 방법</h2>
 <p style="font-size:14px;color:var(--muted)">수집: X 공개 검색(로그인 불필요)으로 한국어·영어 11개 쿼리, 기간 2026-12-15~2027-01-02. 원문 74건 전체 목록과 선별 근거는 별도 카탈로그에 보관했습니다. 공식 문서(빠른 검증): <a href="https://fastapi.tiangolo.com/tutorial/mcp/" rel="noopener noreferrer">FastAPI MCP</a> · <a href="https://arxiv.org/abs/2612.29384" rel="noopener noreferrer">arXiv:2612.29384</a> · <a href="https://developers.openai.com/community/codex-for-oss" rel="noopener noreferrer">Codex for OSS</a> · <a href="https://wiro.ai/student" rel="noopener noreferrer">Wiro for Students</a> · <a href="https://youth.seoul.go.kr/infoData/sprtInfo/view.do?sprtInfoId=76657" rel="noopener noreferrer">청년몽땅정보통</a></p>
+
+
+<h2 id="round2">7. 2차 발굴 — X · YouTube · TikTok · 웹 · 숨은 채널 · Meta Muse <small>2027-01-02 · 지출 0원</small></h2>
+<p style="font-size:14px;color:var(--muted)">1차(X 원문 74건 → 18건)와 겹치지 않게 새로 훑은 채널입니다. <b>X</b> 새 쿼리 10개(원문 87건) · <b>YouTube</b> 검색 7회(영상 18편) · <b>TikTok</b> 검색 · <b>일반 웹 검색</b> · <b>숨은 채널</b>(Hacker News Algolia API · GitHub 검색 API · Hugging Face Daily Papers · arXiv cs.SE · GeekNews Atom · MCP 공식 레지스트리 · Disquiet) · <b>Meta Muse</b> 조사(Instagram · Threads · Facebook).</p>
+
+<h3 style="font-size:18px;margin:24px 0 10px">7-1. 미처 몰랐던 숨은 방법 — 지금 바로 해 볼 수 있는 것</h3>
+<ul class="clean">
+<li><b>① 하루 5분, '숨은 채널 다이제스트'를 0원 스크립트로 자동 수집</b><span>Hacker News Show HN(Algolia API) · Hugging Face Daily Papers · arXiv cs.SE · GeekNews Atom · OpenRouter 무료 모델 목록 · GitHub 검색(gh api)을 표준 라이브러리만으로 한 번에 모아 Markdown 다이제스트로 저장합니다. 이번 2차 발굴에서 실제로 쓴 소스 그대로라 다시 돌려도 같은 결과가 나옵니다.</span><span>실행: <code>python3 templates/hidden_channels_digest.py --out ./out --since-days 14</code> — 실측 수집 120/30/15/20/18/45건, 오프라인 테스트 10/10 통과. 일부만 돌리려면 <code>--skip arxiv,github</code>.</span></li>
+<li><b>② 무료 티어 312개 모델을 OpenAI 호환 한 주소로 묶는 OmniRoute</b><span><a href="https://github.com/cheaper-inference/OmniRoute" rel="noopener noreferrer">cheaper-inference/OmniRoute</a> (MIT, 98,969★, 2027-01-02 기준). 590개 제공자 중 79개 무료 접근·312개 무료 모델을 /v1 하나로 라우팅하고, 한도에 닿으면 다음 제공자로 자동으로 넘깁니다. 프롬프트 압축으로 같은 쿼터를 더 오래 씁니다.</span><span>실행: <code>npm install -g --ignore-scripts --include=optional omniroute</code> → <code>omniroute</code> → <code>http://localhost:20128/v1</code> (Node 22.22.2+ 또는 24~26). 대시보드에서 무료 키만 연결하면 결제 없이 0원.</span></li>
+<li><b>③ 30일 소셜 리서치 스킬 last30days — Reddit·X·YouTube·TikTok·HN·arXiv를 한 번에</b><span><a href="https://github.com/mvanhorn/last30days-skill" rel="noopener noreferrer">mvanhorn/last30days-skill</a> (MIT, 89,401★). '/last30days 주제' 한 줄로 Reddit·Hacker News·Polymarket·GitHub(키 없이 동작)와 X·YouTube·TikTok(선택 키가 있으면)을 병렬 검색·점수화해 한 장 브리핑으로 정리합니다. Codex 등 Agent Skills 호스트에는 ~/.agents/skills에 설치됩니다.</span><span>실행: <code>npx skills add mvanhorn/last30days-skill -g</code> → <code>/last30days &lt;주제&gt;</code> · Python 3.12+ 필요 · 모든 API 키는 선택(없으면 웹 전용 모드).</span></li>
+<li><b>④ 무료 추론 티어 실측(2027-01-02) — 어디가 살아 있고 어디가 끝났나</b><span>OpenRouter <code>/api/v1/models</code> 직접 조회 결과 가격이 0인 모델 <b>18개</b>(최대 컨텍스트 1,048,576 — 예: z-ai/glm-5.3:free, nvidia/nemotron-3.5 계열, google/gemma-4 계열). 무료 한도는 <code>GET /api/v1/key</code>의 free_model_daily_requests(used/limit/remaining)로 확인합니다. Cloudflare Workers AI는 <b>10,000 Neurons/일</b> 무료(일부 모델은 유료 결제수단 필요). Groq은 기본 한도표를 공개(예: gpt-oss-120b 10 RPM·100 RPD·8K TPM·200K TPD). <b>GitHub Models는 2026-07-30부로 완전 종료</b>.</span><span>실행: <code>curl https://openrouter.ai/api/v1/models | jq '.data[] | select(.pricing.prompt=="0") | .id'</code></span></li>
+<li><b>⑤ Meta Muse를 '조사 전용'으로 부려 Instagram·Threads·Facebook 조사하기</b><span>전용 새 탭에서 Muse에게 "게시·댓글·팔로우·DM·예약 변경 금지, 조사만"을 명시하고 질문했습니다. Muse가 실제로 답한 내용: Muse Video 2·Image 2(2026-12-16, 720p·4~30초·Content Seal 워터마크), Instagram Edits for Mac의 MCP(AI 에이전트가 타임라인 조작)·Edits Cloud 무료 10GB, 댓글→DM 자동화는 Facebook Page 전용(개인 프로필 불가), 테스트 계정 @hjs9796 팔로워 7·게시물 11, @sanbonlism 팔로워 0·게시물 2. 조사 결과는 Drive MUSE_LOG.md에 '준비 완료' 항목으로 기록됐습니다(원문 25,647바이트 확인).</span><span>실행: Muse 기본 채팅에 '조사만' 요청 → 답변에 붙은 l.meta.ai/…?u=… 링크는 u= 값을 URL 디코드하면 원문 URL이 나옵니다.</span></li>
+</ul>
+
+<h3 style="font-size:18px;margin:24px 0 10px">7-2. 공식 저장소·문서로 확인한 2차 신규 도구 (2027-01-02 조회)</h3>
+<table>
+<thead><tr><th>도구</th><th>무엇</th><th>확인(라이선스·규모)</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/heygen-com/hyperframes" rel="noopener noreferrer">heygen-com/hyperframes</a></td><td>HTML/CSS를 MP4로 렌더하는 오픈소스 AI 영상 편집기 — Claude Code·Codex 스킬로 설치</td><td>Apache-2.0 · 118,415★ · npx skills add heygen-com/hyperframes</td></tr>
+<tr><td><a href="https://github.com/zhouxiaoka/autoclip" rel="noopener noreferrer">zhouxiaoka/autoclip</a></td><td>로컬 우선 오픈소스 OpusClip 대안 — 링크·영상에서 클립·캡션·내장 MCP 서버</td><td>MIT · 25,872★ · Ollama/LM Studio + Whisper로 100% 오프라인 가능</td></tr>
+<tr><td><a href="https://github.com/headroomlabs-ai/headroom" rel="noopener noreferrer">headroomlabs-ai/headroom</a></td><td>툴 출력·로그·RAG 청크를 LLM 전에 압축(입력 토큰 21~57% 절감)</td><td>Apache-2.0 · 82,939★ · pip install headroom-ai → headroom wrap codex</td></tr>
+<tr><td><a href="https://github.com/jackwener/OpenCLI" rel="noopener noreferrer">jackwener/OpenCLI</a></td><td>웹사이트를 CLI로 만들고 로그인된 Chrome을 에이전트가 조작</td><td>Apache-2.0 · 34,026★ · 사이트 어댑터 170+</td></tr>
+<tr><td><a href="https://github.com/Panniantong/Agent-Reach" rel="noopener noreferrer">Panniantong/Agent-Reach</a></td><td>X·Reddit·YouTube·GitHub·Bilibili·샤오홍슈 읽기·검색을 한 CLI로</td><td>MIT · 132,359★ · Codex·Claude Code 지원(+Meta Muse 원격 MCP)</td></tr>
+<tr><td><a href="https://github.com/career-ops-hq/career-ops" rel="noopener noreferrer">career-ops-hq/career-ops</a></td><td>오픈소스 AI 구직 에이전트 — 공개 채용 지도(수백만 공고)</td><td>MIT · 92,328★ · npx @santifer/career-ops init</td></tr>
+<tr><td><a href="https://github.com/deepseek-ai/deepseek-harness" rel="noopener noreferrer">deepseek-ai/deepseek-harness</a></td><td>무료 오픈소스 에이전트 하네스(Claude Code 대안) — 로컬 모델로 교체 가능</td><td>MIT · 303,898★</td></tr>
+<tr><td><a href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0" rel="noopener noreferrer">CohereLabs/cohere-transcribe-2.0</a></td><td>한국어 포함 14개 언어 로컬 받아쓰기 — 단어 타임스탬프·언어 자동 감지·정리 모드</td><td>Apache-2.0 · 2B · transformers 5.27+ · Python 3.11+ (Nano 450M 별도)</td></tr>
+<tr><td><a href="https://github.com/doorlessai/explainer-video" rel="noopener noreferrer">doorlessai/explainer-video</a></td><td>바이럴 유튜브 3D·애니메이션 채널 100+ 스타일을 Three.js로 재현</td><td>MIT · 8,691★</td></tr>
+<tr><td><a href="https://github.com/ACE-Music/ACE-Music-V1-Flash" rel="noopener noreferrer">ACE-Music-V1-Flash</a></td><td>내 컴퓨터에서 노래 전체를 텍스트로 생성(스트리밍)</td><td>Apache-2.0 · 9,259★</td></tr>
+<tr><td><a href="https://kantiai.com/" rel="noopener noreferrer">Kanti TTS</a></td><td>신경망 TTS 254KB · CPU 전용 오픈소스</td><td>Show HN 257점 (2026-12-29)</td></tr>
+<tr><td><a href="https://github.com/sunmodza/picgrep" rel="noopener noreferrer">sunmodza/picgrep</a></td><td>로컬 이미지를 객체·OCR·CLIP으로 grep (Rust)</td><td>MIT · 447★ · Show HN 227점</td></tr>
+<tr><td><a href="https://github.com/TencentCloud/TencentDB-Agent-Memory" rel="noopener noreferrer">TencentDB-Agent-Memory</a></td><td>에이전트 팀용 메모리 허브</td><td>31,786★ · 라이선스 별도 확인</td></tr>
+</tbody>
+</table>
+<div class="note">별표·라이선스는 2027-01-02 GitHub API(gh api repos/…)와 Hugging Face 모델 카드 조회 값입니다. 도구는 설치·가입하지 않았고(0원·미설치) 공식 저장소·문서만 읽었습니다. 별표는 빠르게 바뀝니다. TikTok은 site:tiktok.com 직접 검색이 0건이어서, 일반 웹 검색으로 만난 공식 도구(TikTok Creative Center 무료 트렌드 허브, Symphony Creative Studio 무료 영상 도구)와 오픈소스 파이프라인(Video Autopilot·yt-autopilot)만 기록했습니다.</div>
+<div class="note">2차 발굴 원장: work/ai_usecases_r2_20270102/CATALOG_R2.md · 수집 원문 raw_sources.json · 실행 도구 templates/hidden_channels_digest.py · Muse 증빙 evidence/muse_reply_20270102.jpg. 지출 0원, 유료 가입 0건.</div>
 
 <footer>
 기준일 2027-01-02 · 지출 0원 · 이 페이지는 외부 스크립트·추적·광고 없이 단일 HTML로 동작합니다. 링크는 모두 출처를 밝히기 위한 것이며 제휴·추천 코드가 아닙니다.
